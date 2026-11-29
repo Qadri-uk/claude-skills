@@ -33,6 +33,19 @@ the frame, no camera shake, no morphing objects.
 ```
 
 Reject any take with a cut, a watermark, morphing geometry, flicker or less than 1080p.
+Check for cuts with ffmpeg, not by eye: `ffmpeg -i clip.mp4 -vf "select='gt(scene,0.12)',metadata=print" -an -f null - 2>&1 | grep pts_time`
+prints nothing for a continuous shot.
+
+The workflow that produced the reference build's photoreal films (`examples/oriel/film/ai-films.md`):
+1. Generate one **anchor still** of the finished subject in its best light. It becomes the
+   poster and closing image, and its description is reused word for word in every video
+   prompt so the subject stays the same across films (the Gemini video tool takes text only).
+2. Generate each 8 s clip, then check it for cuts and make a 6-frame contact sheet.
+3. Fix lighting with a grade before paying for a retake (a masked ffmpeg grade turned
+   day-lit sand into night in the reference build).
+4. Budget size: real footage all-intra is roughly 2x CG. 1280 wide, CRF 30 is a good start.
+Through Composio the Gemini key must have billing on; the free tier allows zero image or
+video generations on these models.
 For a real product, a 3D render (`blender-web-pipeline`, `cinematic-3d-story`) beats a
 generated clip: it is exact and on-brand.
 
@@ -139,8 +152,16 @@ node scripts/check-scrub.mjs http://localhost:4321/
 It wheel-scrolls through every `[data-scrub] video` (so Lenis behaves as it does for a
 person) and fails unless, on desktop and on a 390px touch phone, the time rises at 0, 25,
 50, 75 and 100%, falls on the way back, a different frame is *painted* at each step, the
-end lands on the last frames, and nothing errors. With reduced motion the film must stay
-still. It also names the most confusing failure: **a server that ignores Range requests
+end lands on the last frames, and nothing errors. It also measures:
+
+- **Smoothness:** one continuous scroll, sampled every frame; it fails if the film freezes for
+  more than 250 ms while the page moves (measured twice before failing).
+- **Contrast:** every line of text in the section, against the real pixels behind it at each
+  step, with the text hidden for the measurement; WCAG 4.5:1, or 3:1 for large text. Over
+  real footage this is what catches copy that reads on the poster but not on frame 140.
+- **First frame:** how long the first film takes to show a frame.
+
+With reduced motion the film must stay still and the copy must still pass contrast. It also names the most confusing failure: **a server that ignores Range requests
 (200 instead of 206) makes video unseekable**. Python's `http.server` does this. For a
 static folder, `npx http-server dist -s` works; the checker tells you if your server doesn't.
 

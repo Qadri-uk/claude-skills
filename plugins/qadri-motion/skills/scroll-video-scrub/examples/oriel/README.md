@@ -1,8 +1,13 @@
 # Oriel: reference build
 
 A complete one-page site built with this skill: a fictional dark-sky house told through
-two scroll-scrubbed films. The films are rendered from a procedural three.js scene, so
-there is no stock footage and the whole thing can be rebuilt from this folder.
+two scroll-scrubbed films. There are two ways to make the films, both recorded here:
+
+- **AI-generated** (what the published page uses): an anchor still and two 8-second clips
+  from Gemini, checked for cuts, graded and encoded. Prompts, commands and lessons are in
+  `film/ai-films.md`. Photoreal; needs a paid Gemini key, under $5 for this page.
+- **Procedural three.js** (`film/scene.ts`): rendered offline, free, fully reproducible,
+  but visibly CG. Use it when there is no budget or the subject must be exact.
 
 | Chapter | What it shows |
 |---|---|
@@ -39,6 +44,13 @@ node ../../scripts/check-scrub.mjs http://localhost:8080/  # served by any stati
 relative files. For a normal site, keep the films as files and drop the inlining.
 
 ## Lessons from building it
+
+- Real footage beats CG for anything a client will compare with reality. The first
+  version (procedural films) looked like a render; the AI films read as photography.
+- Run `check-scrub.mjs` after every layout change. Its contrast check caught eight lines
+  of copy that were unreadable over real footage, mostly on phones, where the portrait
+  crop puts the brightest part of the frame behind the text.
+- Small labels over film need their own dark chip; a soft halo is not enough over a sunset.
 
 - Judge stills before rendering the whole film. Render 4-6 frames, tile them with ffmpeg
   `xstack`, look, fix, repeat. The first pass here had a blown-out sun, a hard horizon
