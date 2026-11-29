@@ -68,11 +68,15 @@ async function run(label, contextOpts, reduced) {
     });
     const at = async (p) => {
       await scrollToY(page, range.top + (range.end - range.top) * p);
+      const t0 = await video.evaluate((v) => v.currentTime);
+      if (reduced) return { p, t: t0, shot: '' }; // nothing loads or moves; the poster stands in
       // Wait for metadata and data on lazy sources.
       await video.evaluate((v) => v.readyState >= 2 || new Promise((r) => v.addEventListener('loadeddata', r, { once: true }) || setTimeout(r, 8000)));
       await scrollToY(page, range.top + (range.end - range.top) * p);
       const t = await video.evaluate((v) => v.currentTime);
-      const shot = createHash('sha1').update(await video.screenshot()).digest('hex');
+      // A video that is still hidden or unpainted counts as a frame that did not change.
+      const shot = (await video.isVisible()) ? createHash('sha1').update(await video.screenshot()).digest('hex') : `hidden-${p}`;
+      if (shot.startsWith('hidden')) fail(`the video is not visible at ${Math.round(p * 100)}%`);
       return { p, t, shot };
     };
 
@@ -80,10 +84,11 @@ async function run(label, contextOpts, reduced) {
     for (const p of [0, 0.25, 0.5, 0.75, 1, 0.5, 0]) steps.push(await at(p));
     const { duration, src, seekable, full } = await video.evaluate(async (v) => ({
       duration: v.duration,
-      src: v.currentSrc.split('/').pop(),
+      src: v.currentSrc.startsWith("data:") ? "inline data: URI" : v.currentSrc.split("/").pop(),
       seekable: v.seekable.length ? v.seekable.end(0) : 0,
       // A server that ignores Range requests makes the film unseekable.
-      full: v.currentSrc ? (await fetch(v.currentSrc, { headers: { Range: 'bytes=0-1' } })).status === 200 : false,
+      // (data: and blob: films are in memory, always seekable).
+      full: /^https?:/.test(v.currentSrc) ? (await fetch(v.currentSrc, { headers: { Range: 'bytes=0-1' } })).status === 200 : false,
     }));
     console.log(`  video ${i + 1} (${src}, ${duration?.toFixed(2)} s): ${steps.map((s) => `${Math.round(s.p * 100)}%=${s.t.toFixed(2)}`).join('  ')}`);
     if (full || (src && !seekable)) fail('the server ignores Range requests (answers 200, not 206), so the browser cannot seek. Use a server with byte-range support.');

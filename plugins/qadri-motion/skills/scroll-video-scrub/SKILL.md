@@ -160,6 +160,15 @@ The engine is the floor. What makes people stop is direction:
 - **Weight.** Tune `ease` per film: heavy for luxury and architecture, lighter for product.
 - **Honest preloader**, if there is one: show `video.buffered` progress, not a fake bar.
 
+## Reference build
+
+`examples/oriel/` is a complete one-page site made with this skill: two films rendered
+from a procedural three.js scene (no stock footage), the page, a single-file build for
+claude.ai Artifacts (films inlined as `data:` URIs, which are in memory and always
+seekable) and the lessons from building it. Start a new template site by copying its
+structure, not its content: write a new shot-list brief (`scroll-story-site`), new films,
+new copy.
+
 ## Related
 
 `scroll-story-site` (chapter planning, Lenis + Astro glue), `web-video-backgrounds`
