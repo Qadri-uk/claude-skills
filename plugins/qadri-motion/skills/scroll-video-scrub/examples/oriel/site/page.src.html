@@ -65,9 +65,20 @@ body::after {
   position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter-r); bottom: calc(9svh + env(safe-area-inset-bottom, 0px));
   display: grid; gap: 18px; max-width: 40rem;
 }
-.copy .k { font: 400 11px/1 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: rgba(236, 230, 218, 0.8); }
+.copy .k {
+  font: 400 12px/1 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--star);
+  justify-self: start; padding: 7px 10px; border: 1px solid var(--line); border-radius: 2px;
+  background: rgba(7, 8, 13, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
 .copy h1, .copy h2, .copy p, .late { text-shadow: 0 2px 28px rgba(4, 5, 9, 0.4); }
 .copy.top { bottom: auto; top: calc(15svh + env(safe-area-inset-top, 0px)); }
+/* an edgeless pool of shade under each block of copy, so it reads on any frame */
+.copy::before, .late::before {
+  content: ""; position: absolute; inset: -38% -30% -38% -22%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(4, 5, 9, 0.62), rgba(4, 5, 9, 0.32) 60%, transparent);
+}
+.late { isolation: isolate; }
+.copy { isolation: isolate; }
 .copy h1 { font-size: clamp(3.2rem, 11vw, 9.5rem); }
 .copy h2 { font-size: clamp(2.6rem, 8vw, 6.5rem); }
 .copy p { font-size: clamp(1.02rem, 1.6vw, 1.25rem); color: rgba(236, 230, 218, 0.86); max-width: 34ch; }
@@ -142,7 +153,9 @@ footer .inner { max-width: 72rem; margin: 0 auto; display: flex; flex-wrap: wrap
   .night .inner { grid-template-columns: minmax(0, 1fr); }
   .night h2 { position: static; }
   .hours li { grid-template-columns: 4.2rem minmax(0, 1fr); gap: 14px; }
-  .late, .late.low { top: auto; bottom: calc(46svh + env(safe-area-inset-bottom, 0px)); }
+  .late { bottom: auto; top: calc(14svh + env(safe-area-inset-top, 0px)); }
+  .late.low { top: auto; bottom: calc(10svh + env(safe-area-inset-bottom, 0px)); }
+  .copy.top { top: auto; bottom: calc(9svh + env(safe-area-inset-bottom, 0px)); }
   .clock { min-width: 0; }
   .clock .ph { display: none; }
 }
@@ -156,7 +169,7 @@ footer .inner { max-width: 72rem; margin: 0 auto; display: flex; flex-wrap: wrap
 <header class="bar">
   <a class="mark" href="#top">Oriel</a>
   <div class="clock" aria-live="off" aria-label="Sky clock for the film on screen">
-    <div><b id="clock-time">18:40</b> · sun <span id="clock-sun">+6.0°</span></div>
+    <div><b id="clock-time">18:58</b> · sun <span id="clock-sun">+3.0°</span></div>
     <div class="ph" id="clock-phase">Golden hour</div>
   </div>
 </header>
@@ -166,26 +179,26 @@ footer .inner { max-width: 72rem; margin: 0 auto; display: flex; flex-wrap: wrap
     <div class="stage">
       <picture>
         <source media="(max-aspect-ratio: 3/4)" srcset="{{ARRIVAL_PORTRAIT_JPG}}">
-        <img src="{{ARRIVAL_JPG}}" alt="Sand dunes at golden hour under a low sun, with a small round house far off on a ridge." width="1600" height="900" fetchpriority="high">
+        <img src="{{ARRIVAL_JPG}}" alt="Sand dunes at sunset, a round glass house with a white observatory dome on the ridge ahead." width="1600" height="900" fetchpriority="high">
       </picture>
       <video data-src="{{ARRIVAL_MP4}}" data-src-portrait="{{ARRIVAL_PORTRAIT_MP4}}" muted playsinline preload="none" aria-hidden="true"></video>
       <div class="copy" data-copy>
-        <span class="k">High desert · 2,400 m</span>
+        <span class="k">High desert · 2,400 m · 8 rooms</span>
         <h1>Come for the dark.</h1>
-        <p>Oriel is a house of eight rooms on a dune ridge, built around one thing: the night sky.</p>
+        <p>A house on a dune ridge, 140 km from the nearest streetlight. You arrive before sunset and stay up for the sky you have only seen in photographs.</p>
       </div>
-      <p class="late low" data-late="0.5">As the sun goes, <i>the ring lights up.</i></p>
+      <p class="late low" data-late="0.5">Sunset, 19:12. <i>The ring lights up for dinner.</i></p>
       <span class="cue" aria-hidden="true">Scroll to arrive</span>
     </div>
   </section>
 
   <section class="dark" aria-label="Why here">
     <div class="inner">
-      <p class="read" data-read>Most people have never seen the Milky Way from home. Up here it rises over the dunes every clear night, bright enough to cast a shadow.</p>
+      <p class="read" data-read>A third of the world can no longer see the Milky Way from home. Up here it rises over the dunes every clear night, bright enough to throw your shadow on the sand.</p>
       <div class="facts">
-        <div class="fact"><span class="n">2,400<small>m</small></span><span class="l">Above sea level, above the haze</span></div>
-        <div class="fact"><span class="n">1<small>Bortle</small></span><span class="l">The darkest class of sky</span></div>
-        <div class="fact"><span class="n">8</span><span class="l">Rooms around the ring</span></div>
+        <div class="fact"><span class="n">2,400<small>m</small></span><span class="l">Above sea level, above the dust and haze</span></div>
+        <div class="fact"><span class="n">1<small>Bortle</small></span><span class="l">The darkest sky on the scale</span></div>
+        <div class="fact"><span class="n">8</span><span class="l">Rooms, so never more than 16 guests</span></div>
         <div class="fact"><span class="n">22:00</span><span class="l">Every light on the ridge goes out</span></div>
       </div>
     </div>
@@ -195,13 +208,13 @@ footer .inner { max-width: 72rem; margin: 0 auto; display: flex; flex-wrap: wrap
     <div class="stage">
       <picture>
         <source media="(max-aspect-ratio: 3/4)" srcset="{{NIGHT_PORTRAIT_JPG}}">
-        <img src="{{NIGHT_JPG}}" alt="The house at night, its ring of windows glowing, the dome closed." width="1600" height="900" loading="lazy">
+        <img src="{{NIGHT_JPG}}" alt="The house at night: lit windows on a basalt base, the white dome still closed." width="1600" height="900" loading="lazy">
       </picture>
       <video data-src="{{NIGHT_MP4}}" data-src-portrait="{{NIGHT_PORTRAIT_MP4}}" muted playsinline preload="none" aria-hidden="true"></video>
       <div class="copy top" data-copy>
-        <span class="k">The dome · 10 pm</span>
+        <span class="k">22:10 · The dome</span>
         <h2>Then the roof opens.</h2>
-        <p>A 400 mm telescope sits under the dome. Guests use it every night, with an astronomer at the eyepiece beside them.</p>
+        <p>Under it is a 400 mm telescope, and an astronomer who stays at the eyepiece with you until you have seen what you came for.</p>
       </div>
       <p class="late green" data-late="0.68">Point at anything. <i>Someone will tell you what it is.</i></p>
     </div>
@@ -211,11 +224,11 @@ footer .inner { max-width: 72rem; margin: 0 auto; display: flex; flex-wrap: wrap
     <div class="inner">
       <h2 id="night-h">How a night runs</h2>
       <ol class="hours">
-        <li><time>18:40</time><div><h3>Arrive before sunset</h3><p>The track ends at the foot of the ridge. You walk the last 300 metres between low lights.</p></div></li>
-        <li><time>19:45</time><div><h3>Dinner on the ring</h3><p>One long table inside the glass, facing west, while the sky goes from orange to violet.</p></div></li>
-        <li><time>22:00</time><div><h3>Lights out</h3><p>Red lamps only from here on. Your eyes take about twenty minutes to adjust to the dark.</p></div></li>
-        <li><time>22:10</time><div><h3>The dome opens</h3><p>The astronomer takes the first look, then it's yours: Saturn, the Orion Nebula, galaxies 30 million light years away.</p></div></li>
-        <li><time>04:30</time><div><h3>Coffee at first light</h3><p>Anyone still awake watches the zodiacal light rise before dawn. Everyone else sleeps in.</p></div></li>
+        <li><time>18:40</time><div><h3>Arrive before sunset</h3><p>The track stops at the foot of the ridge. You walk the last 300 metres between low lamps, the sand still warm underfoot.</p></div></li>
+        <li><time>19:45</time><div><h3>Dinner on the ring</h3><p>One table for sixteen behind the glass, facing west, while the sky goes orange, then violet, then black.</p></div></li>
+        <li><time>22:00</time><div><h3>Lights out</h3><p>Red lamps only from here on. Give your eyes twenty minutes and the sky fills in while you wait.</p></div></li>
+        <li><time>22:10</time><div><h3>The dome opens</h3><p>Saturn's rings first. Then the Orion Nebula. Then a galaxy whose light left it 30 million years ago.</p></div></li>
+        <li><time>04:30</time><div><h3>Coffee at first light</h3><p>Whoever is still up watches the zodiacal light climb before dawn. Everyone else sleeps through breakfast.</p></div></li>
       </ol>
     </div>
   </section>
@@ -224,7 +237,7 @@ footer .inner { max-width: 72rem; margin: 0 auto; display: flex; flex-wrap: wrap
     <img src="{{CLOSE_JPG}}" alt="" width="1600" height="900" loading="lazy">
     <div class="inner">
       <h2 id="close-h">Eight rooms. No moon.</h2>
-      <p>Oriel opens for the dark week around each new moon. Leave your email and we'll write when the next one is announced.</p>
+      <p>Oriel only opens for the dark week around each new moon. Leave your email and you'll hear about the next one before anyone else.</p>
       <form id="wait" novalidate>
         <label for="email" class="note" style="flex-basis:100%">Email address</label>
         <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
@@ -238,7 +251,7 @@ footer .inner { max-width: 72rem; margin: 0 auto; display: flex; flex-wrap: wrap
 <footer>
   <div class="inner">
     <span>Oriel is a fictional house, made to demonstrate scroll-scrubbed film.</span>
-    <span>Films rendered in three.js · GSAP ScrollTrigger · Lenis</span>
+    <span>Films and images generated with AI · GSAP ScrollTrigger · Lenis</span>
   </div>
 </footer>
 

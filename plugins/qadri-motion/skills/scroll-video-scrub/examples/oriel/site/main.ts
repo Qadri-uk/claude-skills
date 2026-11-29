@@ -4,10 +4,10 @@ import { videoScrub } from '../../../scripts/scrub';
 
 declare const Lenis: any;
 
-// Each film's sky, matching the values the films were rendered with.
+// Each film's sky: the time and sun angle the footage shows at each point of the scroll.
 const CLOCKS = {
-  arrival: { from: 18 * 60 + 40, to: 19 * 60 + 42, sunFrom: 6, sunTo: -5.5 },
-  night: { from: 21 * 60 + 58, to: 23 * 60 + 50, sunFrom: -13, sunTo: -24 },
+  arrival: { from: 18 * 60 + 58, to: 19 * 60 + 26, sunFrom: 3, sunTo: -3.5 },
+  night: { from: 21 * 60 + 58, to: 22 * 60 + 34, sunFrom: -14, sunTo: -21 },
 } as const;
 const phase = (e: number) =>
   e > 0 ? 'Golden hour' : e > -6 ? 'Civil twilight · blue hour' : e > -12 ? 'Nautical twilight' : e > -18 ? 'Astronomical twilight' : 'Astronomical night';
