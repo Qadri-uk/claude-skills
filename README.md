@@ -84,8 +84,8 @@ Review the diff before merging: an upstream change is new instructions for Claud
 The `Upstream skill updates` GitHub Action runs this monthly and opens a pull request.
 If a plugin nears a limit, move a source to another plugin by changing its `plugin` field.
 
-Skills written here rather than vendored: `scroll-story-site`, `web-video-backgrounds`
-(qadri-motion), `website-type-playbooks`, `_proactive` (qadri-design).
+Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scrub`,
+`web-video-backgrounds` (qadri-motion), `website-type-playbooks`, `_proactive` (qadri-design).
 
 ## Update
 `npx skills update -g` on each machine; cloud sessions always pull latest.
@@ -600,6 +600,7 @@ Skills written here rather than vendored: `scroll-story-site`, `web-video-backgr
 - scroll-story-site
 - scroll-text-highlight-reading
 - scroll-video-chapters
+- scroll-video-scrub
 - scroll-video-website
 - scroll-world
 - scroll-world-storytelling
