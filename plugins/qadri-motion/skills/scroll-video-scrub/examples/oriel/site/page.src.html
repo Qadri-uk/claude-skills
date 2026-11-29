@@ -1,0 +1,248 @@
+<title>Oriel Night House</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700&family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: a dark-sky house told in five chapters; two scroll-driven films bracket a quiet typographic night. */
+:root {
+  --ink: #07080d;        /* night ground */
+  --ink-2: #10121b;      /* raised night */
+  --star: #ece6da;       /* warm starlight text */
+  --dust: #9a98a6;       /* secondary text */
+  --sand: #cf9364;       /* dune at golden hour */
+  --ember: #ffab66;      /* the ring of lights */
+  --laser: #7dff9a;      /* the astronomer's pointer, used once */
+  --line: rgba(236, 230, 218, 0.14);
+  --display: "Syne", "Avenir Next", "Futura", system-ui, sans-serif;
+  --body: "Hanken Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: dark;
+}
+html, body { overflow-x: clip; }
+video:not([src]) { visibility: hidden; }
+body { background: var(--ink); color: var(--star); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.035em; line-height: 0.95; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+
+/* grain over everything, so dark gradients never band */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- bar and sky clock ---------- */
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) var(--gutter-r) 14px var(--gutter);
+  pointer-events: none;
+}
+.mark { font: 700 15px/1 var(--display); letter-spacing: 0.32em; text-transform: uppercase; pointer-events: auto; text-decoration: none; }
+.clock {
+  font: 400 11px/1.35 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; text-align: right;
+  color: var(--star); padding: 8px 12px; border: 1px solid var(--line); border-radius: 2px;
+  background: rgba(7, 8, 13, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-variant-numeric: tabular-nums; min-width: 15.5em;
+}
+.clock b { font-weight: 400; color: var(--ember); }
+.clock .ph { color: var(--dust); }
+
+/* ---------- film chapters ---------- */
+.film { position: relative; height: 320svh; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--ink); }
+.stage > picture img, .stage > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.stage::after { /* vignette and a floor of shadow for the copy */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(4, 5, 9, 0.55)),
+              linear-gradient(to right, rgba(4, 5, 9, 0.42), transparent 58%),
+              linear-gradient(to top, rgba(4, 5, 9, 0.72), transparent 42%);
+}
+.copy {
+  position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter-r); bottom: calc(9svh + env(safe-area-inset-bottom, 0px));
+  display: grid; gap: 18px; max-width: 40rem;
+}
+.copy .k { font: 400 11px/1 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: rgba(236, 230, 218, 0.8); }
+.copy h1, .copy h2, .copy p, .late { text-shadow: 0 2px 28px rgba(4, 5, 9, 0.4); }
+.copy.top { bottom: auto; top: calc(15svh + env(safe-area-inset-top, 0px)); }
+.copy h1 { font-size: clamp(3.2rem, 11vw, 9.5rem); }
+.copy h2 { font-size: clamp(2.6rem, 8vw, 6.5rem); }
+.copy p { font-size: clamp(1.02rem, 1.6vw, 1.25rem); color: rgba(236, 230, 218, 0.86); max-width: 34ch; }
+.late {
+  position: absolute; z-index: 2; right: var(--gutter-r); top: calc(22svh + env(safe-area-inset-top, 0px));
+  max-width: 19ch; text-align: right; font: 500 clamp(1.1rem, 2vw, 1.5rem)/1.3 var(--display); letter-spacing: -0.01em;
+}
+.late i { font-style: normal; color: var(--ember); }
+.late.low { top: auto; bottom: calc(13svh + env(safe-area-inset-bottom, 0px)); }
+.late.green i { color: var(--laser); }
+.cue {
+  position: absolute; z-index: 2; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); translate: -50% 0;
+  font: 400 10px/1 var(--mono); letter-spacing: 0.3em; text-transform: uppercase; color: var(--dust);
+}
+
+/* ---------- the quiet chapter ---------- */
+.dark { padding-block: clamp(96px, 18vh, 200px); padding-left: var(--gutter); padding-right: var(--gutter-r); }
+.dark .inner { max-width: 72rem; margin: 0 auto; display: grid; gap: clamp(56px, 9vh, 96px); }
+.read { font: 500 clamp(1.9rem, 4.6vw, 4.1rem)/1.08 var(--display); letter-spacing: -0.03em; max-width: 22ch; text-wrap: balance; }
+.read .w { display: inline-block; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.fact { padding: 22px 20px 0 0; display: grid; gap: 8px; min-width: 0; }
+.fact + .fact { padding-left: 20px; border-left: 1px solid var(--line); }
+.fact .n { font: 500 clamp(2rem, 4vw, 3.2rem)/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.fact .n small { font-size: 0.45em; letter-spacing: 0; color: var(--dust); margin-left: 2px; }
+.fact .l { font: 400 12px/1.45 var(--mono); color: var(--dust); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ---------- the night, hour by hour ---------- */
+.night { padding-block: clamp(72px, 14vh, 160px); padding-left: var(--gutter); padding-right: var(--gutter-r); border-top: 1px solid var(--line); }
+.night .inner { max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); }
+.night h2 { font-size: clamp(2.4rem, 5.2vw, 4.4rem); position: sticky; top: 18vh; align-self: start; }
+.hours { list-style: none; margin: 0; padding: 0; display: grid; }
+.hours li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 20px; padding-block: 26px; border-bottom: 1px solid var(--line); }
+.hours time { font: 400 13px/1.9 var(--mono); color: var(--ember); font-variant-numeric: tabular-nums; }
+.hours h3 { font: 500 1.35rem/1.2 var(--display); letter-spacing: -0.015em; margin-bottom: 6px; }
+.hours p { color: var(--dust); max-width: 46ch; }
+
+/* ---------- close ---------- */
+.close { position: relative; min-height: 92svh; display: grid; align-items: end; overflow: hidden; }
+.close img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.close::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7, 8, 13, 0.96) 18%, rgba(7, 8, 13, 0.2) 70%, rgba(7, 8, 13, 0.55)); }
+.close .inner {
+  position: relative; z-index: 1; width: 100%; max-width: 72rem; margin: 0 auto; display: grid; gap: 22px;
+  padding-block: 0 clamp(56px, 10vh, 110px); padding-left: var(--gutter); padding-right: var(--gutter-r); box-sizing: border-box;
+}
+.close h2 { font-size: clamp(2.6rem, 7.5vw, 6.2rem); max-width: 14ch; }
+.close p { color: rgba(236, 230, 218, 0.82); max-width: 44ch; }
+form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; max-width: 34rem; }
+input[type="email"] {
+  flex: 1 1 15rem; min-width: 0; font: 400 16px/1 var(--body); color: var(--star); background: rgba(16, 18, 27, 0.7);
+  border: 1px solid var(--line); border-radius: 2px; padding: 15px 16px;
+}
+input::placeholder { color: #7d7b88; }
+button {
+  font: 500 14px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+  color: var(--ink); background: var(--ember); border: 0; border-radius: 2px; padding: 15px 22px;
+  transition: background 0.2s;
+}
+button:hover { background: #ffc08a; }
+.note { font: 400 12px/1.5 var(--mono); color: var(--dust); min-height: 1.5em; }
+
+footer {
+  padding-block: 40px; padding-left: var(--gutter); padding-right: var(--gutter-r); border-top: 1px solid var(--line);
+  font: 400 12px/1.6 var(--mono); color: var(--dust);
+}
+footer .inner { max-width: 72rem; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+
+@media (max-width: 760px) {
+  .film { height: 230svh; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .fact:nth-child(3) { padding-left: 0; border-left: 0; }
+  .night .inner { grid-template-columns: minmax(0, 1fr); }
+  .night h2 { position: static; }
+  .hours li { grid-template-columns: 4.2rem minmax(0, 1fr); gap: 14px; }
+  .late, .late.low { top: auto; bottom: calc(46svh + env(safe-area-inset-bottom, 0px)); }
+  .clock { min-width: 0; }
+  .clock .ph { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film { height: auto; }
+  .stage { position: relative; height: 100svh; }
+  .cue { display: none; }
+}
+</style>
+
+<header class="bar">
+  <a class="mark" href="#top">Oriel</a>
+  <div class="clock" aria-live="off" aria-label="Sky clock for the film on screen">
+    <div><b id="clock-time">18:40</b> · sun <span id="clock-sun">+6.0°</span></div>
+    <div class="ph" id="clock-phase">Golden hour</div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="film" data-scrub data-clock="arrival" aria-label="Arrival, from golden hour to blue hour">
+    <div class="stage">
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" srcset="{{ARRIVAL_PORTRAIT_JPG}}">
+        <img src="{{ARRIVAL_JPG}}" alt="Sand dunes at golden hour under a low sun, with a small round house far off on a ridge." width="1600" height="900" fetchpriority="high">
+      </picture>
+      <video data-src="{{ARRIVAL_MP4}}" data-src-portrait="{{ARRIVAL_PORTRAIT_MP4}}" muted playsinline preload="none" aria-hidden="true"></video>
+      <div class="copy" data-copy>
+        <span class="k">High desert · 2,400 m</span>
+        <h1>Come for the dark.</h1>
+        <p>Oriel is a house of eight rooms on a dune ridge, built around one thing: the night sky.</p>
+      </div>
+      <p class="late low" data-late="0.5">As the sun goes, <i>the ring lights up.</i></p>
+      <span class="cue" aria-hidden="true">Scroll to arrive</span>
+    </div>
+  </section>
+
+  <section class="dark" aria-label="Why here">
+    <div class="inner">
+      <p class="read" data-read>Most people have never seen the Milky Way from home. Up here it rises over the dunes every clear night, bright enough to cast a shadow.</p>
+      <div class="facts">
+        <div class="fact"><span class="n">2,400<small>m</small></span><span class="l">Above sea level, above the haze</span></div>
+        <div class="fact"><span class="n">1<small>Bortle</small></span><span class="l">The darkest class of sky</span></div>
+        <div class="fact"><span class="n">8</span><span class="l">Rooms around the ring</span></div>
+        <div class="fact"><span class="n">22:00</span><span class="l">Every light on the ridge goes out</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="film" data-scrub data-clock="night" aria-label="Night, the dome opens">
+    <div class="stage">
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" srcset="{{NIGHT_PORTRAIT_JPG}}">
+        <img src="{{NIGHT_JPG}}" alt="The house at night, its ring of windows glowing, the dome closed." width="1600" height="900" loading="lazy">
+      </picture>
+      <video data-src="{{NIGHT_MP4}}" data-src-portrait="{{NIGHT_PORTRAIT_MP4}}" muted playsinline preload="none" aria-hidden="true"></video>
+      <div class="copy top" data-copy>
+        <span class="k">The dome · 10 pm</span>
+        <h2>Then the roof opens.</h2>
+        <p>A 400 mm telescope sits under the dome. Guests use it every night, with an astronomer at the eyepiece beside them.</p>
+      </div>
+      <p class="late green" data-late="0.68">Point at anything. <i>Someone will tell you what it is.</i></p>
+    </div>
+  </section>
+
+  <section class="night" aria-labelledby="night-h">
+    <div class="inner">
+      <h2 id="night-h">How a night runs</h2>
+      <ol class="hours">
+        <li><time>18:40</time><div><h3>Arrive before sunset</h3><p>The track ends at the foot of the ridge. You walk the last 300 metres between low lights.</p></div></li>
+        <li><time>19:45</time><div><h3>Dinner on the ring</h3><p>One long table inside the glass, facing west, while the sky goes from orange to violet.</p></div></li>
+        <li><time>22:00</time><div><h3>Lights out</h3><p>Red lamps only from here on. Your eyes take about twenty minutes to adjust to the dark.</p></div></li>
+        <li><time>22:10</time><div><h3>The dome opens</h3><p>The astronomer takes the first look, then it's yours: Saturn, the Orion Nebula, galaxies 30 million light years away.</p></div></li>
+        <li><time>04:30</time><div><h3>Coffee at first light</h3><p>Anyone still awake watches the zodiacal light rise before dawn. Everyone else sleeps in.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <img src="{{CLOSE_JPG}}" alt="" width="1600" height="900" loading="lazy">
+    <div class="inner">
+      <h2 id="close-h">Eight rooms. No moon.</h2>
+      <p>Oriel opens for the dark week around each new moon. Leave your email and we'll write when the next one is announced.</p>
+      <form id="wait" novalidate>
+        <label for="email" class="note" style="flex-basis:100%">Email address</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Join the list</button>
+        <p class="note" id="wait-note" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="inner">
+    <span>Oriel is a fictional house, made to demonstrate scroll-scrubbed film.</span>
+    <span>Films rendered in three.js · GSAP ScrollTrigger · Lenis</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>{{MAIN_JS}}</script>

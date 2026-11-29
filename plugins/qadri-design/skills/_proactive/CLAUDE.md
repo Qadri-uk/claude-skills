@@ -56,7 +56,8 @@ proposed for them. Then build.
      scroll film (architecture, property, construction, product build) -> cinematic-3d-story
      (qadri-3d): story clock, camera language, real CC0 imagery, AI visualisation plates,
      phone performance fixes and a one-file Artifact build.
-   - Any background or hero video -> web-video-backgrounds.
+   - Any background or hero video -> web-video-backgrounds. Any video that scrubs with the
+     scroll -> scroll-video-scrub (tested engine; run its check-scrub.mjs before calling it done).
    - Any 3D / WebGL / shader -> threejs-* skills (CloudAI-X set first); advanced graphics,
      particles, post-fx, model-viewer/AR, splats and gradient/grain backgrounds live in the
      qadri-3d plugin (threejs-skill-router, particles-router, shader-router, postfx-router).

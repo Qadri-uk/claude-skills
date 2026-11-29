@@ -9,15 +9,57 @@ A scroll story is a page split into **chapters**. Each chapter pins, plays one i
 driven by scroll progress, then releases. The craft is mostly editorial: the
 technique serves the beat, not the other way round.
 
-## 1. Write the story before any code
+## 1. Write the brief as a shot list before any code
 
-List 4-7 beats. For each: what the visitor sees, the one sentence they read, and the
-motion that carries it. Assign each beat ONE primary technique from the table. Two
-heavy techniques in one beat is the most common way these pages get slow and noisy.
+Vague briefs ("a cool animated landing page") give generic fade-ups. A brief that reads
+like a director's shot list gives a page people remember. Write this down first, show
+it to the user, and build from it. It is also the prompt for any sub-agent.
+
+```markdown
+# <Site>: build brief
+
+## The idea (one sentence the whole page serves)
+"Scroll IS the descent: from above the clouds to a table set at sea."
+
+## Stack and rules
+<stack> + GSAP ScrollTrigger + Lenis. All copy, brand and media paths in one config
+file. Content readable with JS off; reduced motion shows each chapter's end state.
+
+## Signature moment
+The one beat a visitor screenshots or sends to a friend, and the chapter it lives in.
+
+## Chapters
+| # | Job (why it exists) | What the visitor sees | The line they read | Motion (exact) | Technique / skill | Asset |
+|---|---|---|---|---|---|---|
+| 1 | Hook | Clouds part, ship far below | "Leave the shore behind." | Scrubbed film, 300svh, heavy ease 0.08; line in at 5%, out at 80% | `scroll-video-scrub` | descent.mp4 (or labelled placeholder) |
+| 2 | ... | ... | ... | ... | ... | ... |
+
+## Gotchas this build must avoid
+The technical traps for the techniques chosen (each technique skill lists its own).
+Copy them here so the first build is the good build.
+
+## Done means
+The verification each chapter must pass (section 5), at 1440px and 360px.
+```
+
+Rules for the chapter list:
+
+- **4-7 chapters, one primary technique each** (table below). Two heavy techniques in one
+  chapter is the most common way these pages get slow and noisy.
+- **Vary the motion.** No two neighbouring chapters use the same technique, and nothing
+  defaults to fade-up-on-enter. Quiet typographic chapters between heavy ones make the
+  heavy ones land.
+- **Describe hard motion exactly**: what is pinned, for how many svh, what is scrubbed,
+  what triggers it, what it eases toward. Leave styling latitude, never motion latitude.
+- **Real assets or labelled placeholders.** A brief with the actual footage and photos
+  beats any description. When one is missing, render a placeholder that names what goes
+  there, so layout and motion still read.
+- **Build and verify one chapter at a time**, in order. Don't scaffold all of them first.
 
 | Beat needs | Technique | Load this skill |
 |---|---|---|
-| Camera moves through a rendered world | Scrubbed frame sequence / video | `scroll-film`, `image-sequence-scrubbing`, `hero-video-scrub-apple`, `scroll-video-website` |
+| Camera moves through filmed or rendered footage | Scrubbed video | `scroll-video-scrub` (tested engine, encode and check scripts) |
+| Same, but needs transparency, frame-exact sync or more than ~10 s | Scrubbed frame sequence | `scroll-film`, `image-sequence-scrubbing` |
 | A whole world built from nothing to finished, as a film (vision to completion) | One procedural three.js world on a story clock, dissolving into photoreal plates | `cinematic-3d-story` (qadri-3d) |
 | Real-time 3D object turning or exploding | Three.js / R3F on a pinned canvas | `threejs-fundamentals`, `react-three-fiber`, `build-threejs-scroll-worlds` (qadri-3d: `threejs-product-viewer`, `threejs-splats`) |
 | Layers sliding at different depths | Parallax depth layers | `parallax-depth-systems`, `scroll-parallax-layers-depth`, `threejs-parallax` |
@@ -155,7 +197,8 @@ In the page:
   template's `check-pages.mjs` enforces it).
 - **Reduced motion.** With `prefers-reduced-motion: reduce`, no Lenis and no scrub:
   show each chapter's end state, swap scrubbed video for its poster frame. See `accessible-animation`.
-- **Phones.** Test at 360px. Shorten chapters (`h-[200svh]` instead of 300), use
+- **Phones.** Set `overflow-x: clip` on `html` and `body`, never `overflow: hidden`, which
+  breaks `position: sticky`. Test at 360px. Shorten chapters (`h-[200svh]` instead of 300), use
   portrait frame sets, cap canvas DPR at 2, and drop parallax layers to 2-3. See
   `scroll-mobile-performance-strategy`.
 - **Budget.** Initial JS under ~120 KB gzip with GSAP + Lenis. Lazy-load frame sequences
@@ -169,5 +212,7 @@ In the page:
 
 Run the build. Then scroll the page in Playwright or chrome-devtools: capture a
 screenshot at 0%, 25%, 50%, 75% and 100% of each chapter (`frame-capture`), at 1440px
-and at 360px, plus one pass with `reducedMotion: 'reduce'`. Run the motion review
+and at 360px, plus one pass with `reducedMotion: 'reduce'`. For every scrubbed film, run
+`scroll-video-scrub`'s `check-scrub.mjs`: it proves each film scrubs and paints, instead of
+trusting a preview tab, which pauses animation when hidden. Run the motion review
 skills (`scroll-audit`, `emil-review-animations`) before calling it done.
