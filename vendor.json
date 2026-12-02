@@ -7,14 +7,15 @@
       "plugin": "qadri-motion",
       "path": "skills",
       "prefix": "emil-",
-      "sha": "0f2e23b32bb1265e84cff8d3e75785fec953fb1b",
-      "fetched": "2026-11-15",
+      "sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "fetched": "2026-12-02",
       "skills": [
         "emil-animate",
         "emil-animate-expo",
         "emil-animation-performance",
         "emil-animation-vocabulary",
         "emil-apple-design",
+        "emil-ask-emil",
         "emil-ask-sonner",
         "emil-break-ui",
         "emil-choreograph",
@@ -36,7 +37,7 @@
       "license": "MIT",
       "plugin": "qadri-motion",
       "sha": "837d7268fc4a3cf5b1f8904616ec97c7485e3eda",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "framer-motion-core",
         "framer-motion-gestures",
@@ -80,8 +81,8 @@
         "ambient-section-particles",
         "build-threejs-scroll-worlds"
       ],
-      "sha": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
-      "fetched": "2026-11-15",
+      "sha": "a207db3baf42c07aa13323ee6830da1081da4a24",
+      "fetched": "2026-12-02",
       "skills": [
         "add-shader-cursor-trail",
         "ambient-section-particles",
@@ -153,7 +154,7 @@
         "scroll-shader-transition-sections"
       ],
       "sha": "592ae7f1bf52c33c0491cc6c8d8c1b830d38f7e8",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "color-oklch-palettes",
         "css-scroll-driven-animations",
@@ -200,7 +201,7 @@
         "gsap-vanilla"
       ],
       "sha": "8ddf542ec239b018ba43ce0878842205c529b1c6",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "gsap-astro",
         "gsap-vanilla"
@@ -214,8 +215,8 @@
       "only": [
         "astro-view-transitions"
       ],
-      "sha": "479b264ec17cc5fafbf36287a1087472d3a386d3",
-      "fetched": "2026-11-15",
+      "sha": "6e2c62b1c84e1ed1a1edba53441c43dfc5ed562d",
+      "fetched": "2026-12-02",
       "skills": [
         "astro-view-transitions"
       ]
@@ -229,7 +230,7 @@
         "web-animation-view-transitions"
       ],
       "sha": "845a1f2833eedc494bb82e3172710c06cab547a1",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "web-animation-view-transitions"
       ]
@@ -244,8 +245,8 @@
       "rename": {
         "awwwards": "awwwards-site-builder"
       },
-      "sha": "add880bd6ec9f5592a1482846fc0dd282c9161bc",
-      "fetched": "2026-11-15",
+      "sha": "65131d38dc5206b7cac77464fe98b40137d1a5fc",
+      "fetched": "2026-12-02",
       "skills": [
         "awwwards-site-builder"
       ]
@@ -262,7 +263,7 @@
         "gsap-svg"
       ],
       "sha": "ca34912b28a6b35f09d1b9324b6f465c439fb6fe",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "gsap-flip",
         "gsap-scroll-smoother",
@@ -280,7 +281,7 @@
         "semantic-micro-interactions"
       ],
       "sha": "e7d867ddcc8cb5a34ecf5eaacaee8fc5aa117c93",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "narrative-scrollytelling",
         "semantic-micro-interactions"
@@ -295,7 +296,7 @@
         "theatre-js"
       ],
       "sha": "319a0f1aac3b3580e736d457f217d716b356aa35",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "theatre-js"
       ]
@@ -308,7 +309,7 @@
         "scroll-video-website"
       ],
       "sha": "e61e534f9e828215f25b0b153bb705988dbb90c1",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "scroll-video-website"
       ]
@@ -322,7 +323,7 @@
         "hero-loop-background"
       ],
       "sha": "eba9e40f0506a1d7f9a2f95b9ee41a14ee1e01b0",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "hero-loop-background",
         "scroll-reveal-video"
@@ -342,7 +343,7 @@
       ],
       "prefix": "motion-agent-",
       "sha": "132c9d59231cf0fd91964ee433ba9e7e0b3bbf6d",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "motion-agent-cinematic",
         "motion-agent-microstate",
@@ -360,8 +361,8 @@
         "cinematic-scroll",
         "scroll-audit"
       ],
-      "sha": "a3e1794fa0a60d398ea7fbd572a3b844b4d3fb64",
-      "fetched": "2026-11-15",
+      "sha": "674f211abfeb9707d2424d553bb5b1af3613025f",
+      "fetched": "2026-12-02",
       "skills": [
         "cinematic-scroll",
         "scroll-audit"
@@ -373,25 +374,44 @@
       "plugin": "qadri-3d",
       "path": "agent-skills/3d",
       "prefix": "3d-",
-      "sha": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
-      "fetched": "2026-11-15",
+      "sha": "a207db3baf42c07aa13323ee6830da1081da4a24",
+      "fetched": "2026-12-02",
       "skills": [
         "3d-3d-cloth-material",
+        "3d-3d-construction-sequence",
         "3d-3d-falling-leaves",
+        "3d-3d-feature-objects",
         "3d-3d-four-seasons",
+        "3d-3d-harbour-water",
         "3d-3d-high-poly-models",
         "3d-3d-high-resolution-textures",
+        "3d-3d-kasumidera-ultra-realism",
         "3d-3d-metal-material",
+        "3d-3d-modular-buildings",
         "3d-3d-orbit-inspect-demo",
         "3d-3d-paper-material",
         "3d-3d-retina-resolution",
         "3d-3d-sky-background",
         "3d-3d-sky-rays",
+        "3d-3d-survey-scan",
         "3d-3d-ultra-realistic-water",
         "3d-3d-underwater-god-rays",
         "3d-3d-virtual-tour",
         "3d-3d-wood-lighting-scorecard",
-        "3d-3d-wood-material"
+        "3d-3d-wood-material",
+        "3d-animate-procedural-birds",
+        "3d-control-camera-lenses",
+        "3d-endless-riding-parallax",
+        "3d-forest-floor-specimen",
+        "3d-hover-particle-dissolve",
+        "3d-interactive-topography",
+        "3d-light-a-threejs-workspace",
+        "3d-model-threejs-control-icons",
+        "3d-perching-butterfly",
+        "3d-relight-painted-surfaces",
+        "3d-ride-particles-and-clouds",
+        "3d-scroll-fisheye-dolly-zoom",
+        "3d-woodland-chapter-cameras"
       ]
     },
     {
@@ -400,8 +420,8 @@
       "plugin": "qadri-design",
       "path": "agent-skills/illustration",
       "prefix": "illustration-",
-      "sha": "3cc93458c4949c39a04e938ea7892a1d6d3d40bf",
-      "fetched": "2026-11-15",
+      "sha": "a207db3baf42c07aa13323ee6830da1081da4a24",
+      "fetched": "2026-12-02",
       "skills": [
         "illustration-illustration-bold-pop",
         "illustration-illustration-flat",
@@ -424,14 +444,15 @@
       "repo": "scottstts/threejs-awesome-graphics-agent-skills",
       "plugin": "qadri-3d",
       "path": "skills",
-      "sha": "53eb5a24097425d82532ec33697ad472750132a4",
-      "fetched": "2026-11-15",
+      "sha": "3bd9528cd38c957b213692e1919d8282f1af59be",
+      "fetched": "2026-12-02",
       "skills": [
         "threejs-atmosphere-aerial-perspective",
         "threejs-bloom",
         "threejs-camera-direction",
         "threejs-exposure-color-grading",
         "threejs-image-pipeline",
+        "threejs-lighting-and-gi",
         "threejs-parallax-occlusion-mapping",
         "threejs-precipitation-surfaces",
         "threejs-procedural-animation",
@@ -443,11 +464,14 @@
         "threejs-procedural-vegetation",
         "threejs-procedural-vfx",
         "threejs-raymarched-space-effects",
+        "threejs-reference-reading",
         "threejs-screen-space-ambient-occlusion",
         "threejs-shadow-systems",
         "threejs-skill-router",
         "threejs-spectral-ocean",
+        "threejs-temporal-stability",
         "threejs-temporal-surfaces",
+        "threejs-terrain-and-landscapes",
         "threejs-visual-validation",
         "threejs-volumetric-clouds",
         "threejs-water-optics"
@@ -479,8 +503,8 @@
         "r3f-performance",
         "r3f-router"
       ],
-      "sha": "0a2807fad1503247b936220c0d5cc08f73368a0d",
-      "fetched": "2026-11-15",
+      "sha": "fd5f734b5fad191dd5a10c0dee2fdfd383f1b8b8",
+      "fetched": "2026-12-02",
       "skills": [
         "particles-gpu",
         "particles-lifecycle",
@@ -516,7 +540,7 @@
         "threejs-product-viewer"
       ],
       "sha": "a8150ad12ca565c36fcc609ede06bed0acc74523",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "360-product-spin",
         "3d-asset-optimization",
@@ -535,7 +559,7 @@
         "web3d-model-viewer"
       ],
       "sha": "ac4464c88ea395fc7df938de8db912b81d18c768",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "threejs-splats",
         "web3d-model-viewer"
@@ -546,7 +570,7 @@
       "repo": "judyzz/threejs-parallax-skill",
       "plugin": "qadri-3d",
       "sha": "2e9e083cba725a734791710ccc043116572f0be7",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "threejs-parallax"
       ]
@@ -559,8 +583,8 @@
       "only": [
         "webgl-components"
       ],
-      "sha": "cf1c0094e1826230623ecdb6e7b3c44bdfc593c3",
-      "fetched": "2026-11-15",
+      "sha": "ba52b2f3b47051ddc4e2d76352ff51ccd532276d",
+      "fetched": "2026-12-02",
       "skills": [
         "webgl-components"
       ]
@@ -574,8 +598,8 @@
         "grainient",
         "atmosphere-shader"
       ],
-      "sha": "634a7057c0776806115f91a418bdc3862cc8d53c",
-      "fetched": "2026-11-15",
+      "sha": "4d06ab5f9c9f3ee61dd28f0dfc183582dba40d35",
+      "fetched": "2026-12-02",
       "skills": [
         "atmosphere-shader",
         "grainient"
@@ -587,7 +611,7 @@
       "plugin": "qadri-3d",
       "path": "skills",
       "sha": "86119af66aeb39a6414777f75680fc2119201458",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "gradient-mesh"
       ]
@@ -600,8 +624,8 @@
       "only": [
         "taste-skill"
       ],
-      "sha": "f6b76575f949707b4e3c37cd86cb44b0b98643e8",
-      "fetched": "2026-11-15",
+      "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "fetched": "2026-12-02",
       "skills": [
         "taste-skill"
       ]
@@ -618,7 +642,7 @@
       ],
       "prefix": "style-",
       "sha": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "style-agentic",
         "style-ant",
@@ -698,8 +722,8 @@
         "better-ui",
         "better-interface"
       ],
-      "sha": "a72290d140249813898ba8648becf6415abcb059",
-      "fetched": "2026-11-15",
+      "sha": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "fetched": "2026-12-02",
       "skills": [
         "better-colors",
         "better-interface",
@@ -713,8 +737,8 @@
       "repo": "jakubkrehel/oklch-skill",
       "plugin": "qadri-design",
       "path": "skills",
-      "sha": "0e81f040e16d48fcc61d3e1b7ea548542371321f",
-      "fetched": "2026-11-15",
+      "sha": "2469109f55390855d448da1c3ed574da4055b5ab",
+      "fetched": "2026-12-02",
       "skills": [
         "oklch-skill"
       ]
@@ -727,8 +751,8 @@
       "only": [
         "web-design-engineer"
       ],
-      "sha": "9578a34edf3c359da23d8a632b72790834961d11",
-      "fetched": "2026-11-15",
+      "sha": "f2d7adeaf53dcce3d0eb19cbffe8c04f4c636c2a",
+      "fetched": "2026-12-02",
       "skills": [
         "web-design-engineer"
       ]
@@ -747,8 +771,8 @@
         "color-theory-palette-harmony-expert",
         "dark-mode-design-expert"
       ],
-      "sha": "d47e2e5ded912f448b36da6c391be724d3e50496",
-      "fetched": "2026-11-15",
+      "sha": "f3688811a5be25896a1522bb3161532728d2db30",
+      "fetched": "2026-12-02",
       "skills": [
         "color-theory-palette-harmony-expert",
         "dark-mode-design-expert",
@@ -766,7 +790,7 @@
       "path": "skills",
       "prefix": "dt-",
       "sha": "c4a6bff0871eb4b15371b0e7d2751628b0ed4608",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "dt-brutalist-industrial",
         "dt-cinematic-motion",
@@ -812,7 +836,7 @@
         "landing-page-anatomy"
       ],
       "sha": "73363891ce9c2844b125812e94424d59b5de188c",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "landing-page-anatomy",
         "style-clean-enterprise",
@@ -841,7 +865,7 @@
         "landing-page": "jezweb-landing-page"
       },
       "sha": "1260fa7439b36b18dbf16648ccc7fb44783f6c23",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "color-palette",
         "jezweb-landing-page",
@@ -861,7 +885,7 @@
         "layout-composition"
       ],
       "sha": "c7873015add8571ca95043febad0d9e6c97ee5c6",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-02",
       "skills": [
         "hero-section",
         "image-treatment",
@@ -882,8 +906,8 @@
         "color-mode-and-theme",
         "marketing-vs-product-system"
       ],
-      "sha": "66d033183cba0c25461134102eea088e20bc814e",
-      "fetched": "2026-11-15",
+      "sha": "3266342a8c588023d719e27abb4960aa5dcd232a",
+      "fetched": "2026-12-02",
       "skills": [
         "algorithmic-color-palette",
         "brand-visual-language",
@@ -902,8 +926,8 @@
         "tailwind-design-system",
         "visual-design-foundations"
       ],
-      "sha": "9c61ab243def98f72da12abd41cfcf5bcd91af9d",
-      "fetched": "2026-11-15",
+      "sha": "c96b5f6552dba32e4492307493ee613581430715",
+      "fetched": "2026-12-02",
       "skills": [
         "tailwind-design-system",
         "visual-design-foundations"
@@ -918,7 +942,7 @@
         "hooks"
       ],
       "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "fetched": "2026-11-22",
+      "fetched": "2026-12-02",
       "skills": [
         "brainstorming",
         "diagnosing-superpowers",
