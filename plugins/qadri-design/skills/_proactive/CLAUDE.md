@@ -50,6 +50,10 @@ proposed for them. Then build.
      accessible-animation. Prefer library-specific skills over hand-rolled CSS guesses.
    - Any new site or redesign -> website-type-playbooks first (section order, action, schema),
      then a style skill (style-*, dt-*, taste-skill) + tailwind-theme-builder / oklch-skill.
+   - Any immersive / experiential / spatial page, brand world, virtual tour, or one with sound,
+     haptics or WebXR -> immersive-ux first (immersion level, sensory brief, sound, comfort,
+     device tiers, release checklist); it routes to the skills below. Any VR/AR or headset
+     work -> immersive-xr-comfort (Meta's comfort and spatial layout guidance) as a release gate.
    - Any storybook / scrollytelling / cinematic scroll page -> scroll-story-site (the router
      and Astro glue), which names the technique skills for each chapter.
    - Any story that takes a building, place or product from vision to completion as a 3D

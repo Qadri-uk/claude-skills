@@ -936,6 +936,22 @@
         "writing-plans",
         "writing-skills"
       ]
+    },
+    {
+      "repo": "meta-quest/agentic-tools",
+      "license": "Apache-2.0",
+      "plugin": "qadri-design",
+      "only": [
+        "hz-immersive-designer"
+      ],
+      "rename": {
+        "hz-immersive-designer": "immersive-xr-comfort"
+      },
+      "skills": [
+        "immersive-xr-comfort"
+      ],
+      "sha": "3a8553d10a5a1bd1bf9beaaa950243fbbed3b9ea",
+      "fetched": "2026-12-03"
     }
   ]
 }
