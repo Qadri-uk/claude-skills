@@ -85,7 +85,7 @@ The `Upstream skill updates` GitHub Action runs this monthly and opens a pull re
 If a plugin nears a limit, move a source to another plugin by changing its `plugin` field.
 
 Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scrub`,
-`web-video-backgrounds` (qadri-motion), `website-type-playbooks`, `_proactive` (qadri-design).
+`web-video-backgrounds` (qadri-motion), `website-type-playbooks`, `immersive-ux`, `_proactive` (qadri-design).
 
 ## Update
 `npx skills update -g` on each machine; cloud sessions always pull latest.
@@ -237,6 +237,8 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - illustration-illustration-vintage-emblem
 - illustration-style
 - image-treatment
+- immersive-ux
+- immersive-xr-comfort
 - impeccable
 - information-architecture
 - information-architecture-and-navigation
