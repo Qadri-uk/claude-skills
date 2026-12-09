@@ -1,8 +1,9 @@
 ---
 name: semantic-micro-interactions
-description: Define bounded interface feedback from a real state transition, including accessible visual motion, reduced-motion and input-equivalent behavior, and an optional semantic sound hook without owning audio playback. Use when a control, gesture, validation, progress state, or completion needs meaningful feedback rather than decorative animation. Triggers on micro-interaction, interaction motion, button feedback, state transition, drag settle, satisfying interaction, reduced motion, hover feedback, completion animation, semantic motion.
+description: Define bounded interface feedback from a real state transition, including accessible visual motion, reduced-motion and input-equivalent behavior, and an optional semantic sound hook without owning audio playback. Use when a control, gesture, validation, progress state, or completion needs meaningful feedback rather than decorative animation, or to review existing interaction feedback against those rules. Triggers on review this animation,  micro-interaction, interaction motion, button feedback, state transition, drag settle, satisfying interaction, reduced motion, hover feedback, completion animation, semantic motion.
 handoffs:
   - to: sound-effects
+    plugin: humane-craft
     when: an approved interaction map contains an opt-in soundEvent that needs an audio palette and asset
   - to: walkthrough
     when: the mapped interactions have been implemented in an operable interface and need task-context verification
@@ -78,7 +79,7 @@ provider, autoplay flag, volume, preload or mixer configuration. Sound is off
 until the person opts in, silent operation preserves the same meaning, and rapid
 events are deduplicated.
 
-Hand an approved `soundEvent` to `humane:sound-effects`; that skill owns the
+Hand an approved `soundEvent` to `humane-craft:sound-effects`; that skill owns the
 palette, generated asset, receipt and playback guidance. Do not add a sound
 merely because the interface moves.
 
@@ -93,6 +94,41 @@ Then hand the operable interface to `humane:walkthrough`. This skill specifies
 feedback behavior; `walkthrough` decides whether the feedback actually helps a
 person complete the task.
 
+## Review mode
+
+When asked to review existing interaction feedback ("review this animation",
+"is this micro-interaction OK"), inspect the implementation against the hard
+boundaries above. Do not write a new map. Reconstruct the trigger, intent and
+channels from what is observed. A transition whose meaning you cannot identify is
+a finding, not a guess.
+
+Severity uses the shared definitions in `humane:review` (section 7):
+
+- `HIGH` — motion or sound carries the only meaning; motion moves focus; a
+  destructive or persistent change commits on pointer-down with no undo; drag
+  has no keyboard or single-pointer route; an ambient loop, strobe or repeated
+  shake.
+- `MEDIUM` — non-essential travel, scale or parallax with no reduced-motion
+  substitute; feedback that cannot be interrupted, or that delays the true
+  state; hover is the only route to information; a sound without opt-in or
+  deduplication.
+- `LOW` — an effect with no state change behind it (decoration), or an intent
+  the channel expresses weakly. `full` mode only.
+
+Output follows the shared review contract in `AGENTS.md`:
+
+1. **Findings** — `Severity | Location | Before | After | Why`. *Before* is the
+   observed behavior in each mode; *After* is the map entry or substitution that
+   fixes it; *Why* names the boundary. Cap 15, never pad.
+2. **Considered but Rejected** — 2–5 effects inspected and kept, with the reason.
+3. **Verification** — which modes were exercised (keyboard, pointer, touch;
+   full, reduced and no-motion; sound off; interruption; rapid repeat). An
+   agent cannot hear or feel. Audio, haptics and vestibular comfort are **Not
+   verified** unless a person reported them.
+4. **Verdict** — exactly one of `Block`, `Needs changes`, `Approve`.
+
+Under `humane:review`, emit only the findings and let its format win.
+
 ## What this skill does not own
 
 | Concern | Owner |
@@ -102,3 +138,4 @@ person complete the task.
 | Sound prompts, providers, files and playback layer | `sound-effects` |
 | Task success in the working interface | `walkthrough` |
 | Framework-specific animation craft and accessibility engineering depth | `interfaces` when installed; otherwise mark the implementation depth Not reviewed |
+| Which native web API builds a transition (view transitions, enter/exit animations, top-layer dialogs and popovers) and its browser fallback | `modern-web-guidance` when installed, consulted while building; it never overrides the interaction map or the reduced-motion contract |

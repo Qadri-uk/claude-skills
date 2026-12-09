@@ -1,8 +1,8 @@
 ---
 name: scroll-audit
-description: Audit a live website's or local page's scroll experience and return a scored remediation plan. Use for an audit, review, score or benchmark request about scroll performance, parallax, pinned sections, scroll-jacking, reduced motion or motion accessibility, including "why does this page feel janky". Inspect authorised targets, separate observed behavior from unavailable evidence, and prioritise repairs across pacing, performance, accessibility and emotional arc. This skill diagnoses existing pages; it does not build or publish them.
+description: Audit a live website's or local page's scroll experience and return a scored remediation plan. Use for an audit, review, score or benchmark request about scroll performance, parallax, pinned sections, scroll-jacking, reduced motion or motion accessibility, including "why does this page feel janky". Inspect authorised targets, separate observed behavior from unavailable evidence, and prioritise repairs across pacing, performance, accessibility and emotional arc. This skill diagnoses existing pages; it does not build or publish them. Select this skill when the requested deliverable is a diagnosis or review. For a direct request to change existing motion, route to the implementation skill.
 metadata:
-  version: 3.0.1
+  version: 3.1.0
   openclaw:
     emoji: "🔎"
     homepage: https://github.com/MustBeSimo/web-design-studio
@@ -24,6 +24,24 @@ scanner. Scores describe the inspected page and conditions, not every visitor.
 
 Keep the review within the requested page, route and device scope. A general SEO
 review or a request to build a new site is outside this skill's purpose.
+
+## When the user supplies a trace
+
+If the request is confined to supplied measurements, answer directly from
+those measurements. Record the conditions and the observed consequence, then
+give the shortest reproduction and an observable repair check for each defect.
+When a control behaves correctly, identify the behavior that passed. Keep a
+possible cause explicitly provisional until evidence distinguishes it from
+other causes. Report differences between the measured endpoints. Equal
+coordinates at two samples establish zero net displacement; the element
+could have moved and returned. List a stall or overshoot as a finding only
+when the trace actually shows it. For a sparse trace, a short paragraph per
+observed problem and a sentence on missing evidence usually suffice.
+
+If the user requests a numeric score, consult the scoring reference and show
+only supported deductions; identify the coverage needed for a complete grade.
+For a trace diagnosis, finish with the material unknowns. Use the full report
+below for a page-wide audit or an explicitly requested full report.
 
 ## Before you fetch
 
@@ -50,8 +68,14 @@ viewport, motion preference and available tools. Follow
 [detection](references/detection.md) across all seven categories. Inspect the
 opening, transitions, readable holds and exit, then reverse direction. Observe
 keyboard access and the reduced-motion version when the tools support them.
+For autonomous media, try pausing from the first viewport with both pointer
+and keyboard. With scripts disabled, follow an in-page link from the open menu
+and check that its heading is visible below any persistent navigation.
 
-Record evidence by chapter and selector. A missing browser, inaccessible source or
+Record evidence by chapter and selector. A pair of sampled positions supports a
+displacement, not its path between samples. If timing or causality matters, sample
+intermediate offsets and reverse direction. With only endpoints, report the
+observed delta and leave step, continuous and capped movement unresolved. A missing browser, inaccessible source or
 unavailable trace is missing evidence. Do not infer a frame rate from smooth-looking
 screenshots or infer accessibility from the presence of a media query.
 
@@ -77,7 +101,11 @@ Use the [report template](references/report-template.md). Put critical issues
 first, with the affected chapter, evidence, practical repair and estimated effort.
 Distinguish measured results from rubric judgments and projected improvements.
 Do not invent timings, source filenames or before/after scores. Record unavailable
-checks explicitly. Write in the user's requested output directory.
+checks explicitly. Write to the user's requested destination, default
+`remediation-plan.md`; to validate a report delivered elsewhere, such as a pull
+request, run the checker on a temporary copy. When this repository's toolkit is
+present, run `node tools/check-audit-report.mjs remediation-plan.md` with the
+report's file path and fix every inconsistency it reports before presenting.
 
 See the [fictional remediation plan](references/example-remediation-plan.md) for a completed example with a deduction ledger and unavailable checks.
 
@@ -102,14 +130,17 @@ Arc each contribute 25% of the overall result after deductions and caps.
 | D | 30-49 | Scroll feels obstructed | Serious execution problems | Essential paths are obstructed | Repetitive or disconnected treatment |
 | F | 0-29 | Broken or persistently trapped flow | Critical execution failure | Essential content is unreachable | Disorienting or contradictory treatment |
 
-Use the calculated band, not the description alone, to assign a grade. A high
+Bands use unrounded lower bounds: B is 70 to below 90, C is 50 to below 70, and so
+on. Use the calculated band, not the description alone, to assign a grade. A high
 score is not certification of accessibility, device performance or conversion.
 
 ## Edge cases
 
 - **No scroll interactions:** the inherited rubric uses Pacing 50, Performance 100,
   Accessibility 100 and Emotional Arc 30, overall 70. Label this a nominal static
-  baseline, not measured proof of performance or accessibility. Report observed
+  baseline outside the official score fields, which still follow the evidence rules
+  (no phone LCP leaves Performance provisional), not measured proof of performance
+  or accessibility. Report observed
   defects separately. Do not claim that a static page needs motion to tell a story.
 - **SPA:** cover the requested initial route and loaded state. Identify untested
   navigation and recommend separate route checks rather than claiming whole-app coverage.
@@ -119,15 +150,17 @@ score is not certification of accessibility, device performance or conversion.
   A recognised library name earns no points by itself.
 - **CSS-only scroll timelines:** inspect computed animation state, supported-browser
   behavior and the fallback. No JavaScript does not mean no scroll interaction.
-- **Mixed quality:** score chapters first and weight their scores by scroll range.
-  Show those ranges so a long broken chapter is not hidden by a short successful one.
+- **Mixed quality:** score the page with one ledger and its caps, then show chapter
+  results and their scroll ranges as evidence, so a long broken chapter is not
+  hidden by a short successful one.
 - **Reduced motion active:** label the active preference. Compare normal and reduced
   modes separately when authorised and possible. Report a score gap above 30 points
   with its cause; missing normal-mode evidence must stay visible.
 
 ## Output contract
 
-Write `remediation-plan.md` using the linked template. Then return a short chat
-summary with the overall score, grade, the single most impactful fix and remaining
-unknowns. If a complete score is unsupported, say so instead of filling the gap.
+For a page-wide audit, deliver the report using the linked template; a trace
+diagnosis follows its own rule above. Return a short chat summary with
+the overall score, grade, the single most impactful fix and remaining unknowns.
+If a complete score is unsupported, say so instead of filling the gap.
 Offer to implement critical fixes with the `cinematic-scroll` skill if installed.
