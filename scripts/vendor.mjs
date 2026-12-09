@@ -139,6 +139,10 @@ for (const s of manifest.sources) {
     const f = path.join(target, 'SKILL.md');
     let text = fs.readFileSync(f, 'utf8');
     text = fixDescription(text.replace(/^(---\r?\n[\s\S]*?^name:\s*).*$/m, `$1${name}`));
+    // Per-source overrides that must survive every re-vendor: a replacement description, and a
+    // note placed first in the body (e.g. to replace a download step with reading local files).
+    if (s.description) text = text.replace(/^(---\r?\n[\s\S]*?)^description:.*(?:\r?\n(?:\s+.*|))*?(?=\r?\n\S)/m, `$1description: ${JSON.stringify(s.description)}`);
+    if (s.note) text = text.replace(/^(---\r?\n[\s\S]*?\r?\n---\r?\n)/, `$1\n> ${s.note}\n`);
     fs.writeFileSync(f, text);
     if (licenseFile && !fs.readdirSync(target).some((x) => /^licen[sc]e/i.test(x)))
       fs.copyFileSync(path.join(src, licenseFile), path.join(target, 'LICENSE'));

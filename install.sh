@@ -6,6 +6,9 @@ set -u
 REPO="qadri-uk/claude-skills"
 STATUS=0
 
+# GSTACK_ONLY=1 installs gstack and the playwright CLI alone: for Claude Code cloud environments,
+# where the skills themselves already arrive as account plugins.
+if [ -z "${GSTACK_ONLY:-}" ]; then
 echo "==> Installing skills from $REPO"
 if npx -y skills add "$REPO" --skill '*' --agent claude-code --global --yes --full-depth </dev/null; then
   echo "   skills: ok"
@@ -37,6 +40,13 @@ if command -v claude >/dev/null 2>&1; then
   fi
 else
   echo "   claude CLI not found; MCP step skipped"
+fi
+
+fi   # end of the steps GSTACK_ONLY skips
+
+echo "==> playwright-cli (used by the playwright-cli skill)"
+if command -v playwright-cli >/dev/null 2>&1; then echo "   playwright-cli: already installed"
+elif command -v npm >/dev/null 2>&1; then npm install -g @playwright/cli@latest >/dev/null 2>&1 && echo "   playwright-cli: installed" || echo "   playwright-cli: install failed"
 fi
 
 echo "==> gstack (garrytan/gstack, MIT): a runtime with its own setup, not plugin skills"

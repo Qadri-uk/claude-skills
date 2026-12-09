@@ -79,6 +79,15 @@ proposed for them. Then build.
      shadcn skills / 21st.dev Magic MCP, fetching real registry components.
    - Any database / schema / RLS -> supabase + supabase-postgres-best-practices +
      database-schema-designer.
+   - Any HTML, CSS or client-side JavaScript -> modern-web-guides (current platform patterns
+     and fallbacks, read locally) alongside the framework skill.
+   - Anything on Cloudflare (Workers, Pages, D1, R2, Durable Objects, Wrangler) -> cloudflare-platform
+     and the cf-* skills. TanStack Start or Router -> the tanstack-* skills. Astro -> astro-framework.
+   - Payments -> stripe-best-practices; transactional email -> react-email, email-best-practices, resend-api.
+   - SEO and AI-answer visibility -> ai-seo, schema-markup, seo-audit, site-architecture, addy-seo.
+   - Before shipping an app with sign-in, payments or user data -> sentry-security-review and
+     frontend-security; accessibility -> reviewing-accessibility, writing-accessibility-tests,
+     devtools-a11y-debugging; speed -> addy-core-web-vitals, devtools-debug-optimize-lcp.
    - Any dashboard -> bi-builder; any CRM / multi-tenant SaaS -> saas-scaffolder +
      stripe-integration-expert.
    - Any video / launch asset -> the qadri-video plugin: remotion skills, hyperframes,

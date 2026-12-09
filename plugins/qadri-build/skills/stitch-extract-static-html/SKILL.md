@@ -1,5 +1,5 @@
 ---
-name: stitch::extract-static-html
+name: stitch-extract-static-html
 description: >-
   Extract self-contained static HTML from a built web application or React components by inlining CSS and images. Use this skill whenever you need to capture a specific UI state, share a static version of a page, or prepare assets for Stitch upload, even if the user just asks to 'save the HTML' or 'mock the view'.
 allowed-tools:
@@ -92,6 +92,7 @@ Launches headless Chrome, captures the fully rendered DOM, and produces a self-c
 | `--title` | — | Override page title (set to the route path, e.g. `/dashboard` or `/settings/profile`) |
 | `--auth-script` | — | Path to a JS/TS module that exports a default `async (page) => void` function for authentication |
 | `--inline-canvas` | `false` | Convert `<canvas>` elements (ECharts, Chart.js, D3) to base64 `<img>` tags |
+| `--allow-cross-origin-frames` | `false` | Also merge cross-origin `<iframe>` content into the snapshot. Off by default because the parent page's scripts can read merged content; only enable for trusted pages. |
 
 ### What It Does Automatically
 

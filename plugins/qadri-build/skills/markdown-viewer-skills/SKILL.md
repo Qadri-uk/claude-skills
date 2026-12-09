@@ -1,5 +1,5 @@
 ---
-name: documd-visuals
+name: markdown-viewer-skills
 license: CC-BY-4.0
 compatibility: >
   Figures are text in the Markdown — fenced blocks or bare HTML — and the host viewer renders them live:

@@ -1,5 +1,5 @@
 ---
-name: animate
+name: animate-skill
 description: Animation patterns and best practices for Next.js/React applications. Use this skill when implementing animations, transitions, hover effects, page transitions, modals, or any motion in React components. Based on Emil Kowalski's "Animations on the Web" course.
 ---
 

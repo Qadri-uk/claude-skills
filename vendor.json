@@ -622,7 +622,7 @@
     {
       "license": "MIT",
       "repo": "Leonxlnx/taste-skill",
-      "plugin": "qadri-design",
+      "plugin": "qadri-3d",
       "path": "skills",
       "only": [
         "taste-skill"
@@ -3020,45 +3020,6 @@
     {
       "repo": "Owl-Listener/designer-skills",
       "license": "MIT",
-      "plugin": "qadri-build",
-      "only": [
-        "a-b-test-design",
-        "behavioural-analytics",
-        "business-design",
-        "competitive-analysis",
-        "data-visualization",
-        "documentation-template",
-        "metrics-definition",
-        "naming-convention",
-        "north-star-vision",
-        "opportunity-framework",
-        "presentation-deck",
-        "stakeholder-alignment",
-        "team-workflow",
-        "version-control-strategy"
-      ],
-      "skills": [
-        "a-b-test-design",
-        "behavioural-analytics",
-        "business-design",
-        "competitive-analysis",
-        "data-visualization",
-        "documentation-template",
-        "metrics-definition",
-        "naming-convention",
-        "north-star-vision",
-        "opportunity-framework",
-        "presentation-deck",
-        "stakeholder-alignment",
-        "team-workflow",
-        "version-control-strategy"
-      ],
-      "sha": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
-      "fetched": "2026-12-09"
-    },
-    {
-      "repo": "Owl-Listener/designer-skills",
-      "license": "MIT",
       "plugin": "qadri-design",
       "only": [
         "accessibility-audit",
@@ -3254,18 +3215,734 @@
       "fetched": "2026-12-09"
     },
     {
-      "repo": "Owl-Listener/designer-skills",
+      "repo": "LearnPrompt/humanize-ppt",
       "license": "MIT",
-      "plugin": "qadri-motion",
+      "plugin": "qadri-build",
+      "rename": {
+        "LearnPrompt__humanize-ppt": "humanize-ppt"
+      },
+      "skills": [
+        "humanize-ppt"
+      ],
+      "sha": "ff96752c04ce4902d9a714da9fb72db6c1fb4f4b",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "anthropics/skills",
+      "license": "Apache-2.0",
+      "plugin": "qadri-build",
+      "path": "skills",
       "only": [
-        "animation-principles",
-        "motion-system"
+        "skill-creator",
+        "web-artifacts-builder",
+        "webapp-testing"
       ],
       "skills": [
-        "animation-principles",
-        "motion-system"
+        "skill-creator",
+        "web-artifacts-builder",
+        "webapp-testing"
       ],
-      "sha": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+      "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "anthropics/skills",
+      "license": "Apache-2.0",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "algorithmic-art",
+        "canvas-design"
+      ],
+      "skills": [
+        "algorithmic-art",
+        "canvas-design"
+      ],
+      "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "aoshimash/skills",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "plugins/aoshimash-skills/skills",
+      "only": [
+        "create-issue"
+      ],
+      "rename": {
+        "create-issue": "design-sprint"
+      },
+      "skills": [
+        "design-sprint"
+      ],
+      "sha": "a694ac40b8ee2dbfd617e2a937275baf3046de60",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "design-consultation",
+      "skills": [
+        "design-consultation"
+      ],
+      "sha": "7d9e9d6b0aa59fbf57486e671e243f8534232026",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "design-html",
+      "skills": [
+        "design-html"
+      ],
+      "sha": "7d9e9d6b0aa59fbf57486e671e243f8534232026",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "design-review",
+      "rename": {
+        "design-review": "design-review-garrytan"
+      },
+      "skills": [
+        "design-review-garrytan"
+      ],
+      "sha": "7d9e9d6b0aa59fbf57486e671e243f8534232026",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "plan-design-review",
+      "skills": [
+        "plan-design-review"
+      ],
+      "sha": "7d9e9d6b0aa59fbf57486e671e243f8534232026",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "google-labs-code/stitch-skills",
+      "license": "Apache-2.0",
+      "plugin": "qadri-build",
+      "path": "plugins",
+      "only": [
+        "code-to-design",
+        "enhance-prompt",
+        "extract-design-md",
+        "extract-static-html",
+        "generate-design",
+        "manage-design-system",
+        "react-components",
+        "react-native",
+        "react-vite-dashboard",
+        "site-md",
+        "stitch-loop",
+        "taste-design",
+        "upload-to-stitch"
+      ],
+      "rename": {
+        "code-to-design": "stitch-code-to-design",
+        "extract-design-md": "stitch-extract-design-md",
+        "extract-static-html": "stitch-extract-static-html",
+        "generate-design": "stitch-generate-design",
+        "manage-design-system": "stitch-manage-design-system",
+        "react-components": "stitch-react-components",
+        "react-native": "stitch-react-native",
+        "upload-to-stitch": "stitch-upload-to-stitch",
+        "taste-design": "taste-design-stitch"
+      },
+      "skills": [
+        "enhance-prompt",
+        "react-vite-dashboard",
+        "site-md",
+        "stitch-code-to-design",
+        "stitch-extract-design-md",
+        "stitch-extract-static-html",
+        "stitch-generate-design",
+        "stitch-loop",
+        "stitch-manage-design-system",
+        "stitch-react-components",
+        "stitch-react-native",
+        "stitch-upload-to-stitch",
+        "taste-design-stitch"
+      ],
+      "sha": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "iart-ai/explainer-video-skills",
+      "license": "MIT",
+      "plugin": "qadri-video",
+      "path": "skills",
+      "only": [
+        "explainer-video",
+        "whiteboard-animation"
+      ],
+      "skills": [
+        "explainer-video",
+        "whiteboard-animation"
+      ],
+      "sha": "9daaea4699611882d85b250ac75a9ae28ffc399e",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "iart-ai/motion-design-skills",
+      "license": "MIT",
+      "plugin": "qadri-video",
+      "path": "skills",
+      "only": [
+        "after-effects",
+        "beat-sync-editing",
+        "logo-animation",
+        "remotion-video",
+        "shot-composition"
+      ],
+      "skills": [
+        "after-effects",
+        "beat-sync-editing",
+        "logo-animation",
+        "remotion-video",
+        "shot-composition"
+      ],
+      "sha": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "laguagu/claude-code-nextjs-skills",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "handoff",
+        "icons",
+        "web-design-guidelines"
+      ],
+      "skills": [
+        "handoff",
+        "icons",
+        "web-design-guidelines"
+      ],
+      "sha": "3fb86192116f336c0aa8b3beab7fa8e188617b8c",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "0xdesign/design-plugin",
+      "plugin": "qadri-design",
+      "path": "design-and-refine/skills",
+      "only": [
+        "design-lab"
+      ],
+      "skills": [
+        "design-lab"
+      ],
+      "sha": "913a7ab2ac7e0f48eab77c93f2f5376150864b02",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Ashutos1997/claude-design-auditor-skill",
+      "plugin": "qadri-design",
+      "rename": {
+        "Ashutos1997__claude-design-auditor-skill": "design-auditor"
+      },
+      "skills": [
+        "design-auditor"
+      ],
+      "sha": "e7a1f3153d8e7cbf485924a1b92b6110aa0be299",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "plugin": "qadri-build",
+      "only": [
+        "artifacts-builder"
+      ],
+      "rename": {
+        "artifacts-builder": "composio-artifacts"
+      },
+      "skills": [
+        "composio-artifacts"
+      ],
+      "sha": "be2a406907dbc61b73e6827ded415c96139d13a2",
+      "license": "no LICENSE file in the repository (README says Apache-2.0 but there is no root LICENSE file; this skill is a stale mirror of anthropics/skills web-artifacts-builder)",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Cornjebus/neo-user-journey",
+      "plugin": "qadri-design",
+      "rename": {
+        "Cornjebus__neo-user-journey": "neo-user-journey"
+      },
+      "skills": [
+        "neo-user-journey"
+      ],
+      "sha": "cd4e40d1e40cef2749bb46cdf05a9ec0c59eab7b",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Digidai/product-manager-skills",
+      "plugin": "qadri-build",
+      "rename": {
+        "Digidai__product-manager-skills": "digidai-pm"
+      },
+      "skills": [
+        "digidai-pm"
+      ],
+      "sha": "ab7a40662c8455ece631834dee9670b3322f465b",
+      "license": "CC-BY-NC-SA-4.0",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "SidKH/skills",
+      "plugin": "qadri-design",
+      "only": [
+        "dark-pattern-audit"
+      ],
+      "skills": [
+        "dark-pattern-audit"
+      ],
+      "sha": "ce87f31a2adeeb99ef64ff4a5eabcfd12e8029c4",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "SpaceZephyr/brand-design-md",
+      "plugin": "qadri-design",
+      "rename": {
+        "SpaceZephyr__brand-design-md": "brand-design-md"
+      },
+      "skills": [
+        "brand-design-md"
+      ],
+      "sha": "30f7f716c785ee70ae7bc8d683ccebada96c6abc",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "WordPress/agent-skills",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "wpds"
+      ],
+      "skills": [
+        "wpds"
+      ],
+      "sha": "2410a9f553542c213f1605db8e02e70acae8e43a",
+      "license": "GPL-2.0-or-later",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "agilek/wireframer-skill",
+      "plugin": "qadri-design",
+      "rename": {
+        "agilek__wireframer-skill": "wireframer"
+      },
+      "skills": [
+        "wireframer"
+      ],
+      "sha": "22ed714abb486d923bcf4d21498fbbeabc9f4fb3",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "borghei/Claude-Skills",
+      "plugin": "qadri-build",
+      "path": "engineering",
+      "only": [
+        "api-design-reviewer",
+        "ci-cd-pipeline-builder",
+        "database-schema-designer",
+        "saas-scaffolder",
+        "stripe-integration-expert"
+      ],
+      "skills": [
+        "api-design-reviewer",
+        "ci-cd-pipeline-builder",
+        "database-schema-designer",
+        "saas-scaffolder",
+        "stripe-integration-expert"
+      ],
+      "sha": "8af464db1719d78007b18bb60079f805ab857739",
+      "license": "MIT + Commons Clause (no selling; not OSI-permissive)",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "ceorkm/mobile-app-ui-design",
+      "plugin": "qadri-design",
+      "rename": {
+        "ceorkm__mobile-app-ui-design": "mobile-app-ui-design"
+      },
+      "skills": [
+        "mobile-app-ui-design"
+      ],
+      "sha": "0ad61f025fc647417d4b8fb0ca786cb493c5156a",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "chrisvoncsefalvay/claude-d3js-skill",
+      "plugin": "qadri-build",
+      "rename": {
+        "chrisvoncsefalvay__claude-d3js-skill": "d3js-skill"
+      },
+      "skills": [
+        "d3js-skill"
+      ],
+      "sha": "e198c87d03f1c9811acbff681886fac24baee53d",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "coleam00/excalidraw-diagram-skill",
+      "plugin": "qadri-motion",
+      "rename": {
+        "coleam00__excalidraw-diagram-skill": "excalidraw-diagram"
+      },
+      "skills": [
+        "excalidraw-diagram"
+      ],
+      "sha": "8646fcc9f74f38539c6cdb4c969723336a96ddcd",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "delphi-ai/animate-skill",
+      "plugin": "qadri-motion",
+      "rename": {
+        "delphi-ai__animate-skill": "animate-skill"
+      },
+      "skills": [
+        "animate-skill"
+      ],
+      "sha": "71bc617e7000e69b679549f13ea132e696420d6c",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "dgreenheck/webgpu-claude-skill",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "webgpu-threejs-tsl"
+      ],
+      "rename": {
+        "webgpu-threejs-tsl": "webgpu-claude-skill"
+      },
+      "skills": [
+        "webgpu-claude-skill"
+      ],
+      "sha": "af2319bd01bb7cc881267a9ef42cafdaf5e9029d",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "dtran320/claud3",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "d3-viz"
+      ],
+      "rename": {
+        "d3-viz": "claud3"
+      },
+      "skills": [
+        "claud3"
+      ],
+      "sha": "e48b365d1f7432df95e225deda9c4afdd4a7faf4",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "haider-nawaz/liquid-glass-skill",
+      "plugin": "qadri-design",
+      "path": "plugins/liquid-glass/skills",
+      "only": [
+        "liquid-glass"
+      ],
+      "rename": {
+        "liquid-glass": "liquid-glass-skill"
+      },
+      "skills": [
+        "liquid-glass-skill"
+      ],
+      "sha": "2c1b2789c30dc2c9208f3b9a3811d42480714577",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "jpoindexter/design-and-ai-skills",
+      "plugin": "qadri-design",
+      "path": "design-system-skills",
+      "only": [
+        "information-architecture-and-navigation"
+      ],
+      "skills": [
+        "information-architecture-and-navigation"
+      ],
+      "sha": "101dbc940f473699e676424b3f8ece6efcee59f1",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "markdown-viewer/skills",
+      "plugin": "qadri-build",
+      "only": [
+        "documd-visuals"
+      ],
+      "rename": {
+        "documd-visuals": "markdown-viewer-skills"
+      },
+      "skills": [
+        "markdown-viewer-skills"
+      ],
+      "sha": "2672b6920f6c055caf72a916b414ede62ecbfc2e",
+      "license": "CC-BY-4.0",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "meodai/skill.color-expert",
+      "plugin": "qadri-design",
+      "rename": {
+        "meodai__skill.color-expert": "color-expert"
+      },
+      "skills": [
+        "color-expert"
+      ],
+      "sha": "5bf7c7704d56bccc6aeea38c36bcf449abe56a6c",
+      "license": "CC-BY-4.0",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "millionco/react-doctor",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "react-doctor"
+      ],
+      "skills": [
+        "react-doctor"
+      ],
+      "sha": "04648c5fbb38e45c3b8f252374ecaae65c241dac",
+      "license": "Modified MIT (extra clauses: no AI-training use, no resale as a service)",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "oil-oil/draw-ui",
+      "plugin": "qadri-design",
+      "rename": {
+        "oil-oil__draw-ui": "draw-ui"
+      },
+      "skills": [
+        "draw-ui"
+      ],
+      "sha": "0bfd1fd195e7ee1ed5f46eeee642c58fd5e634e5",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "op7418/guizang-ppt-skill",
+      "plugin": "qadri-build",
+      "rename": {
+        "op7418__guizang-ppt-skill": "guizang-ppt"
+      },
+      "skills": [
+        "guizang-ppt"
+      ],
+      "sha": "93d21bf4a73a851907a6eb00acbf30618236667a",
+      "license": "AGPL-3.0",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "rastian/interaction-design-skills",
+      "plugin": "qadri-design",
+      "rename": {
+        "rastian__interaction-design-skills": "interaction-design"
+      },
+      "skills": [
+        "interaction-design"
+      ],
+      "sha": "a3f092f9bd183eef8c25ec5ea7f0bb97505b94d3",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "remotion-dev/skills",
+      "plugin": "qadri-video",
+      "path": "skills",
+      "only": [
+        "remotion-best-practices",
+        "remotion-captions",
+        "remotion-create",
+        "remotion-docs",
+        "remotion-interactivity",
+        "remotion-license",
+        "remotion-maps",
+        "remotion-markup",
+        "remotion-multimedia",
+        "remotion-render",
+        "remotion-saas",
+        "remotion-studio",
+        "remotion-upgrade"
+      ],
+      "skills": [
+        "remotion-best-practices",
+        "remotion-captions",
+        "remotion-create",
+        "remotion-docs",
+        "remotion-interactivity",
+        "remotion-license",
+        "remotion-maps",
+        "remotion-markup",
+        "remotion-multimedia",
+        "remotion-render",
+        "remotion-saas",
+        "remotion-studio",
+        "remotion-upgrade"
+      ],
+      "sha": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "license": "no LICENSE file in the repository (no LICENSE file; Remotion itself is under a custom company licence)",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "robonuggets/marp-slides",
+      "plugin": "qadri-build",
+      "rename": {
+        "robonuggets__marp-slides": "marp-slides"
+      },
+      "skills": [
+        "marp-slides"
+      ],
+      "sha": "7ef93e98bcc728d4c2f0a8ea83b0d1ed8982ceef",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "smixs/creative-director-skill",
+      "plugin": "qadri-motion",
+      "only": [
+        "creative-director"
+      ],
+      "skills": [
+        "creative-director"
+      ],
+      "sha": "ac06eb255371da35d1db0a146dbfcca8c8857543",
+      "license": "CC-BY-4.0",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "tponscr-debug/claude-skill-awwwards",
+      "plugin": "qadri-design",
+      "rename": {
+        "tponscr-debug__claude-skill-awwwards": "awwwards"
+      },
+      "skills": [
+        "awwwards"
+      ],
+      "sha": "d18aa0c42b71fc60bc978b19de8e3181ab193ec5",
+      "license": "no LICENSE file in the repository",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "composition-patterns",
+        "deploy-to-vercel",
+        "react-best-practices",
+        "react-native-skills",
+        "vercel-cli-with-tokens",
+        "vercel-optimize",
+        "writing-guidelines"
+      ],
+      "rename": {
+        "composition-patterns": "vercel-composition-patterns",
+        "react-best-practices": "vercel-react-best-practices",
+        "react-native-skills": "vercel-react-native-skills"
+      },
+      "skills": [
+        "deploy-to-vercel",
+        "vercel-cli-with-tokens",
+        "vercel-composition-patterns",
+        "vercel-optimize",
+        "vercel-react-best-practices",
+        "vercel-react-native-skills",
+        "writing-guidelines"
+      ],
+      "sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "license": "no LICENSE file in the repository (README says \"License: MIT\" and SKILL.md frontmatter says license: MIT, but the repository has no LICENSE file)",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "TanStack/router",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "packages",
+      "prefix": "tanstack-",
+      "only": [
+        "router-query",
+        "migrate-from-react-router",
+        "react-router",
+        "migrate-from-nextjs",
+        "react-start",
+        "router-core",
+        "router-plugin",
+        "start-core",
+        "start-server-core"
+      ],
+      "skills": [
+        "tanstack-migrate-from-nextjs",
+        "tanstack-migrate-from-react-router",
+        "tanstack-react-router",
+        "tanstack-react-start",
+        "tanstack-router-core",
+        "tanstack-router-plugin",
+        "tanstack-router-query",
+        "tanstack-start-core",
+        "tanstack-start-server-core"
+      ],
+      "sha": "00406620b20b0cbce778da6bedda6bf2421d6bb3",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "GoogleChrome/modern-web-guidance",
+      "license": "Apache-2.0",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "rename": {
+        "modern-web-guidance": "modern-web-guides"
+      },
+      "description": "Chrome team's guides to current web platform practice, read locally: dialogs and popovers, anchor positioning, container queries, view transitions, scroll-driven animation, forms and validation, accessibility, Core Web Vitals (LCP, INP, CLS), image and fetch priority, security headers and sanitisation, passkeys, web components, dates and time zones. Use before writing HTML, CSS or client-side JavaScript for one of these, to check the modern pattern and its fallback.",
+      "note": "Library note (qadri-uk): do NOT run `npx modern-web-guidance` or any other download. The guides are in this skill's `guides/` folder, one folder per topic. Find the guide with Glob or Grep over `guides/` (file names describe the use case; each topic folder also has a discipline guide named after the folder), then Read it in full. Ignore the search, retrieve, list and legacy-scan commands below; everything else applies.",
+      "skills": [
+        "modern-web-guides"
+      ],
+      "sha": "583b65a74d801452949eee62242c1e432b804b1e",
+      "fetched": "2026-12-09",
+      "only": [
+        "modern-web-guidance"
+      ]
+    },
+    {
+      "repo": "microsoft/playwright-cli",
+      "license": "Apache-2.0",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "playwright-cli"
+      ],
+      "skills": [
+        "playwright-cli"
+      ],
+      "sha": "57a222af808cdabefb76413a8f4f10f8562e4ca2",
       "fetched": "2026-12-09"
     }
   ]
