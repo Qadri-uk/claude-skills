@@ -22,7 +22,7 @@ The film carries the chapter, so direct it like a shot, not a stock loop:
 - **Land on a composed final frame.** The chapter rests there while its copy reads.
 - **Leave quiet space where the copy goes** (usually lower left or one third).
 
-Generating it (Veo, Kling, Runway, Luma: `generative-media-skills`, `veo-3`, `kling`) works
+Generating it (Veo, Kling, Runway, Luma: `generative-media-skills`) works
 when the prompt names one subject, one camera move and what must not happen:
 
 ```
@@ -78,13 +78,16 @@ Budget: 2-6 MB per 8 s landscape film, about 30 MB of film for the whole page. L
     <img src="/film/descent.jpg" alt="" width="1600" height="900"
          class="absolute inset-0 size-full object-cover" fetchpriority="high">
     <video src="/film/descent.mp4" poster="/film/descent.jpg" muted playsinline preload="auto"
-           class="absolute inset-0 size-full object-cover"></video>
+           aria-hidden="true" class="absolute inset-0 size-full object-cover"></video>
     <div data-copy class="absolute bottom-[10svh] left-[6vw] max-w-[32ch]">…</div>
   </div>
 </section>
 ```
 
-- The poster `<img>` is the LCP element and the reduced-motion and no-JS fallback.
+- The poster `<img>` is the LCP element and the reduced-motion and no-JS fallback. Only the
+  first chapter's poster gets `fetchpriority="high"`; later ones get `loading="lazy"`.
+- Films and posters are self-hosted under `public/` (strict CSP: `media-src 'self'`), and
+  `gsap` comes from npm, never a CDN tag.
 - Chapters below the fold use `data-src` (and `data-src-portrait`) instead of `src`, with
   `preload="none"`: the engine sets the source one viewport early and picks the portrait
   cut at or below 3:4. Give the poster a matching `<picture>` with a portrait `<source>`.
@@ -157,13 +160,17 @@ end lands on the last frames, and nothing errors. It also measures:
 - **Smoothness:** one continuous scroll, sampled every frame; it fails if the film freezes for
   more than 250 ms while the page moves (measured twice before failing).
 - **Contrast:** every line of text in the section, against the real pixels behind it at each
-  step, with the text hidden for the measurement; WCAG 4.5:1, or 3:1 for large text. Over
-  real footage this is what catches copy that reads on the poster but not on frame 140.
+  step, with the text hidden for the measurement; WCAG 4.5:1, or 3:1 for large text (24 px,
+  or 18.66 px bold). Over real footage this is what catches copy that reads on the poster
+  but not on frame 140. Text colours in any CSS format (oklch tokens included) are resolved.
 - **First frame:** how long the first film takes to show a frame.
+- **Reduced motion:** the film must stay still and the copy must still pass contrast.
 
-With reduced motion the film must stay still and the copy must still pass contrast. It also names the most confusing failure: **a server that ignores Range requests
-(200 instead of 206) makes video unseekable**. Python's `http.server` does this. For a
-static folder, `npx http-server dist -s` works; the checker tells you if your server doesn't.
+A pass on all three runs is the release gate for a scrubbed chapter. The checker also names
+the most confusing failure: **a server that ignores Range requests (200 instead of 206)
+makes video unseekable**. Python's `http.server` does this. For a static folder,
+`npx http-server dist -s` works. It needs `playwright` installed in the project it is run
+from (`npm i -D playwright && npx playwright install chromium`).
 
 Then open it on a real iPhone over the network (`npm run dev -- --host`) and scroll. That
 is the one test headless Chromium cannot replace: every iOS browser decodes with WebKit.
@@ -193,10 +200,11 @@ new copy.
 ## Related
 
 `scroll-story-site` (chapter planning, Lenis + Astro glue), `web-video-backgrounds`
-(looping background video), `scroll-film` and `image-sequence-scrubbing` (frame
-sequences), `hero-video-scrub-apple` and `scroll-video-website` (vendored alternatives;
-check their code against section 4 before using it), `accessible-animation`,
-`scroll-mobile-performance-strategy`.
+(looping background video that plays by itself), `scroll-film` and `image-sequence-scrubbing`
+(frame sequences), `cinematic-3d-story` (qadri-3d: a live three.js world with films as
+plates), `immersive-ux` (comfort limits for scroll-tied camera moves), `hero-video-scrub-apple`
+and `scroll-video-website` (vendored alternatives; check their code against section 4
+before using it), `accessible-animation`, `scroll-mobile-performance-strategy`.
 
 Written for this library. The general techniques are long-standing web practice; the
 public SmartDuke Studio scroll-video tutorial was one reference. No third-party code is

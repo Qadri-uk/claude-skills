@@ -43,7 +43,9 @@ It draws on the Canva AI limit and can fail with `quota_exceeded`: give the user
 required heads-up first, and design the page so a clip is a drop-in (`video` on a plate).
 
 Scrubbing: encode with `scripts/encode-scrub.sh` (every frame a keyframe, no B-frames,
-faststart). In the page, store the target on the element and re-apply after `seeked` and
+faststart). This is the plate-sized version; `scroll-video-scrub` (qadri-motion) has the
+full engine (iOS unlock, lazy sources, portrait cut) and a checker. In the page, store the
+target on the element and re-apply after `seeked` and
 `loadedmetadata`, never only on the scroll event, or seeks that land mid-flight are lost:
 ```ts
 const seekTo = v => { if (!v.duration || v.seeking) return;
