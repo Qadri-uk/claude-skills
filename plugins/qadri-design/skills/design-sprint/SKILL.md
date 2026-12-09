@@ -1,5 +1,5 @@
 ---
-name: create-issue
+name: design-sprint
 description: >
   Create well-structured issues on GitHub or Backlog with codebase analysis —
   from a single quick issue to a fully designed issue hierarchy (parent +

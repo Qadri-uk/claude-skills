@@ -1,6 +1,6 @@
 # claude-skills
 
-Personal Claude Code skill library: 877 skills for UI/UX, motion, 3D, video,
+Personal Claude Code skill library: 888 skills for UI/UX, motion, 3D, video,
 components, databases, dashboards and SaaS, plus standing instructions that make
 Claude use them proactively. Upstream skills are vendored with `scripts/vendor.mjs` from the sources in `vendor.json` (see Maintenance).
 
@@ -57,14 +57,14 @@ npx skills add qadri-uk/claude-skills --global -a claude-code -y --full-depth
 ```
 
 ## Claude Code cloud sessions (phone / web)
-In claude.ai/code -> environment settings -> **Setup script**, paste:
+Skills reach cloud sessions as the account plugins above. gstack and the playwright CLI do not, so in
+claude.ai/code -> environment settings -> **Setup script**, paste this into each environment:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/qadri-uk/claude-skills/main/install.sh | bash || true
+curl -fsSL https://raw.githubusercontent.com/qadri-uk/claude-skills/main/install.sh | GSTACK_ONLY=1 bash || true
 ```
-The `|| true` matters: install.sh exits 1 when `skills add` only warns, and a failing setup
-script stops the session from starting. Set network access to Full. Every new cloud session
-then starts with all skills. Remote Control sessions use your local machine's skills, so they
-are covered by the machine install above.
+The `|| true` matters: a failing setup script stops the session from starting. `GSTACK_ONLY=1` skips
+the skill copy, which would duplicate every plugin skill. Remote Control sessions use your local
+machine's skills, so they are covered by the machine install above.
 
 ## Maintenance
 
@@ -92,10 +92,13 @@ sources for approval. The `Upstream skill updates` GitHub Action is a manual fal
 by changing its `plugin` field and moving its skill directories with `git mv`. A new plugin has to
 be installed on the account before its skills appear, so prefer an existing one.
 
-Coverage: 797 of the 877 skills are tracked in `vendor.json` and update automatically. The rest are
-the in-house skills below, plus about 70 kept as fixed copies because their upstream has no LICENSE
-file or a non-permissive one (the `remotion-*` set, Vercel's agent skills, `motion`, `react-doctor`
-and others), or they need a decision (gstack design skills, `anthropics/skills`, `design-sprint`).
+Coverage: every skill is tracked in `vendor.json` and updates automatically, except the in-house
+skills below and four fixed copies (`motion`, whose upstream was restructured and would lose its
+reference files; `hig-doctor`, `distinctive-frontend` and `wrapped-video`, whose upstream was not found).
+About 40 sources are tracked although their upstream has no LICENSE file or a non-permissive licence
+(owner's decision, 9 December 2026); the `license` field of each entry records the real position.
+A source can carry a `description` and a `note` in `vendor.json`; both are re-applied on every re-vendor
+(`modern-web-guides` uses them to read its guides locally and never download a package).
 
 Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scrub`,
 `web-video-backgrounds` (qadri-motion), `cinematic-3d-story` (qadri-3d), `website-type-playbooks`, `immersive-ux`, `_proactive` (qadri-design).
@@ -291,6 +294,7 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - mobile-app-design
 - mobile-app-ui-design
 - modern-web-design
+- modern-web-guides
 - modular-scale-typography
 - navigation-patterns
 - neo-user-journey
@@ -403,7 +407,6 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - tailwind-design-system
 - tailwind-theme-builder
 - taste-design
-- taste-skill
 - teslers-law
 - test-scenario
 - theming-system
@@ -470,6 +473,7 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - cinematic-scroll-storytelling
 - color-motion
 - color-oklch-palettes
+- creative-director
 - css-animation-skill
 - css-scroll-driven-animations
 - cursor-rig
@@ -728,6 +732,7 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - shader-noise
 - shader-router
 - shader-sdf
+- taste-skill
 - threejs-atmosphere-aerial-perspective
 - threejs-bloom
 - threejs-camera-direction
@@ -857,7 +862,6 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - components
 - composio-artifacts
 - copywriting-skill
-- creative-director
 - d3js-skill
 - data-analysis-skill
 - data-visualization
@@ -908,6 +912,7 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - openai-skills
 - opportunity-framework
 - phuryn-pm-skills
+- playwright-cli
 - pm-skills
 - postgres-semantic-search
 - presentation-deck
@@ -959,6 +964,15 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - swiftui-claude-skills
 - swiftui-design-skill
 - swiftui-patterns
+- tanstack-migrate-from-nextjs
+- tanstack-migrate-from-react-router
+- tanstack-react-router
+- tanstack-react-start
+- tanstack-router-core
+- tanstack-router-plugin
+- tanstack-router-query
+- tanstack-start-core
+- tanstack-start-server-core
 - taste-design-stitch
 - team-workflow
 - textual-tui-skill
