@@ -11,6 +11,10 @@
 
 [Quick start](#quick-start) · [Why](#why-components) · [Showpieces](#showpiece-effects-live-fetched) · [Installation](#installation) · [Sources & licenses](#sources--licenses) · [Contributing](#community--contributing) · [License](#license)
 
+![The live components registry: a search, the effect cards and a copy](docs/media/director-mode.gif)
+
+*The live registry site, filmed in director mode with [openvidstudio](https://github.com/AnayDhawan/openvidstudio): real captures, nothing mocked.*
+
 ![A macbook-scroll showpiece, fetched live and adapted to brand tokens](docs/media/demo.gif)
 
 *A stylized walkthrough of the workflow, not a screen recording ([higher-res clip](docs/media/demo.mp4)).*
@@ -92,8 +96,6 @@ taste standard instead of "whatever's first," install the companion skills `TAST
 | Typewriter text loop | cult-ui | `npx shadcn@latest add "https://www.cult-ui.com/r/typewriter.json"` | MIT |
 | Springy animated number | cult-ui | `npx shadcn@latest add "https://www.cult-ui.com/r/animated-number.json"` | MIT |
 | Floating-shapes hero | 21st.dev | page-fetch² (`@kokonutd/shape-landing-hero`) | MIT² |
-| Matrix text reveal | 21st.dev | `npx shadcn@latest add "https://kokonutui.com/r/matrix-text.json"` | MIT² |
-| Animated light beams bg | 21st.dev | `npx shadcn@latest add "https://kokonutui.com/r/beams-background.json"` | MIT² |
 | Flowing SVG paths hero bg | 21st.dev | `npx shadcn@latest add "https://kokonutui.com/r/background-paths.json"` | MIT² |
 | v0-style AI chat input | 21st.dev | page-fetch² (`@kokonutd/v0-ai-chat`) | MIT² |
 | Interactive cobe globe | 21st.dev | page-fetch² (`@shuding/cobe-globe-interactive`) | MIT² |

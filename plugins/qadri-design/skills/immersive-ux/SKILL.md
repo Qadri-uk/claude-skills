@@ -21,10 +21,14 @@ time and accessibility risk.
 | 1 Responsive | The page answers the visitor: reveals, magnetic cursor, page transitions | CSS + small JS, View Transitions | `custom-cursor-systems`, `magnetic-cursor-interactions`, `astro-view-transitions`, `page-transition-choreography` |
 | 2 Story | Scroll drives a narrative: pinned chapters, scrubbed video, parallax | Lenis + GSAP ScrollTrigger | `scroll-story-site` (router), `scroll-video-scrub`, `web-video-backgrounds` |
 | 3 World | A real-time 3D scene the visitor moves through or handles | Three.js / R3F, glTF | `scroll-world`, `cinematic-3d-story`, `threejs-skill-router`, `hero-gltf-product-showcase`, `spline-interactive` |
-| 4 Spatial | Works in a headset or AR on a phone | WebXR, model-viewer | `threejs-impl-xr`, `aframe-webxr`, `immersive-xr-comfort` (required) |
+| 4 Spatial | Works in a headset or AR on a phone | WebXR, model-viewer | `threejs-impl-xr`, `aframe-webxr`, `model-viewer-ar`, `immersive-xr-comfort` (required) |
 
 Sound and haptics are not levels. They can be added to any level, and they are always off
 by default (section 4).
+
+Every layer ships from the site's own origin: libraries from npm and bundled, fonts,
+models, video and audio self-hosted. The sites run a strict CSP, so a CDN script tag or a
+hotlinked asset is simply blocked.
 
 ## 2. Write the sensory brief before code
 
@@ -53,6 +57,9 @@ agree beat ten that don't (`motion-art-direction`).
 - Never move the camera when the visitor didn't ask. Scroll-driven camera paths count as
   asked, but autoplay fly-throughs don't.
 - Anything that moves for more than 5 seconds needs a pause control (WCAG 2.2.2).
+- Every drag or gesture (orbit a model, swipe a gallery, drag to explore) also works with
+  a single click or tap and with keys (WCAG 2.5.7, 2.5.1). Controls are at least 24 by
+  24 CSS px (2.5.8), and a sticky bar or canvas never covers the focused element (2.4.11).
 
 **Comfort.** These trigger vestibular discomfort on the web, so cap them:
 - Large-scale zoom or dolly tied to scroll, which most often makes people feel sick. Keep
@@ -82,7 +89,7 @@ anything else. Rules:
   `localStorage`. Browsers block audio before a user gesture anyway.
 - **Use the Web Audio API**, not `<audio>` tags, for anything interactive. Create one
   `AudioContext` on the first toggle and `resume()` it there.
-- **Two beds at most.** One ambient loop at about -24 dB below the UI cues, and short UI
+- **Two beds at most.** One ambient loop about 24 dB below the UI cues, and short UI
   cues of 30 to 150 ms for hover, press and chapter change. Crossfade beds over about 1.5 s
   between scenes, and never hard-cut them.
 - **Make cues fit the world.** A wooden tick suits a workshop, a soft glass ping suits a
@@ -93,13 +100,15 @@ anything else. Rules:
   plays, and never play anything when the visitor hasn't opted in.
 - **Budget.** Under about 300 KB of audio on first load. Use Opus or AAC, short loops that
   loop seamlessly, and lazy-load per chapter.
-- Generated or licensed audio only. Record the source of each file in the repository
-  (`ai-music-and-sound` can generate beds).
+- Generated or licensed audio only, self-hosted. Record the source of each file in the
+  repository (`ai-music-and-sound`, in the social-media-skills plugin when installed, can
+  generate beds).
 
 ## 5. Haptics
 
-- `navigator.vibrate()` works on Android Chrome only. iOS Safari ignores it. Feature-detect,
-  and treat it as a bonus.
+- `navigator.vibrate()` works in Chrome and other Chromium browsers on Android. Safari has
+  never implemented it, so it does nothing on any iPhone. Feature-detect
+  (`'vibrate' in navigator`), and treat it as a bonus.
 - Use 8 to 20 ms taps for confirmations and nothing longer than 50 ms. Never vibrate on
   scroll or on a timer.
 - Haptics are never the only signal. Tie them to the same setting as sound, or to their
@@ -113,13 +122,19 @@ Decide the tier at runtime and build each scene for all three:
 
 | Tier | Detect | Gets |
 |---|---|---|
-| High | WebGL2, `deviceMemory` of 8 or more, no `saveData` | Full scene, post-processing, sound available |
+| High | WebGL2, fine pointer, no `saveData`, and `deviceMemory` of 8 where the browser reports it | Full scene, post-processing, sound available |
 | Mid | WebGL2, phone or tablet | Fewer particles and lower DPR (cap at 1.5), no post-fx, baked lighting |
 | Low | No WebGL, `saveData`, reduced motion, or a slow first frame | Level 0 or 1 version: posters instead of scenes, CSS reveals |
 
+- `navigator.deviceMemory` and `navigator.connection.saveData` exist only in Chromium
+  (and `deviceMemory` tops out at 8). Safari and Firefox report neither, so the first guess
+  is only a guess: measure, then correct.
 - Hold 60 fps on a mid-range Android phone, not just on the dev laptop. If the median
   frame time over the first 2 s is above 20 ms, drop a tier automatically.
-- Hero LCP under 2.5 s on 4G. Show a poster frame straight away and load the scene after it.
+- Core Web Vitals at "good": LCP at or under 2.5 s on 4G, INP at or under 200 ms, CLS at
+  or under 0.1. Show a poster frame straight away and load the scene after it. Shader
+  compiles and asset parsing on the main thread are what break INP: do them in idle time
+  or a worker, never inside a click or key handler.
   Don't block the page on a loading screen, and if one is unavoidable, cap it at 2 s with a
   real progress indicator (`loading-states`).
 - Pause rendering when the canvas is off-screen (IntersectionObserver) and when the tab is
@@ -136,7 +151,10 @@ checklist as a release gate. Points that matter for the web:
 - Put UI 1 to 2 m away, and make text at least 1 degree of visual arc. Never lock UI to the
   head.
 - Use teleport and snap turn by default, and make smooth locomotion opt-in with a vignette.
-- For AR product views on phones, `<model-viewer>` with `ar` beats a custom WebXR session.
+- For AR product views on phones, `<model-viewer>` with `ar` beats a custom WebXR session
+  (`model-viewer-ar`). Install `@google/model-viewer` from npm; do not load it from a CDN.
+- iPhone Safari has no WebXR. There, AR means Quick Look through `<model-viewer>` with a
+  USDZ file, which is one more reason the 2D page has to be complete.
 
 ## 8. Release checklist
 
@@ -146,13 +164,16 @@ Run this before calling an immersive page done:
 - [ ] The main action is visible and usable within the first screen and at the end.
 - [ ] Reduced motion shows the full story with no movement. Check it with the OS setting on.
 - [ ] Without JS and without WebGL, every heading, all the copy and the call to action are present.
-- [ ] Keyboard only: every control can be reached, focus is visible, and there are no traps
-      inside a canvas.
+- [ ] Keyboard only: every control can be reached, focus is visible and not covered, there
+      are no traps inside a canvas, and every drag has a click or key alternative.
 - [ ] Sound starts off, the toggle is labelled, the choice is remembered, and it pauses
       when the tab is hidden.
-- [ ] Holds 60 fps on a mid-range phone, the tier drop works, and LCP is under 2.5 s.
+- [ ] Holds 60 fps on a mid-range phone, the tier drop works, and LCP is at or under 2.5 s,
+      INP at or under 200 ms and CLS at or under 0.1.
 - [ ] Nothing flashes more than 3 times a second, nothing moves for over 5 s without a
       pause, and the horizon stays level.
 - [ ] Text contrast is at least 4.5:1 against the brightest frame behind it.
-- [ ] `scroll-audit` passes for scroll pages, and `immersive-xr-comfort` passes for XR.
+- [ ] `scroll-audit` passes for scroll pages, `scroll-video-scrub`'s `check-scrub.mjs` passes
+      for scrubbed films, and `immersive-xr-comfort` passes for XR.
+- [ ] No request leaves the site's own origin for a script, font, model, video or sound.
 - [ ] Checked visually in a real browser at 360 px and on desktop, not just compiled.

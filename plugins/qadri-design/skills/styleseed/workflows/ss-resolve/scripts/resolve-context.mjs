@@ -4,9 +4,10 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { canonicalJson, normalizeArtifact, normalizeProject, safeProjectPath } from "./runtime-contract.mjs";
+import { canonicalJson, normalizeArtifact, normalizeDecisions, normalizeProject, parseStrictJson, safeProjectPath } from "./runtime-contract.mjs";
 import { compileContext, compareEntries, defaultCatalog, materializeManifestOutputs } from "./compiler.mjs";
 import { loadProjectRegistry } from "./project-registry.mjs";
+import { SYSTEM_CSS_PATH, systemCssDrawsLine } from "./system-css.mjs";
 
 const skillDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = defaultCatalog;
@@ -135,7 +136,11 @@ function parseLegacyLock(path) {
   return { path: "legacy:STYLESEED.md", normalized, duplicates, unknown, text };
 }
 
-function legacyArgsToNormalized(args, lock) {
+// `auto` in any letter case is the automatic look; any other value is an id, matched as written.
+const isAuto = (value) => /^auto$/iu.test(value);
+
+// `lockPath` is the lock's path as given (`--from-lock`, else STYLESEED.md); refusals name it.
+function legacyArgsToNormalized(args, lock, lockPath) {
   const pick = (name, fallback = null) => args[name] ?? lock.normalized[name] ?? fallback;
   const grammar = pick("grammar");
   const adapter = pick("adapter");
@@ -144,11 +149,15 @@ function legacyArgsToNormalized(args, lock) {
   const recipeGrammar = typeof grammar === "string" && grammar.startsWith("reference:")
     ? pick("fallback", null)
     : grammar;
-  const recipeSelection = pick("recipe", "auto");
-  const resolvedRecipe = recipeSelection === "auto" ? AUTO_RECIPE_BY_GRAMMAR[recipeGrammar] : recipeSelection;
+  // The lock keeps its two lines under `recipeSelection` and `paletteSelection` (compiler.mjs prints them
+  // into the bundle under those names). Each argument outranks its own line and nothing else.
+  const recipeSelection = args.recipe ?? lock.normalized.recipeSelection ?? "auto";
+  if (!isAuto(recipeSelection) && !Object.hasOwn(catalog.recipes, recipeSelection)) throw new Error(`${args.recipe !== undefined ? `--recipe ${recipeSelection}` : `${lockPath}: "Brand recipe: ${recipeSelection}"`} is not a brand recipe. Use auto or one of: ${Object.keys(catalog.recipes).join(", ")}.`);
+  const resolvedRecipe = isAuto(recipeSelection) ? AUTO_RECIPE_BY_GRAMMAR[recipeGrammar] : recipeSelection;
   if (!resolvedRecipe) throw new Error(`No automatic brand recipe for grammar "${grammar}".`);
-  const paletteSelection = pick("palette", "auto");
-  const resolvedPalette = paletteSelection === "auto" ? AUTO_PALETTE_BY_RECIPE[resolvedRecipe] : paletteSelection;
+  const paletteSelection = args.palette ?? lock.normalized.paletteSelection ?? "auto";
+  if (!isAuto(paletteSelection) && !Object.hasOwn(catalog.palettes, paletteSelection)) throw new Error(`${args.palette !== undefined ? `--palette ${paletteSelection}` : `${lockPath}: "Palette recipe: ${paletteSelection}"`} is not a palette recipe. Use auto or one of: ${Object.keys(catalog.palettes).join(", ")}.`);
+  const resolvedPalette = isAuto(paletteSelection) ? AUTO_PALETTE_BY_RECIPE[resolvedRecipe] : paletteSelection;
   if (!resolvedPalette) throw new Error(`No automatic palette recipe for brand recipe "${resolvedRecipe}".`);
   const project = normalizeProject({
     schemaVersion: 1,
@@ -187,8 +196,8 @@ function legacyArgsToNormalized(args, lock) {
       adapter,
       domain: pick("domain", "none"),
       page: pick("page", "none"),
-      recipe: recipeSelection === "auto" ? null : recipeSelection,
-      palette: paletteSelection === "auto" ? null : paletteSelection,
+      recipe: isAuto(recipeSelection) ? null : recipeSelection,
+      palette: isAuto(paletteSelection) ? null : paletteSelection,
       profile: pick("profile", "none"),
       fallback: pick("fallback", null),
     },
@@ -222,6 +231,8 @@ function writeOutputs(projectRoot, compiled) {
   ];
   if (compiled.paletteJson) writes.push({ path: compiled.manifest.outputs.find((entry) => entry.kind === "palette-json").path, content: compiled.paletteJson });
   if (compiled.paletteCss) writes.push({ path: compiled.manifest.outputs.find((entry) => entry.kind === "palette-css").path, content: compiled.paletteCss });
+  // A project without a registry: always written, never removed (the project imports it).
+  if (compiled.systemCss) writes.push({ path: compiled.manifest.outputs.find((entry) => entry.kind === "system-css").path, content: compiled.systemCss });
   for (const write of writes) {
     const target = resolve(projectRoot, write.path);
     mkdirSync(dirname(target), { recursive: true });
@@ -332,11 +343,23 @@ const projectRoot = resolve(args["project-root"] ?? process.cwd());
 const agent = args.agent ?? "codex";
 if (!catalog.agents[agent]) throw new Error(`Unknown agent "${agent}"`);
 const registry = loadProjectRegistry(projectRoot, { catalog });
+// The decisions ledger of a project without a registry: a JSON array in the same shape as `decisions` in
+// .styleseed/project.json. A project with a registry keeps its ledger there and must not have this file.
+const LEGACY_LEDGER = ".styleseed/decisions.json";
 
 if (!registry) {
   const lockPath = safeProjectPath(projectRoot, args["from-lock"] ?? "STYLESEED.md");
   const lock = parseLegacyLock(lockPath);
-  const normalized = legacyArgsToNormalized(args, lock);
+  const normalized = legacyArgsToNormalized(args, lock, args["from-lock"] ?? "STYLESEED.md");
+  const ledgerFile = safeProjectPath(projectRoot, LEGACY_LEDGER);
+  if (existsSync(ledgerFile)) {
+    let raw;
+    try { raw = parseStrictJson(readFileSync(ledgerFile, "utf8")); } catch (error) { throw new Error(`${LEGACY_LEDGER}: ${error.message}; it must be a JSON array of decision entries`); }
+    const entries = normalizeDecisions(raw, catalog, LEGACY_LEDGER);
+    const scoped = entries.find((entry) => entry.scope?.artifacts);
+    if (scoped) throw new Error(`${LEGACY_LEDGER} ${scoped.id}: \`scope.artifacts\` needs a registry; a project without one has a single artifact. Use \`scope.screens\` or drop the scope.`);
+    normalized.project.decisions = entries;
+  }
   const compiled = compileContext({
     catalog,
     projectRoot,
@@ -356,10 +379,12 @@ if (!registry) {
   console.log(`wrote ${resolve(projectRoot, compiled.manifest.bundle.path)} (${Buffer.byteLength(compiled.bundle)} bytes, ${compiled.manifest.bundle.sha256})`);
   console.log(`wrote ${resolve(projectRoot, compiled.manifestPath)}`);
   if (compiled.paletteJson) console.log(`wrote ${resolve(projectRoot, ".styleseed/palette.json")} and ${resolve(projectRoot, ".styleseed/palette.css")}`);
+  console.log(`wrote ${resolve(projectRoot, SYSTEM_CSS_PATH)} (${systemCssDrawsLine(normalized.project.decisions ?? [])}); import it once in the global stylesheet, outside every @layer`);
   process.exit(0);
 }
 
 ensureNoRegistryOverrides(args);
+if (existsSync(safeProjectPath(projectRoot, LEGACY_LEDGER))) throw new Error(`\`${LEGACY_LEDGER}\` is the ledger of a project without a registry, and this project has one. Move its entries into \`decisions\` in \`.styleseed/project.json\` and delete the file.`);
 const targets = resolveTargets(registry, args);
 const compiledTargets = targets.map((entry) => compileContext({
   catalog,

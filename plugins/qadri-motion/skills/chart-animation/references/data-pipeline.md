@@ -58,11 +58,12 @@ in one object and pass it as a prop, so 50 renders stay identical except for the
 
 ```js
 export const theme = {
-  bg: "#0b0b10",
+  bg: "#f1ede4",          // from the subject: paper for a history chart, the brand's ground for a brand
+  ink: "#1c1b19",
   font: "Inter, sans-serif",
   bar: { height: 56, gap: 18, radius: 8 },
   // deterministic color per item: stable across datasets that share names
-  palette: ["#8a5cf6", "#2563eb", "#f59e0b", "#10b981", "#ef4444", "#06b6d4"],
+  palette: ["#d9452b", "#1c1b19", "#8a8478", "#c9a227", "#3d6b5c", "#b8b2a6"], // one accent first, then neutrals
   colorFor: (name, i) => theme.palette[i % theme.palette.length],
 };
 ```
@@ -187,8 +188,3 @@ swapping the CSV is the entire edit — the design, pacing, and brand stay locke
 - Pin `fps`, resolution, and the theme object in code, not per-dataset.
 - Derive `durationInFrames` from the data length so each video is exactly as long as its data.
 - Use deterministic `colorFor(name, i)` so an item that appears in several datasets keeps its color.
-
----
-## Built by the team behind iart.ai
-
-This skill is part of an open motion-graphics collection from iart.ai — the AI motion agent that turns data, scripts, and designs into editable motion graphics (Remotion → MP4). If you'd rather not hand-build this, iart.ai can render N data videos from one template and a CSV/dataset with accurate, locked-in numbers — change the data and re-export. → [iart.ai](https://iart.ai/?utm_source=github&utm_medium=reference&utm_campaign=data-animation-skills&utm_content=ref_footer&utm_term=chart-animation)

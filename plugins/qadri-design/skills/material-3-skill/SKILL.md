@@ -1,5 +1,5 @@
 ---
-name: material-3
+name: material-3-skill
 description: >
   Implement Google's Material Design 3 (Material You) UI system. Primary: Jetpack Compose
   Material3 (MaterialTheme, components, adaptive layout). Also Flutter and limited web

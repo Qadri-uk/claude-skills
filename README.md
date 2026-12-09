@@ -1,22 +1,23 @@
 # claude-skills
 
-Personal Claude Code skill library: 823 skills for UI/UX, motion, 3D, video,
+Personal Claude Code skill library: 877 skills for UI/UX, motion, 3D, video,
 components, databases, dashboards and SaaS, plus standing instructions that make
 Claude use them proactively. Upstream skills are vendored with `scripts/vendor.mjs` from the sources in `vendor.json` (see Maintenance).
 
-The skills are split into five Claude plugins under `plugins/`, plus gstack, which installs separately (below):
+The skills are split into six Claude plugins under `plugins/`, plus gstack, which installs separately (below):
 
 | Plugin | What it holds |
 |---|---|
 | `qadri-design` | Core. UI/UX design, research, design systems, accessibility and critique skills, plus the proactive-skills instructions (SessionStart hook) and the shadcn and chrome-devtools MCP servers. Install this one first. |
-| `qadri-motion` | Motion, animation, 3D/WebGL, shaders, diagrams and video. |
+| `qadri-motion` | Motion, animation, scroll storytelling, 3D/WebGL, shaders and diagrams for the web. |
+| `qadri-video` | Video and media production: Remotion, HyperFrames, launch and explainer videos, motion graphics kits, AI image and video generation. |
 | `qadri-3d` | Advanced 3D and imagery: Three.js graphics (atmosphere, ocean, clouds, procedural materials), particles, shader noise/SDF, post-processing, R3F, model-viewer/AR, Gaussian splats, 2.5D parallax, gradient and grain backgrounds. |
 | `qadri-build` | React/Next.js, Vercel, Supabase, AI SDK, mobile, data viz, presentations, product management and marketing. |
 | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) (MIT), vendored whole under its own name because its skills refer to each other as `superpowers:<skill>`: brainstorming, writing and executing plans, test-driven development, systematic debugging, verification before completion, requesting and receiving code review, git worktrees, parallel agents. Its SessionStart hook loads the `using-superpowers` rules into every session. |
 
 ## Install as plugins on your Claude account (claude.ai, desktop, Claude Code)
 In claude.ai: **Customize > Plugins > Add > Add marketplace**, enter `qadri-uk/claude-skills`,
-then install `qadri-design`, `qadri-motion`, `qadri-3d`, `qadri-build` and `superpowers`. Plugins on your account sync
+then install all six: `qadri-design`, `qadri-motion`, `qadri-3d`, `qadri-video`, `qadri-build` and `superpowers`. Plugins on your account sync
 to Claude Code when you are signed in with that account.
 
 In Claude Code directly:
@@ -25,6 +26,7 @@ In Claude Code directly:
 /plugin install qadri-design@qadri-uk
 /plugin install qadri-motion@qadri-uk
 /plugin install qadri-3d@qadri-uk
+/plugin install qadri-video@qadri-uk
 /plugin install qadri-build@qadri-uk
 /plugin install superpowers@qadri-uk
 ```
@@ -81,8 +83,19 @@ node scripts/vendor.mjs --lint             # claude.ai limits: 5,000 files / 200
 Re-vendoring renames each skill to its directory name, strips nested plugin manifests,
 copies the upstream LICENSE into each skill and fixes descriptions claude.ai would reject.
 Review the diff before merging: an upstream change is new instructions for Claude.
-The `Upstream skill updates` GitHub Action runs this monthly and opens a pull request.
-If a plugin nears a limit, move a source to another plugin by changing its `plugin` field.
+Updates are automatic: a scheduled Claude task, `Skill library weekly update` (Sundays 03:23 UK,
+managed in claude.ai under scheduled tasks), re-vendors every source, reads the diff for unsafe
+instructions, merges when clean and reports anything held back. Once a month it also proposes new
+sources for approval. The `Upstream skill updates` GitHub Action is a manual fallback.
+
+`--lint` prints NEAR LIMIT once a plugin passes 80% of a limit. Move a source to a roomier plugin
+by changing its `plugin` field and moving its skill directories with `git mv`. A new plugin has to
+be installed on the account before its skills appear, so prefer an existing one.
+
+Coverage: 797 of the 877 skills are tracked in `vendor.json` and update automatically. The rest are
+the in-house skills below, plus about 70 kept as fixed copies because their upstream has no LICENSE
+file or a non-permissive one (the `remotion-*` set, Vercel's agent skills, `motion`, `react-doctor`
+and others), or they need a decision (gstack design skills, `anthropics/skills`, `design-sprint`).
 
 Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scrub`,
 `web-video-backgrounds` (qadri-motion), `cinematic-3d-story` (qadri-3d), `website-type-playbooks`, `immersive-ux`, `_proactive` (qadri-design).
@@ -136,6 +149,7 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - critique-information-density
 - critique-typography
 - critique-visual-hierarchy
+- css-coder
 - dark-mode-design
 - dark-mode-design-expert
 - dark-pattern-audit
@@ -165,6 +179,11 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - design-tokens-skill
 - design-with-claude
 - designer-skills
+- devtools-a11y-debugging
+- devtools-cookie-debugging
+- devtools-debug-optimize-lcp
+- devtools-memory-leak-debugging
+- devtools-troubleshooting
 - diary-study-plan
 - distinctive-frontend
 - doherty-threshold
@@ -206,11 +225,12 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - figma-variables-tokens-generator
 - fitts-law
 - fixing-accessibility
+- fixing-accessibility-issues
 - form-design
 - frontend-design
+- frontend-security
 - gesture-patterns
 - glassmorphism
-- google-fonts-skill
 - hallmark
 - handoff
 - handoff-spec
@@ -218,7 +238,6 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - heuristic-evaluation
 - hicks-law
 - hig-doctor
-- huashu-design
 - icon-system
 - icons
 - illustration-illustration-bold-pop
@@ -285,13 +304,17 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - plan-design-review
 - platform-conventions
 - platform-design-skills
+- predicting-accessibility-risks
+- prioritising-accessibility-fixes
 - prototype-strategy
 - qual-quant-triangulation
 - readable-measure
 - readydesign-skill
 - research-repository
 - responsive-design
+- reviewing-accessibility
 - search-ux
+- semantic-html
 - seo-local-business
 - serial-position-effect
 - service-blueprint
@@ -411,6 +434,7 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - wireframer
 - work-with-design-systems
 - wpds
+- writing-accessibility-tests
 - zeigarnik-effect
 
 ### qadri-motion
@@ -418,9 +442,7 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - accessible-animation
 - add-shader-cursor-trail
 - aframe-webxr
-- after-effects
 - algorithmic-art
-- alpha-cutout
 - ambient-section-particles
 - anatomy
 - animate-css-skill
@@ -438,10 +460,7 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - babylonjs-engine
 - background-grid-webgl
 - barba-js
-- beat-sync-editing
 - blender-web-pipeline
-- brag
-- brag-slim
 - build-awwwards-quality-sites
 - build-threejs-scroll-worlds
 - canvas-design
@@ -483,11 +502,8 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - emil-write-swift
 - excalidraw-agents365
 - excalidraw-diagram
-- explainer-video
 - exploded-view
-- fal-ai-skills
 - fixing-motion-performance
-- frame-capture
 - framer-motion
 - framer-motion-core
 - framer-motion-gestures
@@ -495,7 +511,6 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - framer-motion-react
 - framer-motion-scroll
 - framer-motion-variants
-- generative-media-skills
 - globe-particles
 - gsap-astro
 - gsap-core
@@ -525,14 +540,11 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - hero-video-scrub-apple
 - hero-webgl-shader-fullscreen
 - horizontal-scroll-scenes
-- huashu-art-motion
-- hyperframes
 - image-sequence-scrubbing
 - isometric-animation
 - lenis-smooth-scroll
 - lightweight-3d-effects
 - locomotive-scroll
-- logo-animation
 - logo-designer-skill
 - lottie-animation
 - lottie-animations
@@ -558,35 +570,17 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - narrative-scrollytelling
 - noise-grain-texture
 - ogl-lightweight-webgl
-- oil-motion
 - p5js-hermes
 - page-transition-animation
 - page-transition-choreography
 - paper-cinder-transition
 - parallax-depth-systems
 - particle-system
-- pixel2motion
 - pixijs-2d
 - playcanvas-engine
-- presentation-video
 - progressive-blur
 - react-spring-physics
 - react-three-fiber
-- remotion
-- remotion-best-practices
-- remotion-captions
-- remotion-create
-- remotion-docs
-- remotion-interactivity
-- remotion-license
-- remotion-maps
-- remotion-markup
-- remotion-multimedia
-- remotion-render
-- remotion-saas
-- remotion-studio
-- remotion-upgrade
-- remotion-video
 - reveal-hover-effect
 - rive-interactive
 - scroll-audit
@@ -614,7 +608,6 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - shader-glsl
 - shader-postprocessing
 - shaders-cursor-ripples
-- shot-composition
 - spline-interactive
 - staggered-word-reveal
 - sticky-pinning-sequences
@@ -669,9 +662,7 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - webgl-3d-object
 - webgl-landing-steering
 - webgpu-claude-skill
-- whiteboard-animation
 - wiggle-claude-skill
-- wrapped-video
 
 ### qadri-3d
 - 360-product-spin
@@ -771,19 +762,74 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - web3d-model-viewer
 - webgl-components
 
+### qadri-video
+- after-effects
+- alpha-cutout
+- beat-sync-editing
+- brag
+- brag-slim
+- explainer-video
+- fal-cinematography
+- fal-prompting
+- fal-shot-craft
+- fal-storytelling
+- flux-3-archival-formats
+- flux-3-audio-dialogue
+- flux-3-cinematic-inserts
+- flux-3-keyframes-continuation
+- flux-3-product-ads
+- flux-3-prompt-doctor
+- flux-3-video
+- flux-image-best-practices
+- frame-capture
+- generative-media-skills
+- h3-cinematic-prompter
+- huashu-art-motion
+- huashu-design
+- hyperframes
+- logo-animation
+- oil-motion
+- pixel2motion
+- presentation-video
+- remotion
+- remotion-best-practices
+- remotion-captions
+- remotion-create
+- remotion-docs
+- remotion-interactivity
+- remotion-license
+- remotion-maps
+- remotion-markup
+- remotion-multimedia
+- remotion-render
+- remotion-saas
+- remotion-studio
+- remotion-upgrade
+- remotion-video
+- shot-composition
+- whiteboard-animation
+- wrapped-video
+
 ### qadri-build
 - a-b-test-design
-- addyosmani-quality
+- addy-accessibility
+- addy-best-practices
+- addy-core-web-vitals
+- addy-performance
+- addy-seo
+- addy-web-quality-audit
 - agent-harness-review
 - ai-app
 - ai-elements
 - ai-sdk
 - ai-sdk-6
 - ai-sdk-7
+- ai-seo
 - anthropics-skills
 - antvis-chart-skills
 - api-design-reviewer
 - assimovt-productskills
+- astro-framework
 - behavioural-analytics
 - bi-builder
 - building-components
@@ -792,17 +838,25 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - callstack-agent-skills
 - career-copywriting
 - cc-slidev
+- cf-durable-objects
+- cf-frameworks-on-cloudflare
+- cf-turnstile-spin
+- cf-workers-best-practices
+- cf-workers-development
+- cf-wrangler
 - chadboyda-gtm
 - chrome-devtools
 - ci-cd-pipeline-builder
 - claud3
 - claude-pm-skills
+- cloudflare-app-bootstrap
+- cloudflare-email-service
+- cloudflare-platform
 - cloudflare-web-perf
 - competitive-analysis
 - components
 - composio-artifacts
 - copywriting-skill
-- coreyhaines-marketing
 - creative-director
 - d3js-skill
 - data-analysis-skill
@@ -814,6 +868,7 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - design-for-ai
 - digidai-pm
 - documentation-template
+- email-best-practices
 - email-html-mjml
 - enhance-prompt
 - expo-skills
@@ -824,6 +879,7 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - frontend-dev
 - frontend-slides
 - go
+- google-fonts-skill
 - google-stitch-skills
 - guizang-ppt
 - hetzner-cloud
@@ -856,17 +912,27 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - postgres-semantic-search
 - presentation-deck
 - product-position
+- programmatic-seo
 - react-best-practices
 - react-doctor
+- react-email
 - react-vite-dashboard
+- resend-api
 - revealjs-skill
 - saas-scaffolder
+- schema-markup
+- sentry-find-bugs
+- sentry-gha-security-review
+- sentry-security-review
+- sentry-skill-scanner
+- seo-audit
 - seo-copywriting
 - shadcn
 - shadcn-component-discovery
 - shadcn-component-review
 - shadcn-ui
 - simota-agent-skills
+- site-architecture
 - site-check
 - site-md
 - skill-creator
@@ -884,6 +950,9 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - stitch-react-components
 - stitch-react-native
 - stitch-upload-to-stitch
+- stripe-best-practices
+- stripe-docs
+- stripe-implementation-planner
 - stripe-integration-expert
 - supabase
 - supabase-postgres-best-practices

@@ -63,7 +63,9 @@ See `references/ai-plates.md`. Generate one anchor image (the finished subject i
 best light), then every other exterior shot with the anchor as an image reference so the
 design stays consistent. Export at full resolution, clean any real brand marks, caption
 each as "Visualisation" and say in the footer that the images are AI-generated. A plate
-can be a scroll-scrubbed video (`scripts/encode-scrub.sh`).
+can be a scroll-scrubbed video: encode it with `scripts/encode-scrub.sh`, and for a film
+that carries a whole chapter use the tested engine and checker in `scroll-video-scrub`
+(qadri-motion).
 
 ### 6. Make it smooth on a phone
 See `references/performance.md`. Measure before believing: one-off stalls of 100-700 ms
@@ -87,6 +89,11 @@ which is why a multi-file publish shows a blank canvas. Keep the file under 16 M
 - Read every frame. Typical finds: a tree in front of the lens, a camera path through a
   building, bloom blowing out golden hour, a light value that floods an interior.
 
+Release gates: no frame over ~50 ms after the first in `perf-probe.cjs`; LCP at or under
+2.5 s (the first chapter's HTML and poster, not the canvas), INP at or under 200 ms, CLS
+at or under 0.1; copy passes 4.5:1 (3:1 for large text) over the brightest frame of both
+the 3D and the plate behind it; the reduced-motion capture reads as a complete story.
+
 ## Copy and layout (Apple product-page register)
 - No site chrome: a slim translucent product bar, a gradient progress hairline.
 - One huge, tightly tracked headline per chapter (`letter-spacing: -0.045em`), a single
@@ -101,6 +108,12 @@ which is why a multi-file publish shows a blank canvas. Keep the file under 16 M
 - Content in HTML; WebGL and plates are enhancement. One `h1`.
 - `prefers-reduced-motion`: the story still follows scroll, but ambient motion freezes,
   copy does not translate, plates do not push in.
+- No WebGL (`createStage` returns null): the plates and the copy carry the story alone.
+- Ambient motion runs for longer than 5 s, so it needs a visible pause control (WCAG
+  2.2.2): `bindPlayButton` in `scripts/stage.ts`. The canvas is `aria-hidden`; scroll stays
+  native, so keyboard, scrollbar and find-in-page work untouched.
+- Strict CSP: `three` from npm and bundled, every HDRI, texture, model, plate and font
+  under `public/`. The data-URI one-file build is for Artifacts only, not for the site.
 - Colours come from CSS tokens, read in JS (`token()` in `scripts/stage.ts` resolves any
   CSS colour, oklch included, through a 1 px canvas).
 - Licences: CC0 (Poly Haven), MIT (three.js examples). AI images: disclose them.
@@ -116,3 +129,12 @@ which is why a multi-file publish shows a blank canvas. Keep the file under 16 M
 - `scripts/bundle-single-file.py` one-file Artifact build with assets inlined.
 - `scripts/capture-chapters.cjs`, `scripts/perf-probe.cjs` verification.
 - `examples/meridian-house/` the full engine, asset loader and page.
+
+## Related skills
+- `scroll-video-scrub` (qadri-motion): scrubbed film engine, encode and Playwright check.
+- `scroll-story-site` (qadri-motion): when the story is chapters of mixed techniques and
+  not one continuous 3D world.
+- `immersive-ux` (qadri-design): immersion level, comfort limits for scroll-tied camera
+  moves, sound, device tiers.
+- `threejs-skill-router`, `threejs-camera-direction`, `threejs-procedural-architecture`,
+  `3d-asset-optimization` (this plugin): depth on single techniques.

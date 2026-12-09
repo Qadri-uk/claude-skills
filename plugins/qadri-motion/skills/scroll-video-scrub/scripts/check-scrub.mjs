@@ -100,8 +100,18 @@ async function measureContrast(page, sectionHandle) {
     g.drawImage(img, 0, 0);
     const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
     const lum = (r, gg, b) => 0.2126 * lin(r) + 0.7152 * lin(gg) + 0.0722 * lin(b);
+    // Computed colours are not always rgb(): Tailwind 4 tokens come back as oklch(...) or
+    // color(srgb ...). Paint the colour on a 1 px canvas and read it back as sRGB bytes.
+    const probe = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+    const rgba = (css) => {
+      probe.clearRect(0, 0, 1, 1);
+      probe.fillStyle = css;
+      probe.fillRect(0, 0, 1, 1);
+      const [r, gg, b, a] = probe.getImageData(0, 0, 1, 1).data;
+      return [r, gg, b, a / 255];
+    };
     return items.map((it) => {
-      const [r, gg, b, a = 1] = it.color.match(/[\d.]+/g).map(Number);
+      const [r, gg, b, a] = rgba(it.color);
       const d = g.getImageData(Math.round(it.box.x * k), Math.round(it.box.y * k), Math.max(1, Math.round(it.box.w * k)), Math.max(1, Math.round(it.box.h * k))).data;
       // The background at its brightest (90th percentile) and darkest (10th) decides the worst case.
       const px = [];

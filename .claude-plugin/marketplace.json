@@ -4,7 +4,7 @@
     "name": "qadri-uk"
   },
   "metadata": {
-    "description": "qadri-uk's personal Claude skill library, in five plugins."
+    "description": "qadri-uk's personal Claude skill library, in six plugins."
   },
   "plugins": [
     {
@@ -31,6 +31,11 @@
       "name": "superpowers",
       "source": "./plugins/superpowers",
       "description": "obra/superpowers (MIT): brainstorm, plan, test-driven development, systematic debugging, verification before completion, code review. Its SessionStart hook loads the using-superpowers rules into every session."
+    },
+    {
+      "name": "qadri-video",
+      "source": "./plugins/qadri-video",
+      "description": "Video and media production: Remotion, HyperFrames, launch and explainer videos, motion graphics kits, AI image and video generation."
     }
   ]
 }

@@ -979,6 +979,2294 @@
       ],
       "sha": "3a8553d10a5a1bd1bf9beaaa950243fbbed3b9ea",
       "fetched": "2026-12-09"
+    },
+    {
+      "repo": "cloudflare/skills",
+      "license": "Apache-2.0",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "prefix": "cf-",
+      "only": [
+        "cloudflare",
+        "workers-best-practices",
+        "frameworks-on-cloudflare",
+        "wrangler",
+        "durable-objects",
+        "workers-development",
+        "cloudflare-app-bootstrap",
+        "cloudflare-email-service",
+        "turnstile-spin"
+      ],
+      "rename": {
+        "cloudflare": "cloudflare-platform",
+        "cloudflare-app-bootstrap": "cloudflare-app-bootstrap",
+        "cloudflare-email-service": "cloudflare-email-service"
+      },
+      "skills": [
+        "cf-durable-objects",
+        "cf-frameworks-on-cloudflare",
+        "cf-turnstile-spin",
+        "cf-workers-best-practices",
+        "cf-workers-development",
+        "cf-wrangler",
+        "cloudflare-app-bootstrap",
+        "cloudflare-email-service",
+        "cloudflare-platform"
+      ],
+      "sha": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "addyosmani/web-quality-skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "prefix": "addy-",
+      "skills": [
+        "addy-accessibility",
+        "addy-best-practices",
+        "addy-core-web-vitals",
+        "addy-performance",
+        "addy-seo",
+        "addy-web-quality-audit"
+      ],
+      "sha": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "getsentry/skills",
+      "license": "Apache-2.0",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "prefix": "sentry-",
+      "only": [
+        "security-review",
+        "find-bugs",
+        "gha-security-review",
+        "skill-scanner"
+      ],
+      "skills": [
+        "sentry-find-bugs",
+        "sentry-gha-security-review",
+        "sentry-security-review",
+        "sentry-skill-scanner"
+      ],
+      "sha": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "resend/resend-skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "react-email",
+        "email-best-practices",
+        "resend"
+      ],
+      "rename": {
+        "resend": "resend-api"
+      },
+      "skills": [
+        "email-best-practices",
+        "react-email",
+        "resend-api"
+      ],
+      "sha": "01e15c35f5705f9b4075f04c8258bf0c99a4e2d7",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "stripe/ai",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "stripe-best-practices",
+        "stripe-docs",
+        "stripe-implementation-planner"
+      ],
+      "skills": [
+        "stripe-best-practices",
+        "stripe-docs",
+        "stripe-implementation-planner"
+      ],
+      "sha": "7ba87e3ea0352ad8616ce6d516aacfcf5f8bf44e",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "ai-seo",
+        "schema",
+        "seo-audit",
+        "site-architecture",
+        "programmatic-seo"
+      ],
+      "rename": {
+        "schema": "schema-markup"
+      },
+      "skills": [
+        "ai-seo",
+        "programmatic-seo",
+        "schema-markup",
+        "seo-audit",
+        "site-architecture"
+      ],
+      "sha": "96e5a47bc9a68d1ddc556cd653890d62795c9dcd",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "license": "Apache-2.0",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "prefix": "devtools-",
+      "only": [
+        "a11y-debugging",
+        "debug-optimize-lcp",
+        "cookie-debugging",
+        "memory-leak-debugging",
+        "troubleshooting"
+      ],
+      "skills": [
+        "devtools-a11y-debugging",
+        "devtools-cookie-debugging",
+        "devtools-debug-optimize-lcp",
+        "devtools-memory-leak-debugging",
+        "devtools-troubleshooting"
+      ],
+      "sha": "df9c2410fd016eb67514afb07f5b2d8c548b6cc7",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "mattobee/skills",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "reviewing-accessibility",
+        "fixing-accessibility-issues",
+        "writing-accessibility-tests",
+        "predicting-accessibility-risks",
+        "prioritising-accessibility-fixes"
+      ],
+      "skills": [
+        "fixing-accessibility-issues",
+        "predicting-accessibility-risks",
+        "prioritising-accessibility-fixes",
+        "reviewing-accessibility",
+        "writing-accessibility-tests"
+      ],
+      "sha": "505a10cc5b04376ec3deb70220314e892ddae8dd",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "delineas/astro-framework-agents",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "astro-framework"
+      ],
+      "skills": [
+        "astro-framework"
+      ],
+      "sha": "3e32c91cc433424e162472b81afaa5e9324669bb",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "black-forest-labs/skills",
+      "license": "MIT",
+      "plugin": "qadri-video",
+      "path": "skills",
+      "only": [
+        "flux-image-best-practices",
+        "flux-3-video",
+        "flux-3-prompt-doctor",
+        "flux-3-cinematic-inserts",
+        "flux-3-keyframes-continuation",
+        "flux-3-archival-formats",
+        "flux-3-audio-dialogue",
+        "flux-3-product-ads"
+      ],
+      "skills": [
+        "flux-3-archival-formats",
+        "flux-3-audio-dialogue",
+        "flux-3-cinematic-inserts",
+        "flux-3-keyframes-continuation",
+        "flux-3-product-ads",
+        "flux-3-prompt-doctor",
+        "flux-3-video",
+        "flux-image-best-practices"
+      ],
+      "sha": "8907d515b0ac270a988ec7a239add81ee13d6cba",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "fal-ai-community/skills",
+      "license": "MIT",
+      "plugin": "qadri-video",
+      "path": "skills",
+      "only": [
+        "fal-prompting",
+        "fal-shot-craft",
+        "cinematography",
+        "h3-cinematic-prompter",
+        "storytelling"
+      ],
+      "rename": {
+        "cinematography": "fal-cinematography",
+        "storytelling": "fal-storytelling"
+      },
+      "skills": [
+        "fal-cinematography",
+        "fal-prompting",
+        "fal-shot-craft",
+        "fal-storytelling",
+        "h3-cinematic-prompter"
+      ],
+      "sha": "e3419a0ee8942cdd178dcb3aebee9b24e5f34a3f",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "schalkneethling/webdev-agent-skills",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "only": [
+        "frontend-security",
+        "semantic-html",
+        "css-coder"
+      ],
+      "skills": [
+        "css-coder",
+        "frontend-security",
+        "semantic-html"
+      ],
+      "sha": "85710096f476abb8910033f53667f153fa8062ff",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "AnayDhawan/components",
+      "license": "Apache-2.0",
+      "plugin": "qadri-build",
+      "rename": {
+        "AnayDhawan__components": "components"
+      },
+      "skills": [
+        "components"
+      ],
+      "sha": "2fbc203dd174775209bf3120486b0da978230670",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "CloudAI-X/threejs-skills",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "threejs-animation",
+        "threejs-asset-pipeline",
+        "threejs-fundamentals",
+        "threejs-geometry",
+        "threejs-interaction",
+        "threejs-lighting",
+        "threejs-loaders",
+        "threejs-materials",
+        "threejs-performance",
+        "threejs-postprocessing",
+        "threejs-react-three-fiber",
+        "threejs-shaders",
+        "threejs-textures"
+      ],
+      "skills": [
+        "threejs-animation",
+        "threejs-asset-pipeline",
+        "threejs-fundamentals",
+        "threejs-geometry",
+        "threejs-interaction",
+        "threejs-lighting",
+        "threejs-loaders",
+        "threejs-materials",
+        "threejs-performance",
+        "threejs-postprocessing",
+        "threejs-react-three-fiber",
+        "threejs-shaders",
+        "threejs-textures"
+      ],
+      "sha": "0e181866f095b5f06d005133876e926515390d95",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Dammyjay93/interface-design",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": ".claude/skills",
+      "only": [
+        "interface-design"
+      ],
+      "rename": {
+        "interface-design": "interface-design-dammyjay"
+      },
+      "skills": [
+        "interface-design-dammyjay"
+      ],
+      "sha": "2f9be3206855bcb2d1d0af262c8bae25cba6658d",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "DangJin/bi-builder-skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "bi-builder"
+      ],
+      "skills": [
+        "bi-builder"
+      ],
+      "sha": "94b589b351d1b9544df1f25c07cda8fff20ca776",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Dimillian/Skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "only": [
+        "swiftui-ui-patterns"
+      ],
+      "rename": {
+        "swiftui-ui-patterns": "swiftui-patterns"
+      },
+      "skills": [
+        "swiftui-patterns"
+      ],
+      "sha": "05ba982bfeb0d77d3c97d4542b0ee15034d05f84",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "IPedrax/motion-ui",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "only": [
+        "motion-ui"
+      ],
+      "skills": [
+        "motion-ui"
+      ],
+      "sha": "9d4fb8265e2620b9054f7808204fee57b509f07f",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Ilm-Alan/frontend-design",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "rename": {
+        "Ilm-Alan__frontend-design": "frontend-design"
+      },
+      "skills": [
+        "frontend-design"
+      ],
+      "sha": "f8966e6cc9b90247aa102d71f7e675ec3462b419",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Impertio-Studio/Three.js-Claude-Skill-Package",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills/source",
+      "only": [
+        "threejs-agents-model-optimizer",
+        "threejs-agents-scene-builder",
+        "threejs-core-math",
+        "threejs-core-raycaster",
+        "threejs-core-renderer",
+        "threejs-core-scene-graph",
+        "threejs-errors-performance",
+        "threejs-errors-rendering",
+        "threejs-impl-animation",
+        "threejs-impl-audio",
+        "threejs-impl-drei",
+        "threejs-impl-ifc-viewer",
+        "threejs-impl-lighting",
+        "threejs-impl-physics",
+        "threejs-impl-post-processing",
+        "threejs-impl-react-three-fiber",
+        "threejs-impl-shadows",
+        "threejs-impl-webgpu",
+        "threejs-impl-xr",
+        "threejs-syntax-controls",
+        "threejs-syntax-geometries",
+        "threejs-syntax-loaders",
+        "threejs-syntax-materials",
+        "threejs-syntax-shaders"
+      ],
+      "skills": [
+        "threejs-agents-model-optimizer",
+        "threejs-agents-scene-builder",
+        "threejs-core-math",
+        "threejs-core-raycaster",
+        "threejs-core-renderer",
+        "threejs-core-scene-graph",
+        "threejs-errors-performance",
+        "threejs-errors-rendering",
+        "threejs-impl-animation",
+        "threejs-impl-audio",
+        "threejs-impl-drei",
+        "threejs-impl-ifc-viewer",
+        "threejs-impl-lighting",
+        "threejs-impl-physics",
+        "threejs-impl-post-processing",
+        "threejs-impl-react-three-fiber",
+        "threejs-impl-shadows",
+        "threejs-impl-webgpu",
+        "threejs-impl-xr",
+        "threejs-syntax-controls",
+        "threejs-syntax-geometries",
+        "threejs-syntax-loaders",
+        "threejs-syntax-materials",
+        "threejs-syntax-shaders"
+      ],
+      "sha": "6c190f0db95d6e4b77d7843d181c6d3325c09d0e",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "LottieFiles/motion-design-skill",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "motion-design"
+      ],
+      "rename": {
+        "motion-design": "motion-design-skill"
+      },
+      "skills": [
+        "motion-design-skill"
+      ],
+      "sha": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Magdoub/claude-wireframe-skill",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "rename": {
+        "Magdoub__claude-wireframe-skill": "claude-wireframe-skill"
+      },
+      "skills": [
+        "claude-wireframe-skill"
+      ],
+      "sha": "44a5814d1583c4dc7cafa36611838669f0895af9",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Mindrally/skills",
+      "license": "Apache-2.0",
+      "plugin": "qadri-motion",
+      "only": [
+        "framer-motion"
+      ],
+      "skills": [
+        "framer-motion"
+      ],
+      "sha": "7682ca77710e0971eab4e0ae5dddfa281aea0ba5",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "MiniMax-AI/skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "frontend-dev"
+      ],
+      "skills": [
+        "frontend-dev"
+      ],
+      "sha": "02853d885acb1abc157477ce00c4d98a8ed14a71",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "MiniMax-AI/skills",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "shader-dev"
+      ],
+      "skills": [
+        "shader-dev"
+      ],
+      "sha": "02853d885acb1abc157477ce00c4d98a8ed14a71",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Moh4696/open-3d-skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "site-check"
+      ],
+      "skills": [
+        "site-check"
+      ],
+      "sha": "abb53d2322de84e18c644c4fb43bbddd2cb6ca7e",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Moh4696/open-3d-skills",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "cursor-rig",
+        "exploded-view",
+        "motion-assets",
+        "scroll-film",
+        "threejs-scene"
+      ],
+      "skills": [
+        "cursor-rig",
+        "exploded-view",
+        "motion-assets",
+        "scroll-film",
+        "threejs-scene"
+      ],
+      "sha": "abb53d2322de84e18c644c4fb43bbddd2cb6ca7e",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Moh4696/open-3d-skills",
+      "license": "MIT",
+      "plugin": "qadri-video",
+      "path": "skills",
+      "only": [
+        "alpha-cutout",
+        "frame-capture"
+      ],
+      "skills": [
+        "alpha-cutout",
+        "frame-capture"
+      ],
+      "sha": "abb53d2322de84e18c644c4fb43bbddd2cb6ca7e",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "NousResearch/hermes-agent",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills/creative",
+      "only": [
+        "p5js"
+      ],
+      "rename": {
+        "p5js": "p5js-hermes"
+      },
+      "skills": [
+        "p5js-hermes"
+      ],
+      "sha": "84447581ed38b4d56e388ec1ce6783aac09ab88c",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Nutlope/hallmark",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "hallmark"
+      ],
+      "skills": [
+        "hallmark"
+      ],
+      "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Owl-Listener/designer-skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "only": [
+        "a-b-test-design",
+        "behavioural-analytics",
+        "business-design",
+        "competitive-analysis",
+        "data-visualization",
+        "documentation-template",
+        "metrics-definition",
+        "naming-convention",
+        "north-star-vision",
+        "opportunity-framework",
+        "presentation-deck",
+        "stakeholder-alignment",
+        "team-workflow",
+        "version-control-strategy"
+      ],
+      "skills": [
+        "a-b-test-design",
+        "behavioural-analytics",
+        "business-design",
+        "competitive-analysis",
+        "data-visualization",
+        "documentation-template",
+        "metrics-definition",
+        "naming-convention",
+        "north-star-vision",
+        "opportunity-framework",
+        "presentation-deck",
+        "stakeholder-alignment",
+        "team-workflow",
+        "version-control-strategy"
+      ],
+      "sha": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Owl-Listener/designer-skills",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "only": [
+        "animation-principles",
+        "motion-system"
+      ],
+      "skills": [
+        "animation-principles",
+        "motion-system"
+      ],
+      "sha": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Shanmus4/figma-variables-tokens-generator",
+      "license": "Apache-2.0",
+      "plugin": "qadri-design",
+      "only": [
+        "figma-variables-tokens-generator"
+      ],
+      "skills": [
+        "figma-variables-tokens-generator"
+      ],
+      "sha": "2a51de3e82bae6eae9bc61abab8484f41ff9187e",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "ZethRise/ReadyDesign-Skill",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "rename": {
+        "ZethRise__ReadyDesign-Skill": "readydesign-skill"
+      },
+      "skills": [
+        "readydesign-skill"
+      ],
+      "sha": "a1187e160ae3b04d358ef74b04249261638d975f",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "alchaincyf/huashu-art-motion",
+      "license": "MIT",
+      "plugin": "qadri-video",
+      "rename": {
+        "alchaincyf__huashu-art-motion": "huashu-art-motion"
+      },
+      "skills": [
+        "huashu-art-motion"
+      ],
+      "sha": "a6fccc853406f7e5ba844010098817ec31164ffd",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "alchaincyf/huashu-design",
+      "license": "MIT",
+      "plugin": "qadri-video",
+      "rename": {
+        "alchaincyf__huashu-design": "huashu-design"
+      },
+      "skills": [
+        "huashu-design"
+      ],
+      "sha": "a57cad3f11bbe0e6e32fc2900675c3cab9b1634a",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "arvindrk/extract-design-system",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "extract-design-system"
+      ],
+      "skills": [
+        "extract-design-system"
+      ],
+      "sha": "1873741ba8dea755e35e6e15134f7918cd58e036",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "bencium/bencium-marketplace",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "bencium-innovative-ux-designer/skills",
+      "only": [
+        "bencium-innovative-ux-designer"
+      ],
+      "rename": {
+        "bencium-innovative-ux-designer": "bencium-ux-designer"
+      },
+      "skills": [
+        "bencium-ux-designer"
+      ],
+      "sha": "00261c116a1daa02c7ade19d9ad2a6820a75913a",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "bitjaru/styleseed",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "styleseed"
+      ],
+      "skills": [
+        "styleseed"
+      ],
+      "sha": "7c12a2bbb07aa8c4b06d0f5e7b689d9fde1ec927",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "cloudflare/skills",
+      "license": "Apache-2.0",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "web-perf"
+      ],
+      "rename": {
+        "web-perf": "cloudflare-web-perf"
+      },
+      "skills": [
+        "cloudflare-web-perf"
+      ],
+      "sha": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "content-designer/ux-writing-skill",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "rename": {
+        "content-designer__ux-writing-skill": "ux-writing-skill"
+      },
+      "skills": [
+        "ux-writing-skill"
+      ],
+      "sha": "98cacde4ba2dd10ed28df43a8d53eef1e321c539",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "cookiy-ai/user-research-skill",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "rename": {
+        "cookiy-ai__user-research-skill": "user-research-cookiy"
+      },
+      "skills": [
+        "user-research-cookiy"
+      ],
+      "sha": "4aa62a47150e17b00bcade08f340aeb7755fd2c0",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "designrique/ai-graphic-design-skill",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "rename": {
+        "designrique__ai-graphic-design-skill": "ai-graphic-design-skill"
+      },
+      "skills": [
+        "ai-graphic-design-skill"
+      ],
+      "sha": "7d9d03b290f076e51d0b574659cda2ca9347651e",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "dongzhang84/data-analysis-skill",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "rename": {
+        "dongzhang84__data-analysis-skill": "data-analysis-skill"
+      },
+      "skills": [
+        "data-analysis-skill"
+      ],
+      "sha": "1c2d806bb282f343d9143e2766faaeb3381f1584",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "educlopez/ui-craft",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "ui-craft"
+      ],
+      "skills": [
+        "ui-craft"
+      ],
+      "sha": "3cd65c302ad295e0b96aa1b0617cb9de403bd2d6",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "enesozturk/dimensional-drawing",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "dimensional-drawing"
+      ],
+      "skills": [
+        "dimensional-drawing"
+      ],
+      "sha": "5c457437c8c83524308aad3b7443e81adcc13153",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "firatcand/founder-skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "only": [
+        "product-position"
+      ],
+      "skills": [
+        "product-position"
+      ],
+      "sha": "d4d207119b9affb3cd653805c9807598841e90f2",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "framix-team/skill-email-html-mjml",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "only": [
+        "email-html-mjml"
+      ],
+      "skills": [
+        "email-html-mjml"
+      ],
+      "sha": "c756db33010abf1d3e19153c56f78ece7f79cda4",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "freshtechbro/claudedesignskills",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": ".claude/skills",
+      "only": [
+        "modern-web-design"
+      ],
+      "skills": [
+        "modern-web-design"
+      ],
+      "sha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "freshtechbro/claudedesignskills",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": ".claude/skills",
+      "only": [
+        "aframe-webxr",
+        "animated-component-libraries",
+        "animejs",
+        "babylonjs-engine",
+        "barba-js",
+        "blender-web-pipeline",
+        "gsap-scrolltrigger",
+        "lightweight-3d-effects",
+        "locomotive-scroll",
+        "lottie-animations",
+        "motion-framer",
+        "pixijs-2d",
+        "playcanvas-engine",
+        "react-spring-physics",
+        "react-three-fiber",
+        "rive-interactive",
+        "scroll-reveal-libraries",
+        "spline-interactive",
+        "substance-3d-texturing",
+        "threejs-webgl",
+        "web3d-integration-patterns"
+      ],
+      "skills": [
+        "aframe-webxr",
+        "animated-component-libraries",
+        "animejs",
+        "babylonjs-engine",
+        "barba-js",
+        "blender-web-pipeline",
+        "gsap-scrolltrigger",
+        "lightweight-3d-effects",
+        "locomotive-scroll",
+        "lottie-animations",
+        "motion-framer",
+        "pixijs-2d",
+        "playcanvas-engine",
+        "react-spring-physics",
+        "react-three-fiber",
+        "rive-interactive",
+        "scroll-reveal-libraries",
+        "spline-interactive",
+        "substance-3d-texturing",
+        "threejs-webgl",
+        "web3d-integration-patterns"
+      ],
+      "sha": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "gfargo/tui-design-skill",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "plugins/tui-design/skills",
+      "only": [
+        "tui-design"
+      ],
+      "rename": {
+        "tui-design": "tui-design-skill"
+      },
+      "skills": [
+        "tui-design-skill"
+      ],
+      "sha": "ada0c939f8f2db803784912866792d0526d9807e",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "google-labs-code/stitch-skills",
+      "license": "Apache-2.0",
+      "plugin": "qadri-design",
+      "path": "plugins/stitch-utilities/skills",
+      "only": [
+        "design-md",
+        "taste-design"
+      ],
+      "skills": [
+        "design-md",
+        "taste-design"
+      ],
+      "sha": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "greensock/gsap-skills",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "gsap-core",
+        "gsap-frameworks",
+        "gsap-performance",
+        "gsap-plugins",
+        "gsap-react",
+        "gsap-timeline",
+        "gsap-utils"
+      ],
+      "skills": [
+        "gsap-core",
+        "gsap-frameworks",
+        "gsap-performance",
+        "gsap-plugins",
+        "gsap-react",
+        "gsap-timeline",
+        "gsap-utils"
+      ],
+      "sha": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "gregorymm/humanize-text",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "rename": {
+        "gregorymm__humanize-text": "humanize-text"
+      },
+      "skills": [
+        "humanize-text"
+      ],
+      "sha": "f5dcf25e33271762b9e0ad75765dcfcaad82ac99",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "hamen/material-3-skill",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "material-3"
+      ],
+      "rename": {
+        "material-3": "material-3-skill"
+      },
+      "skills": [
+        "material-3-skill"
+      ],
+      "sha": "14385f2bf3804d8779f8b4db2604211f1e70b4c1",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "heygen-com/hyperframes",
+      "license": "Apache-2.0",
+      "plugin": "qadri-video",
+      "path": "skills",
+      "only": [
+        "hyperframes"
+      ],
+      "skills": [
+        "hyperframes"
+      ],
+      "sha": "954ecd9fe02a9df82f31f3c4926cb06219e568c0",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "iart-ai/data-animation-skills",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "animated-infographic",
+        "chart-animation"
+      ],
+      "skills": [
+        "animated-infographic",
+        "chart-animation"
+      ],
+      "sha": "49b0d47ab08621292daaf61ef4074f8532b5535f",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "iart-ai/data-animation-skills",
+      "license": "MIT",
+      "plugin": "qadri-video",
+      "path": "skills",
+      "only": [
+        "presentation-video"
+      ],
+      "skills": [
+        "presentation-video"
+      ],
+      "sha": "49b0d47ab08621292daaf61ef4074f8532b5535f",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "iart-ai/explainer-video-skills",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "diagram-animation",
+        "isometric-animation"
+      ],
+      "skills": [
+        "diagram-animation",
+        "isometric-animation"
+      ],
+      "sha": "9daaea4699611882d85b250ac75a9ae28ffc399e",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "iart-ai/motion-design-skills",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "color-motion",
+        "motion-art-direction",
+        "motion-background"
+      ],
+      "skills": [
+        "color-motion",
+        "motion-art-direction",
+        "motion-background"
+      ],
+      "sha": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "iart-ai/web-animation-skills",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "glassmorphism",
+        "micro-interaction"
+      ],
+      "skills": [
+        "glassmorphism",
+        "micro-interaction"
+      ],
+      "sha": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "iart-ai/web-animation-skills",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "60fps-animation",
+        "accessible-animation",
+        "ascii-animation",
+        "gsap-web",
+        "lottie-animation",
+        "page-transition-animation",
+        "svg-animation"
+      ],
+      "skills": [
+        "60fps-animation",
+        "accessible-animation",
+        "ascii-animation",
+        "gsap-web",
+        "lottie-animation",
+        "page-transition-animation",
+        "svg-animation"
+      ],
+      "sha": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "iart-ai/webgl-animation-skills",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "particle-system",
+        "shader-glsl"
+      ],
+      "skills": [
+        "particle-system",
+        "shader-glsl"
+      ],
+      "sha": "e4430a8537dbc7427941ba717a6af4b5e9ca8d32",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "ibelick/skills",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "baseline-ui",
+        "fixing-accessibility"
+      ],
+      "skills": [
+        "baseline-ui",
+        "fixing-accessibility"
+      ],
+      "sha": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "ibelick/skills",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "fixing-motion-performance"
+      ],
+      "skills": [
+        "fixing-motion-performance"
+      ],
+      "sha": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "ilikescience/design-tokens-skill",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "rename": {
+        "ilikescience__design-tokens-skill": "design-tokens-skill"
+      },
+      "skills": [
+        "design-tokens-skill"
+      ],
+      "sha": "787f9724ecc171715d132cdde2215a7ab88d8b0d",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "jakubkrehel/make-interfaces-feel-better",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "make-interfaces-feel-better"
+      ],
+      "rename": {
+        "make-interfaces-feel-better": "make-interfaces-better"
+      },
+      "skills": [
+        "make-interfaces-better"
+      ],
+      "sha": "7e2fab591128e6d41fa03e04f4a4926136c0b3cf",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "judicael-s/Copywriting-skill",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills/career-copywriting",
+      "skills": [
+        "career-copywriting"
+      ],
+      "sha": "cee8d72521db2493d421ce4bec3ef9aa0daa4a70",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "judicael-s/Copywriting-skill",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "rename": {
+        "judicael-s__Copywriting-skill": "copywriting-skill"
+      },
+      "skills": [
+        "copywriting-skill"
+      ],
+      "sha": "cee8d72521db2493d421ce4bec3ef9aa0daa4a70",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "judicael-s/Copywriting-skill",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills/french-copywriting",
+      "skills": [
+        "french-copywriting"
+      ],
+      "sha": "cee8d72521db2493d421ce4bec3ef9aa0daa4a70",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "judicael-s/Copywriting-skill",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills/seo-copywriting",
+      "skills": [
+        "seo-copywriting"
+      ],
+      "sha": "cee8d72521db2493d421ce4bec3ef9aa0daa4a70",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "judicael-s/Copywriting-skill",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills/social-copywriting",
+      "skills": [
+        "social-copywriting"
+      ],
+      "sha": "cee8d72521db2493d421ce4bec3ef9aa0daa4a70",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "judicael-s/Copywriting-skill",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills/tone-of-voice",
+      "skills": [
+        "tone-of-voice"
+      ],
+      "sha": "cee8d72521db2493d421ce4bec3ef9aa0daa4a70",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "kylezantos/design-motion-principles",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "design-motion-principles"
+      ],
+      "skills": [
+        "design-motion-principles"
+      ],
+      "sha": "4a9ca879f24a361f4dca4174fe2da0f67b5ddee3",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "laguagu/claude-code-nextjs-skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "agent-harness-review",
+        "ai-app",
+        "ai-elements",
+        "ai-sdk",
+        "ai-sdk-6",
+        "ai-sdk-7",
+        "cache-components",
+        "chrome-devtools",
+        "go",
+        "hetzner-cloud",
+        "next-best-practices",
+        "nextjs-chatbot",
+        "nextjs-seo",
+        "nextjs-shadcn",
+        "openai-agents-sdk",
+        "postgres-semantic-search",
+        "react-best-practices",
+        "shadcn",
+        "vercel-react-view-transitions"
+      ],
+      "skills": [
+        "agent-harness-review",
+        "ai-app",
+        "ai-elements",
+        "ai-sdk",
+        "ai-sdk-6",
+        "ai-sdk-7",
+        "cache-components",
+        "chrome-devtools",
+        "go",
+        "hetzner-cloud",
+        "next-best-practices",
+        "nextjs-chatbot",
+        "nextjs-seo",
+        "nextjs-shadcn",
+        "openai-agents-sdk",
+        "postgres-semantic-search",
+        "react-best-practices",
+        "shadcn",
+        "vercel-react-view-transitions"
+      ],
+      "sha": "3fb86192116f336c0aa8b3beab7fa8e188617b8c",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "latent-spaces/brag",
+      "license": "MIT",
+      "plugin": "qadri-video",
+      "path": "skills",
+      "only": [
+        "brag",
+        "brag-slim"
+      ],
+      "skills": [
+        "brag",
+        "brag-slim"
+      ],
+      "sha": "06379432a9243c951dfcc051153be18d2d261044",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "lewislulu/html-ppt-skill",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "rename": {
+        "lewislulu__html-ppt-skill": "html-ppt"
+      },
+      "skills": [
+        "html-ppt"
+      ],
+      "sha": "fd1629067909ff55b36b905476de4e5f26062a1f",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "magicuidesign/magicui",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "magic-ui"
+      ],
+      "skills": [
+        "magic-ui"
+      ],
+      "sha": "2ef6969696aa8ddea19dbaf9a77536285e318694",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "mattbx/shadcn-skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "shadcn-component-discovery",
+        "shadcn-component-review"
+      ],
+      "skills": [
+        "shadcn-component-discovery",
+        "shadcn-component-review"
+      ],
+      "sha": "4d6045fc5301b796353e90438a55e8293a55b04a",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "mikemai2awesome/agent-skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "format-storybook"
+      ],
+      "skills": [
+        "format-storybook"
+      ],
+      "sha": "5ca6fcf3a2d8a181ad597825dc799a250ccae7cd",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "motiondivision/motion",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": ".agents/skills",
+      "only": [
+        "fix"
+      ],
+      "skills": [
+        "fix"
+      ],
+      "sha": "a0edfa4242aa3571eaea010e258e702117a1be6e",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "muthuishere/hand-drawn-diagrams",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "rename": {
+        "muthuishere__hand-drawn-diagrams": "hand-drawn-diagrams"
+      },
+      "skills": [
+        "hand-drawn-diagrams"
+      ],
+      "sha": "c8ffd6c3febbc0e745ab6691ea81c8703a9829c8",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "nafiurrahmanniloy/figma-skill",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "only": [
+        "figma"
+      ],
+      "rename": {
+        "figma": "figma-skill"
+      },
+      "skills": [
+        "figma-skill"
+      ],
+      "sha": "86833c72a1aee88154b7d3dff191fb384bad57e2",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "natdexterra/work-with-design-systems",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "rename": {
+        "natdexterra__work-with-design-systems": "work-with-design-systems"
+      },
+      "skills": [
+        "work-with-design-systems"
+      ],
+      "sha": "05193bac98e60adbb365ad1f3df4be8a809e1e9a",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "neonwatty/css-animation-skill",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "rename": {
+        "neonwatty__css-animation-skill": "css-animation-skill"
+      },
+      "skills": [
+        "css-animation-skill"
+      ],
+      "sha": "68580a34101c83c7a6c4d28005d2d5ea243bcf63",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "neonwatty/logo-designer-skill",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "logo-designer"
+      ],
+      "rename": {
+        "logo-designer": "logo-designer-skill"
+      },
+      "skills": [
+        "logo-designer-skill"
+      ],
+      "sha": "589b4120815b15e3a0cb80a44024d8baae1831e0",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": ".claude/skills",
+      "only": [
+        "ui-ux-pro-max"
+      ],
+      "skills": [
+        "ui-ux-pro-max"
+      ],
+      "sha": "9ea32acb021f2a8cc1389cc941f9219c75d16e8e",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "nexu-io/open-design",
+      "license": "Apache-2.0",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "design-brief"
+      ],
+      "skills": [
+        "design-brief"
+      ],
+      "sha": "7a50edc86d8bfc64dd702b3ebf33b438c4c22ac5",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "nibzard/marp-slide-quality",
+      "license": "Apache-2.0",
+      "plugin": "qadri-build",
+      "rename": {
+        "nibzard__marp-slide-quality": "marp-slide-quality"
+      },
+      "skills": [
+        "marp-slide-quality"
+      ],
+      "sha": "f131eaafdd33368728e799944b0890d5d2d9ebae",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "nolangz/pixel2motion",
+      "license": "MIT",
+      "plugin": "qadri-video",
+      "rename": {
+        "nolangz__pixel2motion": "pixel2motion"
+      },
+      "skills": [
+        "pixel2motion"
+      ],
+      "sha": "e9faedb28930df0da2acf17da00c80730a78cfe8",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "oil-oil/oil-motion",
+      "license": "MIT",
+      "plugin": "qadri-video",
+      "rename": {
+        "oil-oil__oil-motion": "oil-motion"
+      },
+      "skills": [
+        "oil-motion"
+      ],
+      "sha": "e89f2344c6f532d3da2c71e66ddf84c801cc1662",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "oso95/scroll-world",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "scroll-world"
+      ],
+      "skills": [
+        "scroll-world"
+      ],
+      "sha": "71cc36d3bb150248ae36a2c552f9cbf88802a79c",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "license": "Apache-2.0",
+      "plugin": "qadri-design",
+      "path": ".claude/skills",
+      "only": [
+        "impeccable"
+      ],
+      "skills": [
+        "impeccable"
+      ],
+      "sha": "457a4607171b82433fc18d8b507e3cb7928be1dc",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "podo/design-agent-skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "anthropics-skills",
+        "antvis-chart-skills",
+        "assimovt-productskills",
+        "callstack-agent-skills",
+        "cc-slidev",
+        "chadboyda-gtm",
+        "claude-pm-skills",
+        "data-viz-agent",
+        "deanpeters-pm-skills",
+        "design-for-ai",
+        "expo-skills",
+        "google-stitch-skills",
+        "lenny-skills",
+        "mastepanoski-skills",
+        "microsoft-skills",
+        "nanobanan-ppt",
+        "nimbalyst-skills",
+        "openai-skills",
+        "phuryn-pm-skills",
+        "pm-skills",
+        "simota-agent-skills",
+        "softaworks-agent-toolkit",
+        "software-mansion-skills",
+        "swiftui-claude-skills",
+        "textual-tui-skill",
+        "vercel-skills",
+        "wondelai-skills"
+      ],
+      "skills": [
+        "anthropics-skills",
+        "antvis-chart-skills",
+        "assimovt-productskills",
+        "callstack-agent-skills",
+        "cc-slidev",
+        "chadboyda-gtm",
+        "claude-pm-skills",
+        "data-viz-agent",
+        "deanpeters-pm-skills",
+        "design-for-ai",
+        "expo-skills",
+        "google-stitch-skills",
+        "lenny-skills",
+        "mastepanoski-skills",
+        "microsoft-skills",
+        "nanobanan-ppt",
+        "nimbalyst-skills",
+        "openai-skills",
+        "phuryn-pm-skills",
+        "pm-skills",
+        "simota-agent-skills",
+        "softaworks-agent-toolkit",
+        "software-mansion-skills",
+        "swiftui-claude-skills",
+        "textual-tui-skill",
+        "vercel-skills",
+        "wondelai-skills"
+      ],
+      "sha": "3da90b34c5d342a60a6e41e3ba931ddf9824fd27",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "podo/design-agent-skills",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "accessibility-agents",
+        "accessibility-catalogue",
+        "apple-hig-skills",
+        "claude2figma",
+        "claudedesignskills",
+        "content-catalogue",
+        "design-catalogue",
+        "design-engineering-catalogue",
+        "design-with-claude",
+        "designer-skills",
+        "extract-design-md",
+        "figma-catalogue",
+        "figma-official-skills",
+        "mobile-app-design",
+        "open-design",
+        "platform-design-skills",
+        "service-blueprint",
+        "software-ux-research",
+        "ux-ui-mastery",
+        "wcag-ai-skill"
+      ],
+      "skills": [
+        "accessibility-agents",
+        "accessibility-catalogue",
+        "apple-hig-skills",
+        "claude2figma",
+        "claudedesignskills",
+        "content-catalogue",
+        "design-catalogue",
+        "design-engineering-catalogue",
+        "design-with-claude",
+        "designer-skills",
+        "extract-design-md",
+        "figma-catalogue",
+        "figma-official-skills",
+        "mobile-app-design",
+        "open-design",
+        "platform-design-skills",
+        "service-blueprint",
+        "software-ux-research",
+        "ux-ui-mastery",
+        "wcag-ai-skill"
+      ],
+      "sha": "3da90b34c5d342a60a6e41e3ba931ddf9824fd27",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "podo/design-agent-skills",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "path": "skills",
+      "only": [
+        "animate-css-skill",
+        "excalidraw-agents365",
+        "motion-catalogue",
+        "threejs-ecs-ts"
+      ],
+      "skills": [
+        "animate-css-skill",
+        "excalidraw-agents365",
+        "motion-catalogue",
+        "threejs-ecs-ts"
+      ],
+      "sha": "3da90b34c5d342a60a6e41e3ba931ddf9824fd27",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "podo/design-agent-skills",
+      "license": "MIT",
+      "plugin": "qadri-video",
+      "path": "skills",
+      "only": [
+        "generative-media-skills",
+        "remotion"
+      ],
+      "skills": [
+        "generative-media-skills",
+        "remotion"
+      ],
+      "sha": "3da90b34c5d342a60a6e41e3ba931ddf9824fd27",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "ryanbbrown/revealjs-skill",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "revealjs"
+      ],
+      "rename": {
+        "revealjs": "revealjs-skill"
+      },
+      "skills": [
+        "revealjs-skill"
+      ],
+      "sha": "d0ccd344c4aaf9f045e5a15be6a2ab67b595796f",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "shadcn-ui/ui",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "shadcn"
+      ],
+      "rename": {
+        "shadcn": "shadcn-ui"
+      },
+      "skills": [
+        "shadcn-ui"
+      ],
+      "sha": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "sleekdotdesign/agent-skills",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "design-mobile-apps"
+      ],
+      "rename": {
+        "design-mobile-apps": "sleek-design-mobile-apps"
+      },
+      "skills": [
+        "sleek-design-mobile-apps"
+      ],
+      "sha": "fd46bd2eaf28707c339eda1f6b832a12b2b63e5a",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "sliday/google-fonts-skill",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "rename": {
+        "sliday__google-fonts-skill": "google-fonts-skill"
+      },
+      "skills": [
+        "google-fonts-skill"
+      ],
+      "sha": "f86afc07d1cf28a36ab4f2807cee91c9c651b4da",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "slidevjs/slidev",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "slidev"
+      ],
+      "rename": {
+        "slidev": "slidev-skill"
+      },
+      "skills": [
+        "slidev-skill"
+      ],
+      "sha": "dd05e1d93e4fd1aa23ff68714f25886abac92be2",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "supabase/agent-skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "supabase",
+        "supabase-postgres-best-practices"
+      ],
+      "skills": [
+        "supabase",
+        "supabase-postgres-best-practices"
+      ],
+      "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "superdesigndev/superdesign-skill",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "superdesign"
+      ],
+      "rename": {
+        "superdesign": "superdesign-skill"
+      },
+      "skills": [
+        "superdesign-skill"
+      ],
+      "sha": "f9f05cd988c247dce6c072eaf9ac6b162f2ffc4b",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "szilu/ux-designer-skill",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "rename": {
+        "szilu__ux-designer-skill": "ux-designer-skill"
+      },
+      "skills": [
+        "ux-designer-skill"
+      ],
+      "sha": "342ccb82d01fed36905f8083e97d1f690188acdc",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "talknerdytome-labs/wiggle-claude-skill",
+      "license": "Apache-2.0",
+      "plugin": "qadri-motion",
+      "rename": {
+        "talknerdytome-labs__wiggle-claude-skill": "wiggle-claude-skill"
+      },
+      "skills": [
+        "wiggle-claude-skill"
+      ],
+      "sha": "134544b0d56272781a7585abdeb781417d2bdb8e",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "tw93/Kami",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "kami"
+      ],
+      "skills": [
+        "kami"
+      ],
+      "sha": "e2e167c17a0646d49504cb030e044bc6cf659cb0",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "vercel-labs/json-render",
+      "license": "Apache-2.0",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "ink"
+      ],
+      "rename": {
+        "ink": "ink-google"
+      },
+      "skills": [
+        "ink-google"
+      ],
+      "sha": "609f0b602117c6fd713ac7b9a1b7badd897272e4",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "vercel-labs/skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "find-skills"
+      ],
+      "skills": [
+        "find-skills"
+      ],
+      "sha": "b8bd9835b665fc434c9ed54247a5f320a4208707",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "vercel/components.build",
+      "license": "Apache-2.0",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "building-components"
+      ],
+      "skills": [
+        "building-components"
+      ],
+      "sha": "0861fbcfe4f78c50eaafc202f5fb7661d641ddff",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "wheresryan22/anatomy",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "rename": {
+        "wheresryan22__anatomy": "anatomy"
+      },
+      "skills": [
+        "anatomy"
+      ],
+      "sha": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "wholiver/swiftui-design-skill",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "rename": {
+        "wholiver__swiftui-design-skill": "swiftui-design-skill"
+      },
+      "skills": [
+        "swiftui-design-skill"
+      ],
+      "sha": "2c82638ebd3c801d9d2d12b5f2d6c20495939995",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "wshobson/agents",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "plugins/accessibility-compliance/skills",
+      "only": [
+        "wcag-audit-patterns"
+      ],
+      "skills": [
+        "wcag-audit-patterns"
+      ],
+      "sha": "31c8c6b062bfdd68486c5af0792d050ea0157213",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "yhassy/wireframe-skill",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "rename": {
+        "yhassy__wireframe-skill": "wireframe-skill"
+      },
+      "skills": [
+        "wireframe-skill"
+      ],
+      "sha": "ced7284d5708f7faac7f2a097be4b613d8298192",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "zarazhangrui/frontend-slides",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "rename": {
+        "zarazhangrui__frontend-slides": "frontend-slides"
+      },
+      "skills": [
+        "frontend-slides"
+      ],
+      "sha": ""
+    },
+    {
+      "repo": "Owl-Listener/designer-skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "only": [
+        "a-b-test-design",
+        "behavioural-analytics",
+        "business-design",
+        "competitive-analysis",
+        "data-visualization",
+        "documentation-template",
+        "metrics-definition",
+        "naming-convention",
+        "north-star-vision",
+        "opportunity-framework",
+        "presentation-deck",
+        "stakeholder-alignment",
+        "team-workflow",
+        "version-control-strategy"
+      ],
+      "skills": [
+        "a-b-test-design",
+        "behavioural-analytics",
+        "business-design",
+        "competitive-analysis",
+        "data-visualization",
+        "documentation-template",
+        "metrics-definition",
+        "naming-convention",
+        "north-star-vision",
+        "opportunity-framework",
+        "presentation-deck",
+        "stakeholder-alignment",
+        "team-workflow",
+        "version-control-strategy"
+      ],
+      "sha": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Owl-Listener/designer-skills",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "only": [
+        "accessibility-audit",
+        "accessibility-test-plan",
+        "aesthetic-usability",
+        "affinity-diagram",
+        "card-sort-analysis",
+        "case-study",
+        "click-test-plan",
+        "color-system",
+        "component-spec",
+        "concept-selection",
+        "content-strategy",
+        "conversational-ux",
+        "critique-affordance",
+        "critique-brand-consistency",
+        "critique-color",
+        "critique-composition",
+        "critique-information-density",
+        "critique-typography",
+        "critique-visual-hierarchy",
+        "dark-mode-design",
+        "design-critique",
+        "design-debt-audit",
+        "design-impact-reporting",
+        "design-negotiation",
+        "design-principles",
+        "design-qa-checklist",
+        "design-rationale",
+        "design-review-process",
+        "design-sprint-plan",
+        "design-system-adoption",
+        "design-system-governance",
+        "design-token",
+        "design-token-audit",
+        "diary-study-plan",
+        "doherty-threshold",
+        "empathy-map",
+        "error-handling-ux",
+        "experience-map",
+        "feedback-patterns",
+        "fitts-law",
+        "form-design",
+        "gesture-patterns",
+        "handoff-spec",
+        "heuristic-evaluation",
+        "hicks-law",
+        "icon-system",
+        "illustration-style",
+        "information-architecture",
+        "interfaces-that-feel",
+        "interview-script",
+        "jakobs-law",
+        "jobs-to-be-done",
+        "journey-map",
+        "law-of-closure",
+        "law-of-common-region",
+        "law-of-continuity",
+        "law-of-figure-ground",
+        "law-of-proximity",
+        "law-of-similarity",
+        "layout-grid",
+        "loading-states",
+        "localization-design",
+        "micro-interaction-spec",
+        "millers-law",
+        "navigation-patterns",
+        "onboarding-design",
+        "parallel-concepts",
+        "pattern-library",
+        "peak-end-rule",
+        "platform-conventions",
+        "prototype-strategy",
+        "qual-quant-triangulation",
+        "readable-measure",
+        "research-repository",
+        "responsive-design",
+        "search-ux",
+        "serial-position-effect",
+        "spacing-system",
+        "state-machine",
+        "summarize-interview",
+        "survey-design",
+        "teslers-law",
+        "test-scenario",
+        "theming-system",
+        "typography-scale",
+        "usability-test-plan",
+        "user-flow-diagram",
+        "user-persona",
+        "ux-writing",
+        "visual-hierarchy",
+        "von-restorff-effect",
+        "wireframe-spec",
+        "zeigarnik-effect"
+      ],
+      "skills": [
+        "accessibility-audit",
+        "accessibility-test-plan",
+        "aesthetic-usability",
+        "affinity-diagram",
+        "card-sort-analysis",
+        "case-study",
+        "click-test-plan",
+        "color-system",
+        "component-spec",
+        "concept-selection",
+        "content-strategy",
+        "conversational-ux",
+        "critique-affordance",
+        "critique-brand-consistency",
+        "critique-color",
+        "critique-composition",
+        "critique-information-density",
+        "critique-typography",
+        "critique-visual-hierarchy",
+        "dark-mode-design",
+        "design-critique",
+        "design-debt-audit",
+        "design-impact-reporting",
+        "design-negotiation",
+        "design-principles",
+        "design-qa-checklist",
+        "design-rationale",
+        "design-review-process",
+        "design-sprint-plan",
+        "design-system-adoption",
+        "design-system-governance",
+        "design-token",
+        "design-token-audit",
+        "diary-study-plan",
+        "doherty-threshold",
+        "empathy-map",
+        "error-handling-ux",
+        "experience-map",
+        "feedback-patterns",
+        "fitts-law",
+        "form-design",
+        "gesture-patterns",
+        "handoff-spec",
+        "heuristic-evaluation",
+        "hicks-law",
+        "icon-system",
+        "illustration-style",
+        "information-architecture",
+        "interfaces-that-feel",
+        "interview-script",
+        "jakobs-law",
+        "jobs-to-be-done",
+        "journey-map",
+        "law-of-closure",
+        "law-of-common-region",
+        "law-of-continuity",
+        "law-of-figure-ground",
+        "law-of-proximity",
+        "law-of-similarity",
+        "layout-grid",
+        "loading-states",
+        "localization-design",
+        "micro-interaction-spec",
+        "millers-law",
+        "navigation-patterns",
+        "onboarding-design",
+        "parallel-concepts",
+        "pattern-library",
+        "peak-end-rule",
+        "platform-conventions",
+        "prototype-strategy",
+        "qual-quant-triangulation",
+        "readable-measure",
+        "research-repository",
+        "responsive-design",
+        "search-ux",
+        "serial-position-effect",
+        "spacing-system",
+        "state-machine",
+        "summarize-interview",
+        "survey-design",
+        "teslers-law",
+        "test-scenario",
+        "theming-system",
+        "typography-scale",
+        "usability-test-plan",
+        "user-flow-diagram",
+        "user-persona",
+        "ux-writing",
+        "visual-hierarchy",
+        "von-restorff-effect",
+        "wireframe-spec",
+        "zeigarnik-effect"
+      ],
+      "sha": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "Owl-Listener/designer-skills",
+      "license": "MIT",
+      "plugin": "qadri-motion",
+      "only": [
+        "animation-principles",
+        "motion-system"
+      ],
+      "skills": [
+        "animation-principles",
+        "motion-system"
+      ],
+      "sha": "42241ae6e1f74a536a731923b4ea3ec24a3a6a43",
+      "fetched": "2026-12-09"
     }
   ]
 }

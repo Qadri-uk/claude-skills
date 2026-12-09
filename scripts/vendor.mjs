@@ -29,6 +29,8 @@ function lint() {
     const mb = Math.round(bytes / 1e6);
     console.log(`${plugin}: ${files} files, ${mb} MB`);
     if (files > 5000 || mb > 200) { console.error(`  OVER LIMIT (5000 files / 200 MB)`); bad++; }
+    // Warn early so a source can be moved to another plugin (its `plugin` field) before sync breaks.
+    else if (files > 4000 || mb > 160) console.log(`  NEAR LIMIT (over 80% of 5000 files / 200 MB): move a source to a roomier plugin`);
     const names = new Map();
     for (const s of fs.readdirSync(path.join(dir, 'skills'))) {
       const f = path.join(dir, 'skills', s, 'SKILL.md');
@@ -69,6 +71,22 @@ function skillDirs(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true }))
     if (e.isDirectory() && e.name !== '.git' && e.name !== 'node_modules') skillDirs(path.join(dir, e.name), out);
   return out;
+}
+
+// cpSync turns relative upstream symlinks into absolute links into the temp clone, which
+// break once it is deleted. Replace each link with the file it points at, or drop it.
+function materialiseLinks(d) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isSymbolicLink()) {
+      let real = null;
+      try { real = fs.realpathSync(p); } catch {}
+      fs.rmSync(p, { force: true });
+      if (real && fs.statSync(real).isFile()) fs.copyFileSync(real, p);
+    } else if (e.isDirectory()) materialiseLinks(p);
+    // A Git LFS pointer is not the real file, and pushing it here would demand the LFS object.
+    else if (e.isFile() && fs.statSync(p).size < 200 && fs.readFileSync(p, 'utf8').startsWith('version https://git-lfs')) fs.rmSync(p);
+  }
 }
 
 if (arg === '--lint') process.exit(lint() ? 1 : 0);
@@ -114,7 +132,8 @@ for (const s of manifest.sources) {
     const target = path.join(dest, name);
     fs.rmSync(target, { recursive: true, force: true });
     fs.cpSync(dir, target, { recursive: true });
-    for (const junk of ['.claude-plugin', '.git', 'node_modules', 'plugins'])
+    materialiseLinks(target);
+    for (const junk of ['.claude-plugin', '.git', '.gitattributes', 'node_modules', 'plugins'])
       fs.rmSync(path.join(target, junk), { recursive: true, force: true });
     // The skill's name must match its directory, and be unique within the plugin.
     const f = path.join(target, 'SKILL.md');

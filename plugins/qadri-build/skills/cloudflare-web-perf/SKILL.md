@@ -1,5 +1,5 @@
 ---
-name: web-perf
+name: cloudflare-web-perf
 description: Audit, diagnose, or optimize website loading and interaction performance, Core Web Vitals, and Lighthouse performance scores.
 ---
 

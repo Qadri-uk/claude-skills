@@ -59,6 +59,7 @@ Rules for the chapter list:
 | Beat needs | Technique | Load this skill |
 |---|---|---|
 | Camera moves through filmed or rendered footage | Scrubbed video | `scroll-video-scrub` (tested engine, encode and check scripts) |
+| Footage that plays by itself behind a chapter | Looping background video | `web-video-backgrounds` |
 | Same, but needs transparency, frame-exact sync or more than ~10 s | Scrubbed frame sequence | `scroll-film`, `image-sequence-scrubbing` |
 | A whole world built from nothing to finished, as a film (vision to completion) | One procedural three.js world on a story clock, dissolving into photoreal plates | `cinematic-3d-story` (qadri-3d) |
 | Real-time 3D object turning or exploding | Three.js / R3F on a pinned canvas | `threejs-fundamentals`, `react-three-fiber`, `build-threejs-scroll-worlds` (qadri-3d: `threejs-product-viewer`, `threejs-splats`) |
@@ -69,19 +70,26 @@ Rules for the chapter list:
 | Image opens up / wipes in | Masked or clip-path reveal | `masked-reveal`, `reveal-hover-effect` |
 | Section-to-section hand-off | Shader or curtain transition | `scroll-shader-transition-sections`, `paper-cinder-transition` |
 | Numbers, a timeline, a process | Pinned chapter with steps | `scroll-chapter-pinned-story`, `sticky-pinning-sequences`, `scroll-progress-timeline` |
-| Data story | Scroll-stepped charts | `chart-animation`, `d3-viz` |
+| Data story | Scroll-stepped charts | `chart-animation`, `d3js-skill` (qadri-build) |
 
 Whole-page references to read once per project: `cinematic-scroll-storytelling`,
 `cinematic-gsap-lenis-motion-system`, `motion-agent-scrollytelling`,
 `narrative-scrollytelling` (accessibility-first), `build-awwwards-quality-sites`.
 Art direction and pacing: `motion-art-direction`, `shot-composition`, `design-motion-principles`.
+If the brief also wants sound, a 3D world or XR, start from `immersive-ux` (qadri-design): it
+sets the immersion level and the comfort limits, then routes back here for the scroll layer.
+Not sure the site should be a scroll story at all? `website-type-playbooks` says which
+kinds of site earn one.
 
 ## 2. Pick the engine by weight
 
 1. **CSS only** (`css-scroll-driven-animations`, `scroll-native-css-timeline-page`): reveals,
    progress bars, simple parallax. `animation-timeline: view()` runs off the main thread.
-   Supported in Chromium and Safari 26+; wrap in `@supports (animation-timeline: view())`
-   so other browsers just show the end state. Use this first.
+   Chrome 115+, Safari 26+ and Firefox 159+ (October 2026) support it, so it is Baseline
+   newly available, not yet widely available: keep the `@supports (animation-timeline: view())`
+   wrap so older browsers show the end state. Give the animation a non-zero duration
+   (`animation-duration: 1ms`); Firefox does not apply a scroll timeline to a zero-duration
+   animation. Use this first.
 2. **GSAP ScrollTrigger + Lenis**: pinning, scrubbed timelines, SplitText, anything chained.
    GSAP and all its plugins (SplitText, ScrollSmoother, MorphSVG, DrawSVG) are free for
    commercial use under GSAP's own licence (not MIT). Lenis is MIT.
@@ -204,6 +212,11 @@ In the page:
 - **Budget.** Initial JS under ~120 KB gzip with GSAP + Lenis. Lazy-load frame sequences
   per chapter (`IntersectionObserver` with ~1 viewport rootMargin). Hero LCP stays a
   real `<img>` or poster with explicit `width`/`height`.
+- **Strict CSP.** `gsap` and `lenis` come from npm and are bundled by Astro; no CDN script
+  tags, no Google Fonts links (self-host fonts), all media under `public/`.
+- **Keyboard.** Native scroll stays native: Space, Page Down, arrow keys, the scrollbar and
+  find-in-page all work, and every link or button inside a pinned chapter is reachable by
+  Tab with a visible focus ring that is not hidden behind a sticky layer (WCAG 2.4.11).
 - **Animate only transform, opacity, filter, clip-path.** Never layout properties on scroll
   (`fixing-motion-performance`, `60fps-animation`).
 - Colours come from `theme.css` tokens even inside canvases. Read them with `getComputedStyle`.
@@ -216,3 +229,13 @@ and at 360px, plus one pass with `reducedMotion: 'reduce'`. For every scrubbed f
 `scroll-video-scrub`'s `check-scrub.mjs`: it proves each film scrubs and paints, instead of
 trusting a preview tab, which pauses animation when hidden. Run the motion review
 skills (`scroll-audit`, `emil-review-animations`) before calling it done.
+
+Release gates, measured on the built site with a mid-range phone profile:
+
+- LCP at or under 2.5 s, INP at or under 200 ms, CLS at or under 0.1 (the Core Web Vitals
+  "good" thresholds). Pinned chapters cause CLS when a pin-spacer or a late font changes
+  section height, and INP suffers when scroll handlers do layout work.
+- Reduced motion: every chapter shows its end state, with all copy present.
+- JS off: every heading, paragraph and call to action is in the page.
+- Text over media passes 4.5:1 (3:1 for large text) on the brightest frame behind it.
+- No console errors, and no horizontal scroll at 360px.

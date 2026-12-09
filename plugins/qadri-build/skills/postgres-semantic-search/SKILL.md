@@ -2,10 +2,11 @@
 name: postgres-semantic-search
 description: >-
   Builds and tunes PostgreSQL retrieval with pgvector, full-text search,
-  pg_trgm, hybrid fusion, ParadeDB BM25 and reranking. Use for search/RAG
-  implementation, weak results, filtered ANN scans, non-English corpora or
-  retrieval evaluation. For general schema, RLS and query tuning unrelated
-  to retrieval, use Supabase's supabase-postgres-best-practices skill.
+  pg_trgm, hybrid fusion, ParadeDB BM25 and reranking. Use for pgvector
+  columns and indexes, search/RAG implementation, weak results, filtered ANN
+  scans, non-English corpora or retrieval evaluation. For general schema, RLS
+  and query tuning unrelated to retrieval, use Supabase's
+  supabase-postgres-best-practices skill.
 ---
 
 # PostgreSQL Semantic Search
@@ -53,6 +54,14 @@ performance guarantees.
   [hybrid-search.md](references/hybrid-search.md#where-each-arm-fails-long-questions-and-short-terms)).
 - **BM25 is not available everywhere**: managed hosts differ (Neon removed
   `pg_search`). Plain FTS with the fixes below is often enough.
+- **Return full text only for the results you show.** A search function that
+  returns every fused candidate's chunk text spends most of its bytes on rows
+  that dedup, gates or the reranker then drop. Where the host bills egress
+  (Supabase Free includes 5 GB a month), this can become the largest item.
+  For the shortlist, return ids, scores, a snippet and a text hash if
+  you compare passages. Then fetch the text for the final top-k with one
+  `WHERE id = ANY(...)` query. A reranker that reads passages needs text only
+  for the head it reorders.
 
 ## Silent failures
 
@@ -72,9 +81,6 @@ pgvector ([pgvector.md](references/pgvector.md)):
   same transaction, or a function-level `SET`.
 - **Similarity cutoffs are model-specific**: a cutoff tuned for one model
   returns nothing for another. `1 - (a <#> b)` is not cosine similarity.
-- **Clients mangle JS arrays**: node-postgres sends `{0.1,0.2}` and Drizzle's
-  `sql` template expands an array into `($1, $2, ...)`; vector input rejects
-  both. Send `JSON.stringify(embedding)` and cast with `::vector`.
 
 Keyword ([keyword-search.md](references/keyword-search.md)):
 
@@ -154,7 +160,9 @@ assume `documents(id, title, content, metadata, embedding vector(1536))` and
 and dimension in every file together. Some function files drop older signatures;
 review dependent objects before applying them. These are building blocks, not a
 complete production migration/authorization policy. None sets `hnsw.ef_search`;
-the caller does.
+the caller does, to at least the vector arm's candidate count: by default
+`hybrid_search_chunks_bm25` and `hybrid_search_fuzzy_semantic` ask for 50,
+so the default 40 silently trims them.
 
 | File | Functions (real parameter names) |
 | --- | --- |
@@ -162,11 +170,14 @@ the caller does.
 | [hybrid_search_fts.sql](scripts/hybrid_search_fts.sql) | `hybrid_search_fts(query_embedding, query_text, match_count, rrf_k, fts_language, vector_weight, keyword_weight)`; either input may be NULL |
 | [hybrid_search_bm25.sql](scripts/hybrid_search_bm25.sql) | `hybrid_search_bm25(...)`, `hybrid_search_chunks_bm25(...)`: same parameters without `fts_language`; needs `pg_search` |
 | [fuzzy_search.sql](scripts/fuzzy_search.sql) | `fuzzy_search_trigram(query_text, similarity_threshold, max_results)`, `autocomplete_search(search_prefix, max_results)`, `hybrid_search_fuzzy_semantic(query_text, query_embedding, max_results, rrf_k)` |
-| [prefix_tsquery.sql](scripts/prefix_tsquery.sql) | `prefix_tsquery(config, text [, join])` |
+| [prefix_tsquery.sql](scripts/prefix_tsquery.sql) | `prefix_tsquery(p_config, p_text [, p_join])` |
 | [setup.sql](scripts/setup.sql), [indexes.sql](scripts/indexes.sql) | Extensions, example tables, indexes |
 
 Supabase `.rpc()` binds arguments by name, so a misspelled key fails at call
-time:
+time. node-postgres sends a JS array as an array literal (`{"0.1","0.2"}`) and
+Drizzle's `sql` template expands it into `($1, $2, ...)`; both fail with
+`invalid input syntax for type vector` or a cast error, so send
+`JSON.stringify(embedding)` and cast with `::vector`:
 
 ```typescript
 const { data, error } = await supabase.rpc('hybrid_search_fts', {
@@ -199,10 +210,10 @@ await db.execute(sql`SELECT * FROM match_documents(${JSON.stringify(embedding)}:
   `SELECT extversion FROM pg_extension WHERE extname = 'vector'`. 0.8.0+ for
   iterative scans. Check current stable releases: 0.8.2 fixed a
   buffer overflow in parallel HNSW builds, 0.8.3 and 0.8.4 HNSW vacuum
-  corruption and errors, 0.8.7 a buffer overflow in IVFFlat builds. Read the current index-fix and upgrade notes before
-  upgrading. Releases ship as git tags only, so read the
-  [CHANGELOG](https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md),
-  not the empty Releases tab.
+  corruption and errors, 0.8.7 a buffer overflow in IVFFlat builds. Before
+  upgrading, read the
+  [CHANGELOG](https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md);
+  releases ship as git tags only, so the Releases tab is empty.
 - **pg_search**: 0.25+ depends on pgvector; install pgvector first. ParadeDB's
   API moves quickly; see [keyword-search.md](references/keyword-search.md#paradedb-pg_search).
 
@@ -210,5 +221,5 @@ await db.execute(sql`SELECT * FROM match_documents(${JSON.stringify(embedding)}:
 
 | Need | Skill |
 | --- | --- |
-| General Postgres schema, indexes, RLS, pooling | `supabase-postgres-best-practices` (Supabase plugin or [supabase/agent-skills](https://github.com/supabase/agent-skills)) |
+| General Postgres schema, non-search indexes, RLS, pooling | `supabase-postgres-best-practices` (Supabase plugin or [supabase/agent-skills](https://github.com/supabase/agent-skills)) |
 | Embedding calls through the AI SDK | `ai-sdk` |

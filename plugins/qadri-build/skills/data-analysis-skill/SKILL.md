@@ -1,5 +1,5 @@
 ---
-name: data-analysis-pro
+name: data-analysis-skill
 description: |
   End-to-end data analysis assistant. Covers data processing, insight generation,
   report writing, and data visualization workflows.

@@ -19,6 +19,7 @@ Gives Claude deep knowledge of user experience design principles so it can:
 - Internationalize UI and support right-to-left (RTL) languages
 - Design voice and multimodal interactions
 - Design barcode/QR scanning (camera and hardware scanners) and code display
+- Design CLIs and TUIs (flags, help, output contracts, terminal colour/progress, keybindings, terminal accessibility)
 - Check compliance with the European Accessibility Act (EAA)
 
 ## Installation
@@ -71,7 +72,9 @@ ux-designer/
     ├── 24-voice-and-multimodal.md        # Voice, multimodal, cross-device input
     ├── 25a-barcode-camera-scanning.md    # Camera scanning on phone/web, QR safety
     ├── 25b-barcode-scanner-workflows.md  # Scan-driven apps, wedge scanners, GS1 primer
-    └── 25c-barcode-display.md            # Showing codes on screens, wallet passes, print
+    ├── 25c-barcode-display.md            # Showing codes on screens, wallet passes, print
+    ├── 26a-cli-design.md                 # Commands, flags, help, streams, exit codes, agent CLIs
+    └── 26b-terminal-output-and-tui.md    # Colour, progress, terminal a11y, TUI layout/keys/rendering
 ```
 
 ## SKILL.md Highlights
@@ -99,6 +102,7 @@ Reference files are loaded on demand when the topic is relevant, keeping context
 | Flows | Onboarding, notifications, search |
 | Data | Data visualization, data tables, performance/loading |
 | Global & Input | Internationalization/RTL, voice and multimodal, barcode scanning & display |
+| Terminal | CLI design, terminal output & TUIs |
 
 ## Sources
 
