@@ -1,6 +1,6 @@
 # claude-skills
 
-Personal Claude Code skill library: 777 vendored skills for UI/UX, motion, 3D, video,
+Personal Claude Code skill library: 823 skills for UI/UX, motion, 3D, video,
 components, databases, dashboards and SaaS, plus standing instructions that make
 Claude use them proactively. Upstream skills are vendored with `scripts/vendor.mjs` from the sources in `vendor.json` (see Maintenance).
 
@@ -85,7 +85,7 @@ The `Upstream skill updates` GitHub Action runs this monthly and opens a pull re
 If a plugin nears a limit, move a source to another plugin by changing its `plugin` field.
 
 Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scrub`,
-`web-video-backgrounds` (qadri-motion), `website-type-playbooks`, `immersive-ux`, `_proactive` (qadri-design).
+`web-video-backgrounds` (qadri-motion), `cinematic-3d-story` (qadri-3d), `website-type-playbooks`, `immersive-ux`, `_proactive` (qadri-design).
 
 ## Update
 `npx skills update -g` on each machine; cloud sessions always pull latest.
@@ -464,13 +464,16 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - emil-animation-performance
 - emil-animation-vocabulary
 - emil-apple-design
+- emil-ask-emil
 - emil-ask-sonner
 - emil-break-ui
 - emil-choreograph
 - emil-emil-design-eng
 - emil-find-animation-opportunities
+- emil-fix-layout-shift
 - emil-gestures
 - emil-improve-animations
+- emil-interrupt-ui
 - emil-learn-taste
 - emil-mobile-native
 - emil-pick-ui-library
@@ -673,23 +676,44 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 ### qadri-3d
 - 360-product-spin
 - 3d-3d-cloth-material
+- 3d-3d-construction-sequence
 - 3d-3d-falling-leaves
+- 3d-3d-feature-objects
 - 3d-3d-four-seasons
+- 3d-3d-harbour-water
 - 3d-3d-high-poly-models
 - 3d-3d-high-resolution-textures
+- 3d-3d-kasumidera-ultra-realism
 - 3d-3d-metal-material
+- 3d-3d-modular-buildings
 - 3d-3d-orbit-inspect-demo
 - 3d-3d-paper-material
 - 3d-3d-retina-resolution
 - 3d-3d-sky-background
 - 3d-3d-sky-rays
+- 3d-3d-survey-scan
 - 3d-3d-ultra-realistic-water
 - 3d-3d-underwater-god-rays
 - 3d-3d-virtual-tour
 - 3d-3d-wood-lighting-scorecard
 - 3d-3d-wood-material
+- 3d-animate-procedural-birds
 - 3d-asset-optimization
+- 3d-control-camera-lenses
+- 3d-endless-riding-parallax
+- 3d-forest-floor-specimen
+- 3d-hover-particle-dissolve
+- 3d-interactive-topography
+- 3d-light-a-threejs-workspace
+- 3d-model-threejs-control-icons
+- 3d-perching-butterfly
+- 3d-relight-painted-surfaces
+- 3d-ride-particles-and-clouds
+- 3d-rig-modular-characters
+- 3d-scroll-fisheye-dolly-zoom
+- 3d-woodland-chapter-cameras
 - atmosphere-shader
+- cinematic-3d-story
 - gradient-mesh
 - grainient
 - model-viewer-ar
@@ -718,6 +742,7 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - threejs-camera-direction
 - threejs-exposure-color-grading
 - threejs-image-pipeline
+- threejs-lighting-and-gi
 - threejs-parallax
 - threejs-parallax-occlusion-mapping
 - threejs-precipitation-surfaces
@@ -731,12 +756,15 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - threejs-procedural-vfx
 - threejs-product-viewer
 - threejs-raymarched-space-effects
+- threejs-reference-reading
 - threejs-screen-space-ambient-occlusion
 - threejs-shadow-systems
 - threejs-skill-router
 - threejs-spectral-ocean
 - threejs-splats
+- threejs-temporal-stability
 - threejs-temporal-surfaces
+- threejs-terrain-and-landscapes
 - threejs-visual-validation
 - threejs-volumetric-clouds
 - threejs-water-optics
@@ -879,3 +907,20 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - webapp-testing
 - wondelai-skills
 - writing-guidelines
+
+### superpowers
+- brainstorming
+- diagnosing-superpowers
+- dispatching-parallel-agents
+- executing-plans
+- finishing-a-development-branch
+- receiving-code-review
+- requesting-code-review
+- subagent-driven-development
+- systematic-debugging
+- test-driven-development
+- using-git-worktrees
+- using-superpowers
+- verification-before-completion
+- writing-plans
+- writing-skills
