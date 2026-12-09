@@ -39,8 +39,7 @@ Check your driver settings:
 
 ```sql
 -- Many drivers use prepared statements by default
--- node-postgres (pg): omit name from the query configuration
--- Postgres.js: { prepare: false }
+-- Node.js pg: { prepare: false } to disable
 -- JDBC: prepareThreshold=0 to disable
 ```
 

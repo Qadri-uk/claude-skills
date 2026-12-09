@@ -1,6 +1,6 @@
 <div align="center">
 
-**简体中文** | [English](README.en.md)
+**简体中文** | [English](README.en.md) | [Bahasa Indonesia](README.id.md) | [日本語](README.ja.md)
 
 <img src="assets/showcase/hero.png" alt="huashu-art-motion电影画廊：35种艺术风格，9种解说语法" width="100%" />
 
@@ -14,9 +14,13 @@
 npx skills add alchaincyf/huashu-art-motion
 ```
 
-[看动画](#动画样片) · [看风格](#看效果) · [开始使用](#里面有什么) · [下载完整样片](https://github.com/alchaincyf/huashu-art-motion/releases/latest)
+[看动画](#动画样片) · [看风格](#看效果) · [开始使用](#里面有什么) · [下载完整样片](https://github.com/alchaincyf/huashu-art-motion/releases/tag/v1.0.0)
 
 </div>
+
+> 🌐 **官方图文指南 & 安装速查**：[中文指南 →](https://www.huasheng.ai/skills/huashu-art-motion/?utm_source=github&utm_medium=readme&utm_campaign=huashu-art-motion) ｜ [English Guide →](https://www.huasheng.ai/en/skills/huashu-art-motion/?utm_source=github&utm_medium=readme&utm_campaign=huashu-art-motion)
+>
+> 🔧 **没装过 Claude Code、不会开终端？** 先看 [CoderWithAI 的第1关：装好工具](https://www.coderwithai.top/start/setup?utm_source=github&utm_medium=readme&utm_campaign=huashu-art-motion)；安装时报错，把报错贴进 [报错急救](https://www.coderwithai.top/fix?utm_source=github&utm_medium=readme&utm_campaign=huashu-art-motion) 看人话解释。
 
 ## 动态
 
@@ -52,7 +56,7 @@ Claude Code 的像素吉祥物 Clawd 从保安电脑的终端里蹦出来，打�
 <td width="50%"><img src="assets/showcase/clawd-dawn.gif" alt="天亮，Clawd在画框里装展品，保安的手放下咖啡，Clawd眨了一下眼" width="100%" /><br/>天亮 · 装成展品眨一下眼</td>
 </tr></table>
 
-暗处是炭笔夜景，只有手电照到的地方显出颜色；入画的五幅（梵高、修拉、维米尔、伦勃朗、勒茨）都是大都会开放获取的CC0原作，按各自画家的笔法用代码重画。完整成片在[Releases](https://github.com/alchaincyf/huashu-art-motion/releases/latest)，[片段时间点与说明](assets/showcase/clawd-clips.md)。
+暗处是炭笔夜景，只有手电照到的地方显出颜色；入画的五幅（梵高、修拉、维米尔、伦勃朗、勒茨）都是大都会开放获取的CC0原作，按各自画家的笔法用代码重画。完整成片在[Releases](https://github.com/alchaincyf/huashu-art-motion/releases/tag/v1.0.0)，[片段时间点与说明](assets/showcase/clawd-clips.md)。
 
 ### 花叔穿越名画
 
@@ -75,7 +79,7 @@ Claude Code 的像素吉祥物 Clawd 从保安电脑的终端里蹦出来，打�
 
 注意：这 35 格用的是同一个构图，那是艺术史速通片的机制（风格在变、场景不变），不是这些风格的构图。做新题材要为题材重新构图，别把这间屋搬过去。
 
-👉 [下载全风格样片（MP4）](https://github.com/alchaincyf/huashu-art-motion/releases/latest)
+👉 [下载全风格样片（MP4）](https://github.com/alchaincyf/huashu-art-motion/releases/download/v1.0.0/art-motion-35-styles.mp4)
 
 长卷穿越片：一个人从左走到右，跨过边界的那一刻，世界和他自己的画风一起换（下图是收进仓库的 3 段示范：埃及壁画 → 莫奈《日本桥》→ 8-bit）：
 
@@ -233,3 +237,5 @@ Install: `npx skills add alchaincyf/huashu-art-motion`. Requires uv, ffmpeg and 
 ## 第36种：Rick & Morty风格
 
 新增[风格配方](references/风格配方/37_rick_morty.md)与[可复制示例](scripts/engine/reference_films/rick_morty/index.html)：离线预览、拖时间、可控目光/眨眼/端杯/猫跳动和逐帧视频导出。内部ID是37_rick_morty（36_picasso_blue已占用）。这是独立SVG管线；上方35格历史总览和Canvas gallery不包含本例。下载后打开示例HTML即可预览，导出命令见配方。
+
+**花叔的其他作品**：[Bird Album 鸟类图鉴](https://birdalbum.com/zh/?utm_source=github&utm_medium=readme&utm_campaign=footer-huashu-art-motion)，世界上每一种鸟一张插画 · [Sea Album 海洋生物图鉴](https://seaalbum.com/zh/?utm_source=github&utm_medium=readme&utm_campaign=footer-huashu-art-motion)，按颜色和类别认海洋生物 · [全部作品](https://www.huasheng.ai/works/?utm_source=github&utm_medium=readme&utm_campaign=footer-huashu-art-motion)

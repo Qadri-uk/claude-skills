@@ -1,5 +1,5 @@
 ---
-name: wireframe
+name: wireframe-skill
 description: Generate JSON wireframe with HTML preview
 ---
 

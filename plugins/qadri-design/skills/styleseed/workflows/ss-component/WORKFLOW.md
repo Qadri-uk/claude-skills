@@ -41,6 +41,14 @@ node "<ss-resolve>/scripts/resolve-context.mjs" --project-root . --from-lock STY
 For missing or stale legacy output, run the same command without `--check`, then check again.
 Read `.styleseed/effective-rules.md` and `.styleseed/manifest.json` only after success.
 
+## Component contracts
+
+Before using or changing an engine component, read its contract when one exists: `components/contracts/<id>.md`
+in a project that copied `engine/components`, or `engine/components/contracts/<id>.md` in the StyleSeed repo.
+It names the variants with designers' names, the states, do / don't, and known gaps such as controls under
+the 44px touch minimum. Use the variants it lists instead of recolouring through `className`; a needed
+variant is a change to the component and its contract together.
+
 ## When NOT to use
 
 - For full-page scaffolding → use `/ss-page`
@@ -75,7 +83,8 @@ Description: $ARGUMENTS
 
 3. Design token usage:
    - Colors: `text-foreground`, `bg-card`, `text-brand`, `text-muted-foreground`, `border-border`
-   - Pattern surfaces: `ss-pattern-surface`; insets/controls/icons use the matching `ss-*` class
+   - Pattern surfaces: `ss-pattern-surface`; insets/controls/icons use the matching `ss-*` class;
+     `ss-pattern-field` goes on an input, a select trigger, or a textarea
    - Primitives use the project token scale; do not hardcode one radius or shadow personality
    - Spacing follows one repeatable selected-recipe rhythm
    - Motion: `duration-[var(--duration-fast)]`, `ease-[var(--ease-default)]`

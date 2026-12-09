@@ -6,6 +6,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { sha256, safeProjectPath } from "./runtime-contract.mjs";
 import { renderRulesSection } from "./rules-in-scope.mjs";
+import { CONTRACT_FILES, checkGeneratedContract } from "./reference-contract.mjs";
+import { SYSTEM_CSS_PATH, renderSystemCss } from "./system-css.mjs";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const skillDir = resolve(scriptDir, "..");
@@ -152,7 +154,11 @@ function resolveRecipeAndPalette(selection, projectBrand, catalog, { skipGenerat
   return { recipe, palette, paletteGeneration };
 }
 
-function resolveReferenceGrammar({ projectRoot, grammar, fallback, registryMode }) {
+// A registry artifact may select a generated contract (evidence.json with schemaVersion 1 and a
+// generator object, written by ss-reference/scripts/compile-contract.mjs) only when a person approved
+// it and its rendered files are intact; checkGeneratedContract names the file and the command
+// otherwise. Any other evidence.json is a hand-written contract and takes the path below unchanged.
+function resolveReferenceGrammar({ projectRoot, grammar, fallback, registryMode, artifactAdapter = null }) {
   if (!grammar.startsWith("reference:")) return null;
   const slug = grammar.slice("reference:".length);
   if (!/^[a-z0-9][a-z0-9-]*$/u.test(slug)) throw new Error(`Invalid reference grammar slug: ${slug}`);
@@ -176,6 +182,9 @@ function resolveReferenceGrammar({ projectRoot, grammar, fallback, registryMode 
       content: readFileSync(filePath, "utf8").trim(),
     });
   }
+  const generated = registryMode
+    ? checkGeneratedContract({ slug, files: Object.fromEntries(CONTRACT_FILES.map((name) => [name, readFileSync(resolve(baseDir, name))])), fallback, artifactAdapter, catalog: defaultCatalog })
+    : null;
   const fallbackContent = requireCatalogContent(defaultCatalog, "grammars", fallback, "fallback grammar");
   const ruleSet = files.find((file) => file.name === "RULESET.md");
   const checks = files.find((file) => file.name === "checks.md");
@@ -192,8 +201,17 @@ function resolveReferenceGrammar({ projectRoot, grammar, fallback, registryMode 
     grammarSource: `project:.styleseed/rulesets/${slug}/RULESET.md`,
     grammarContent: composite,
     sourceFiles: files,
-    contract: registryMode ? "reference-contract-v2" : "reference-contract-legacy",
+    contract: generated ? "reference-contract-v3" : registryMode ? "reference-contract-v2" : "reference-contract-legacy",
   };
+}
+
+// The adapter the artifact config itself names (not the project default), from its exact bytes.
+function namedAdapter(content) {
+  if (typeof content !== "string") return null;
+  try {
+    const adapter = JSON.parse(content)?.selection?.adapter;
+    return typeof adapter === "string" ? adapter : null;
+  } catch { return null; }
 }
 
 function buildBundle({ catalog, selected, sections }) {
@@ -253,6 +271,7 @@ export function compileContext({
     grammar: selection.grammar,
     fallback: selection.fallback,
     registryMode,
+    artifactAdapter: registryMode ? namedAdapter(inputFiles?.artifact?.content) : null,
   });
 
   const grammarContent = reference
@@ -315,12 +334,18 @@ export function compileContext({
   };
 
   const spatialContent = registryMode ? spacingSection(normalizedProject, normalizedArtifact) : null;
+  // Both modes pass their decisions ledger: `decisions` in .styleseed/project.json for a registry, the
+  // array in .styleseed/decisions.json for a project without one (resolve-context.mjs reads it; without
+  // the file the ledger is empty and the bundle is unchanged). The rules section is a hashed source, so a
+  // ledger change that reaches this artifact's bundle changes the method hash (registry) or the bundle
+  // and its source entry (legacy), and --check reports it. Only a project without a registry gets
+  // .styleseed/system.css, so only its bundle says what the file draws (`systemCss`).
   const rulesContent = renderRulesSection(catalog.rules ?? [], {
     grammar: reference ? selection.fallback : selection.grammar,
     adapter: selection.adapter,
     domain: selection.domain,
     page: selection.page,
-  });
+  }, { decisions: normalizedProject.decisions ?? [], artifactId: registryMode ? normalizedArtifact.id : null, ledgerPath: registryMode ? ".styleseed/project.json" : ".styleseed/decisions.json", systemCss: !registryMode });
   const sections = [
     { id: "agent-execution", path: "catalog:agents", content: catalog.agents[agent] },
     { id: "core", path: "catalog:core", content: catalog.core },
@@ -355,11 +380,16 @@ export function compileContext({
   const paletteOutput = paletteGeneration ?? tokenCanon?.result ?? null;
   const paletteJson = paletteOutput ? `${stableStringify(paletteOutput)}\n` : null;
   const paletteCss = paletteOutput ? `${paletteOutput.css}\n` : null;
+  // A project without a registry always gets .styleseed/system.css, also with nothing to draw, so the outputs
+  // stay a function of the inputs and a project that imports the file keeps building. A registry compile never
+  // emits it.
+  const systemCss = registryMode ? null : renderSystemCss(normalizedProject.decisions ?? []);
   const bundleEntry = outputEntry("bundle", bundlePath, bundle);
   const outputs = [
     bundleEntry,
     ...(paletteJson ? [outputEntry("palette-json", paletteJsonPath, paletteJson)] : []),
     ...(paletteCss ? [outputEntry("palette-css", paletteCssPath, paletteCss)] : []),
+    ...(systemCss ? [outputEntry("system-css", SYSTEM_CSS_PATH, systemCss)] : []),
   ];
 
   const sources = [
@@ -388,7 +418,7 @@ export function compileContext({
         : null,
       sources: sources.map(({ id, sha256: fileSha, bytes }) => ({ id, sha256: fileSha.replace(/^sha256:/u, ""), bytes })),
     };
-    return { bundle, manifest, paletteJson, paletteCss, manifestPath, outputs, sources };
+    return { bundle, manifest, paletteJson, paletteCss, systemCss, manifestPath, outputs, sources };
   }
 
   if (!inputFiles?.project?.path || typeof inputFiles.project.content !== "string" || !inputFiles?.artifact?.path || typeof inputFiles.artifact.content !== "string") {

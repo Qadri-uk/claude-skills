@@ -1,5 +1,5 @@
 ---
-name: figma
+name: figma-skill
 description: Figma design bridge for Claude Code. Browse files, extract components, download assets, extract design tokens, and generate code for Tailwind, React, Vue, Svelte, React Native, Flutter, and CSS. Use when user mentions Figma, design tokens, Figma-to-code, or wants to convert designs to components.
 argument-hint: "[figma-url-or-file-key]"
 allowed-tools:

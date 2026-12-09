@@ -29,7 +29,12 @@ Description: $ARGUMENTS
      artifact with `--artifact <id>`. Read `.styleseed/bundles/<id>.md` and
      `.styleseed/manifests/<id>.json`; never restart setup or use a legacy fallback on errors.
    - Only when neither registry file exists, resolve `STYLESEED.md` and read
-     `.styleseed/effective-rules.md` and `.styleseed/manifest.json`.
+     `.styleseed/effective-rules.md` and `.styleseed/manifest.json`. The resolver also writes
+     `.styleseed/system.css`, which draws the default control height and the button and field corners the ledger
+     records (a default height taken from the brand recipe's own is left to the recipe): import it once in the
+     project's global stylesheet, with the other `@import` lines, as plain CSS, not inside `@layer` and not through
+     `@import … layer(…)`; when the project has no global stylesheet yet, add the import when the stylesheet is
+     created.
    - For missing/stale outputs in this authorized build, resolve from the corresponding
      project-owned configuration and re-check without changing approved decisions.
    - `components/patterns/page-shell.tsx` for page layout
@@ -60,11 +65,15 @@ export default function PageName() {
 ```
 
 3. Apply the selected adapter and recipe:
-   - Set `recipe="<manifest selection.recipe>"` on `PageShell`, or
-     `data-styleseed-recipe="<id>"` on a custom artifact root.
+   - When the document holds one artifact, set `data-styleseed-recipe="<id>"` on the document
+     root (`<html>`), so content rendered into `body` (dialogs, sheets, popovers, select menus)
+     takes the recipe too. When a document holds several artifacts, set
+     `recipe="<manifest selection.recipe>"` on `PageShell`, or `data-styleseed-recipe="<id>"` on a
+     custom artifact root; the engine scopes spacing per artifact root the same way.
    - Use the lock's viewports and the adapter's responsive contract. Do not assume 430px mobile.
    - Use `ss-page-padding`, `ss-page-gutter`, `ss-pattern-stack`, `ss-pattern-surface`,
-     `ss-pattern-inset`, `ss-pattern-control`, and `ss-pattern-icon` where bundled patterns fit.
+     `ss-pattern-inset`, `ss-pattern-control`, `ss-pattern-field` (on an input, a select
+     trigger, or a textarea), and `ss-pattern-icon` where bundled patterns fit.
    - Select components by recipe: aligned panels/rows for workbenches, flat steps for public
      service, reading flow for editorial, focused canvas/tool groups for creative tools, and
      soft grouping only when the recipe calls for it.
