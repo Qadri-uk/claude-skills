@@ -979,6 +979,274 @@
       ],
       "sha": "3a8553d10a5a1bd1bf9beaaa950243fbbed3b9ea",
       "fetched": "2026-12-09"
+    },
+    {
+      "repo": "cloudflare/skills",
+      "license": "Apache-2.0",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "prefix": "cf-",
+      "only": [
+        "cloudflare",
+        "workers-best-practices",
+        "frameworks-on-cloudflare",
+        "wrangler",
+        "durable-objects",
+        "workers-development",
+        "cloudflare-app-bootstrap",
+        "cloudflare-email-service",
+        "turnstile-spin"
+      ],
+      "rename": {
+        "cloudflare": "cloudflare-platform",
+        "cloudflare-app-bootstrap": "cloudflare-app-bootstrap",
+        "cloudflare-email-service": "cloudflare-email-service"
+      },
+      "skills": [
+        "cf-durable-objects",
+        "cf-frameworks-on-cloudflare",
+        "cf-turnstile-spin",
+        "cf-workers-best-practices",
+        "cf-workers-development",
+        "cf-wrangler",
+        "cloudflare-app-bootstrap",
+        "cloudflare-email-service",
+        "cloudflare-platform"
+      ],
+      "sha": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "addyosmani/web-quality-skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "prefix": "addy-",
+      "skills": [
+        "addy-accessibility",
+        "addy-best-practices",
+        "addy-core-web-vitals",
+        "addy-performance",
+        "addy-seo",
+        "addy-web-quality-audit"
+      ],
+      "sha": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "getsentry/skills",
+      "license": "Apache-2.0",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "prefix": "sentry-",
+      "only": [
+        "security-review",
+        "find-bugs",
+        "gha-security-review",
+        "skill-scanner"
+      ],
+      "skills": [
+        "sentry-find-bugs",
+        "sentry-gha-security-review",
+        "sentry-security-review",
+        "sentry-skill-scanner"
+      ],
+      "sha": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "resend/resend-skills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "react-email",
+        "email-best-practices",
+        "resend"
+      ],
+      "rename": {
+        "resend": "resend-api"
+      },
+      "skills": [
+        "email-best-practices",
+        "react-email",
+        "resend-api"
+      ],
+      "sha": "01e15c35f5705f9b4075f04c8258bf0c99a4e2d7",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "stripe/ai",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "stripe-best-practices",
+        "stripe-docs",
+        "stripe-implementation-planner"
+      ],
+      "skills": [
+        "stripe-best-practices",
+        "stripe-docs",
+        "stripe-implementation-planner"
+      ],
+      "sha": "7ba87e3ea0352ad8616ce6d516aacfcf5f8bf44e",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "coreyhaines31/marketingskills",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "ai-seo",
+        "schema",
+        "seo-audit",
+        "site-architecture",
+        "programmatic-seo"
+      ],
+      "rename": {
+        "schema": "schema-markup"
+      },
+      "skills": [
+        "ai-seo",
+        "programmatic-seo",
+        "schema-markup",
+        "seo-audit",
+        "site-architecture"
+      ],
+      "sha": "96e5a47bc9a68d1ddc556cd653890d62795c9dcd",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "license": "Apache-2.0",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "prefix": "devtools-",
+      "only": [
+        "a11y-debugging",
+        "debug-optimize-lcp",
+        "cookie-debugging",
+        "memory-leak-debugging",
+        "troubleshooting"
+      ],
+      "skills": [
+        "devtools-a11y-debugging",
+        "devtools-cookie-debugging",
+        "devtools-debug-optimize-lcp",
+        "devtools-memory-leak-debugging",
+        "devtools-troubleshooting"
+      ],
+      "sha": "df9c2410fd016eb67514afb07f5b2d8c548b6cc7",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "mattobee/skills",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "path": "skills",
+      "only": [
+        "reviewing-accessibility",
+        "fixing-accessibility-issues",
+        "writing-accessibility-tests",
+        "predicting-accessibility-risks",
+        "prioritising-accessibility-fixes"
+      ],
+      "skills": [
+        "fixing-accessibility-issues",
+        "predicting-accessibility-risks",
+        "prioritising-accessibility-fixes",
+        "reviewing-accessibility",
+        "writing-accessibility-tests"
+      ],
+      "sha": "505a10cc5b04376ec3deb70220314e892ddae8dd",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "delineas/astro-framework-agents",
+      "license": "MIT",
+      "plugin": "qadri-build",
+      "path": "skills",
+      "only": [
+        "astro-framework"
+      ],
+      "skills": [
+        "astro-framework"
+      ],
+      "sha": "3e32c91cc433424e162472b81afaa5e9324669bb",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "black-forest-labs/skills",
+      "license": "MIT",
+      "plugin": "qadri-video",
+      "path": "skills",
+      "only": [
+        "flux-image-best-practices",
+        "flux-3-video",
+        "flux-3-prompt-doctor",
+        "flux-3-cinematic-inserts",
+        "flux-3-keyframes-continuation",
+        "flux-3-archival-formats",
+        "flux-3-audio-dialogue",
+        "flux-3-product-ads"
+      ],
+      "skills": [
+        "flux-3-archival-formats",
+        "flux-3-audio-dialogue",
+        "flux-3-cinematic-inserts",
+        "flux-3-keyframes-continuation",
+        "flux-3-product-ads",
+        "flux-3-prompt-doctor",
+        "flux-3-video",
+        "flux-image-best-practices"
+      ],
+      "sha": "8907d515b0ac270a988ec7a239add81ee13d6cba",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "fal-ai-community/skills",
+      "license": "MIT",
+      "plugin": "qadri-video",
+      "path": "skills",
+      "only": [
+        "fal-prompting",
+        "fal-shot-craft",
+        "cinematography",
+        "h3-cinematic-prompter",
+        "storytelling"
+      ],
+      "rename": {
+        "cinematography": "fal-cinematography",
+        "storytelling": "fal-storytelling"
+      },
+      "skills": [
+        "fal-cinematography",
+        "fal-prompting",
+        "fal-shot-craft",
+        "fal-storytelling",
+        "h3-cinematic-prompter"
+      ],
+      "sha": "e3419a0ee8942cdd178dcb3aebee9b24e5f34a3f",
+      "fetched": "2026-12-09"
+    },
+    {
+      "repo": "schalkneethling/webdev-agent-skills",
+      "license": "MIT",
+      "plugin": "qadri-design",
+      "only": [
+        "frontend-security",
+        "semantic-html",
+        "css-coder"
+      ],
+      "skills": [
+        "css-coder",
+        "frontend-security",
+        "semantic-html"
+      ],
+      "sha": "85710096f476abb8910033f53667f153fa8062ff",
+      "fetched": "2026-12-09"
     }
   ]
 }
