@@ -1,6 +1,8 @@
 name: Upstream skill updates
+# Manual fallback only. The weekly update is a scheduled Claude task ("Skill library weekly
+# update"), which re-vendors, reads the diff for unsafe instructions, and merges when clean.
+# To use this workflow instead, allow Actions to open pull requests in the repository settings.
 on:
-  schedule: [{ cron: "17 6 1 * *" }]   # 06:17 UTC on the 1st of each month
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,5 +23,5 @@ jobs:
           title: "Upstream skill updates"
           commit-message: "Re-vendor upstream skills at their latest commits"
           body: |
-            Monthly re-vendor of every source in vendor.json. Review the diff before merging:
-            upstream changes are new instructions for Claude. `node scripts/vendor.mjs --lint` passed in this run if the job is green.
+            Re-vendor of every source in vendor.json. Review the diff before merging:
+            upstream changes are new instructions for Claude.

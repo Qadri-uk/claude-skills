@@ -4,19 +4,20 @@ Personal Claude Code skill library: 823 skills for UI/UX, motion, 3D, video,
 components, databases, dashboards and SaaS, plus standing instructions that make
 Claude use them proactively. Upstream skills are vendored with `scripts/vendor.mjs` from the sources in `vendor.json` (see Maintenance).
 
-The skills are split into five Claude plugins under `plugins/`, plus gstack, which installs separately (below):
+The skills are split into six Claude plugins under `plugins/`, plus gstack, which installs separately (below):
 
 | Plugin | What it holds |
 |---|---|
 | `qadri-design` | Core. UI/UX design, research, design systems, accessibility and critique skills, plus the proactive-skills instructions (SessionStart hook) and the shadcn and chrome-devtools MCP servers. Install this one first. |
-| `qadri-motion` | Motion, animation, 3D/WebGL, shaders, diagrams and video. |
+| `qadri-motion` | Motion, animation, scroll storytelling, 3D/WebGL, shaders and diagrams for the web. |
+| `qadri-video` | Video and media production: Remotion, HyperFrames, launch and explainer videos, motion graphics kits, AI image and video generation. |
 | `qadri-3d` | Advanced 3D and imagery: Three.js graphics (atmosphere, ocean, clouds, procedural materials), particles, shader noise/SDF, post-processing, R3F, model-viewer/AR, Gaussian splats, 2.5D parallax, gradient and grain backgrounds. |
 | `qadri-build` | React/Next.js, Vercel, Supabase, AI SDK, mobile, data viz, presentations, product management and marketing. |
 | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) (MIT), vendored whole under its own name because its skills refer to each other as `superpowers:<skill>`: brainstorming, writing and executing plans, test-driven development, systematic debugging, verification before completion, requesting and receiving code review, git worktrees, parallel agents. Its SessionStart hook loads the `using-superpowers` rules into every session. |
 
 ## Install as plugins on your Claude account (claude.ai, desktop, Claude Code)
 In claude.ai: **Customize > Plugins > Add > Add marketplace**, enter `qadri-uk/claude-skills`,
-then install `qadri-design`, `qadri-motion`, `qadri-3d`, `qadri-build` and `superpowers`. Plugins on your account sync
+then install all six: `qadri-design`, `qadri-motion`, `qadri-3d`, `qadri-video`, `qadri-build` and `superpowers`. Plugins on your account sync
 to Claude Code when you are signed in with that account.
 
 In Claude Code directly:
@@ -25,6 +26,7 @@ In Claude Code directly:
 /plugin install qadri-design@qadri-uk
 /plugin install qadri-motion@qadri-uk
 /plugin install qadri-3d@qadri-uk
+/plugin install qadri-video@qadri-uk
 /plugin install qadri-build@qadri-uk
 /plugin install superpowers@qadri-uk
 ```
@@ -81,8 +83,14 @@ node scripts/vendor.mjs --lint             # claude.ai limits: 5,000 files / 200
 Re-vendoring renames each skill to its directory name, strips nested plugin manifests,
 copies the upstream LICENSE into each skill and fixes descriptions claude.ai would reject.
 Review the diff before merging: an upstream change is new instructions for Claude.
-The `Upstream skill updates` GitHub Action runs this monthly and opens a pull request.
-If a plugin nears a limit, move a source to another plugin by changing its `plugin` field.
+Updates are automatic: a scheduled Claude task, `Skill library weekly update` (Sundays 03:23 UK,
+managed in claude.ai under scheduled tasks), re-vendors every source, reads the diff for unsafe
+instructions, merges when clean and reports anything held back. Once a month it also proposes new
+sources for approval. The `Upstream skill updates` GitHub Action is a manual fallback.
+
+`--lint` prints NEAR LIMIT once a plugin passes 80% of a limit. Move a source to a roomier plugin
+by changing its `plugin` field and moving its skill directories with `git mv`. A new plugin has to
+be installed on the account before its skills appear, so prefer an existing one.
 
 Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scrub`,
 `web-video-backgrounds` (qadri-motion), `cinematic-3d-story` (qadri-3d), `website-type-playbooks`, `immersive-ux`, `_proactive` (qadri-design).

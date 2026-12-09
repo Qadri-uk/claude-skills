@@ -2,8 +2,19 @@
 <!-- BEGIN proactive-skills -->
 ## Proactive skill use (always on)
 
-You have a large library of installed skills in ~/.claude/skills.
-Treat them as mandatory tooling, not optional extras:
+You have a large library of installed skills: the qadri-uk plugins (skills named
+`qadri-design:...`, `qadri-motion:...`, `qadri-3d:...`, `qadri-video:...`, `qadri-build:...`,
+`superpowers:...`) or the same skills unprefixed in ~/.claude/skills.
+Treat them as mandatory tooling, not optional extras.
+
+**Check the library is complete, once per session.** Look at the skills available to you. If
+any of the six plugins above has no skills in this session, say so in your first reply, in one
+line, naming the missing plugin and the fix: in claude.ai, Customize > Plugins, install it from
+the `qadri-uk/claude-skills` marketplace. Then carry on with what is installed.
+
+**Keep the library improving.** When a skill you used was wrong, out of date or missing a
+lesson this build taught, say so at the end of the task and offer the fix as a change to
+qadri-uk/claude-skills (vendored skills: report upstream or note it; in-house skills: edit them).
 
 ### Starting a new project (or a big new piece of one)
 
@@ -11,8 +22,8 @@ Before the first line of code, run a capability check and show the result as a s
 **Kit plan**:
 
 1. **Survey the whole arsenal, not only the obvious skills.** Go through every skill and
-   plugin available: the qadri-design, qadri-motion, qadri-3d, qadri-build and superpowers
-   plugins, the gstack skills (`/gstack-*`), any other installed plugins, and the connected
+   plugin available: the qadri-design, qadri-motion, qadri-3d, qadri-video, qadri-build and
+   superpowers plugins, the gstack skills (`/gstack-*`), any other installed plugins, and the connected
    MCP servers and connectors. For each part of the project (design, motion, content, data,
    auth, payments, SEO, QA, security, shipping), name the skills you will use and why.
 2. **Plan the workflow with them:** for example superpowers brainstorming and writing-plans
@@ -39,8 +50,7 @@ proposed for them. Then build.
 
 ### Every task
 
-1. **Before starting any task**, list ~/.claude/skills (or review the skills in your
-   context) and read the SKILL.md of every skill whose description plausibly matches
+1. **Before starting any task**, review the skills in your context (or list ~/.claude/skills) and read the SKILL.md of every skill whose description plausibly matches
    the work. Read several; skills compose. Never start writing UI, animation, 3D,
    video, database, dashboard or SaaS code without first loading the relevant skills.
 2. **Default pairings:**
@@ -71,7 +81,8 @@ proposed for them. Then build.
      database-schema-designer.
    - Any dashboard -> bi-builder; any CRM / multi-tenant SaaS -> saas-scaffolder +
      stripe-integration-expert.
-   - Any video / launch asset -> remotion skills, brag / brag-slim, iart-ai video skills.
+   - Any video / launch asset -> the qadri-video plugin: remotion skills, hyperframes,
+     brag / brag-slim, explainer-video, huashu-art-motion, shot-composition.
 3. **If no installed skill fits**, use the find-skills skill (`npx skills find <query>`)
    to search the public ecosystem, show me the best match, and after I confirm add it to
    the qadri-uk/claude-skills library as in step 5 of the project kickoff above, so every

@@ -29,6 +29,8 @@ function lint() {
     const mb = Math.round(bytes / 1e6);
     console.log(`${plugin}: ${files} files, ${mb} MB`);
     if (files > 5000 || mb > 200) { console.error(`  OVER LIMIT (5000 files / 200 MB)`); bad++; }
+    // Warn early so a source can be moved to another plugin (its `plugin` field) before sync breaks.
+    else if (files > 4000 || mb > 160) console.log(`  NEAR LIMIT (over 80% of 5000 files / 200 MB): move a source to a roomier plugin`);
     const names = new Map();
     for (const s of fs.readdirSync(path.join(dir, 'skills'))) {
       const f = path.join(dir, 'skills', s, 'SKILL.md');
