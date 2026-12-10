@@ -66,6 +66,9 @@ proposed for them. Then build.
      work -> immersive-xr-comfort (Meta's comfort and spatial layout guidance) as a release gate.
    - Any storybook / scrollytelling / cinematic scroll page -> scroll-story-site (the router
      and Astro glue), which names the technique skills for each chapter.
+   - Any building, house or floor plan that has to become a 3D model -> pascal-3d (qadri-3d):
+     Pascal Editor run locally gives an accurate editable model with rooms, openings, levels
+     and stairs, plus IFC and PDF. Read its library note first; finish the look in three.js.
    - Any story that takes a building, place or product from vision to completion as a 3D
      scroll film (architecture, property, construction, product build) -> cinematic-3d-story
      (qadri-3d): story clock, camera language, real CC0 imagery, AI visualisation plates,

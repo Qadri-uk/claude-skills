@@ -1,6 +1,6 @@
 # claude-skills
 
-Personal Claude Code skill library: 888 skills for UI/UX, motion, 3D, video,
+Personal Claude Code skill library: 890 skills for UI/UX, motion, 3D, video,
 components, databases, dashboards and SaaS, plus standing instructions that make
 Claude use them proactively. Upstream skills are vendored with `scripts/vendor.mjs` from the sources in `vendor.json` (see Maintenance).
 
@@ -11,7 +11,7 @@ The skills are split into six Claude plugins under `plugins/`, plus gstack, whic
 | `qadri-design` | Core. UI/UX design, research, design systems, accessibility and critique skills, plus the proactive-skills instructions (SessionStart hook) and the shadcn and chrome-devtools MCP servers. Install this one first. |
 | `qadri-motion` | Motion, animation, scroll storytelling, 3D/WebGL, shaders and diagrams for the web. |
 | `qadri-video` | Video and media production: Remotion, HyperFrames, launch and explainer videos, motion graphics kits, AI image and video generation. |
-| `qadri-3d` | Advanced 3D and imagery: Three.js graphics (atmosphere, ocean, clouds, procedural materials), particles, shader noise/SDF, post-processing, R3F, model-viewer/AR, Gaussian splats, 2.5D parallax, gradient and grain backgrounds. |
+| `qadri-3d` | Advanced 3D and imagery: Three.js graphics (atmosphere, ocean, clouds, procedural materials), particles, shader noise/SDF, post-processing, R3F, model-viewer/AR, Gaussian splats, 2.5D parallax, gradient and grain backgrounds, and building models from floor plans (Pascal Editor). |
 | `qadri-build` | React/Next.js, Vercel, Supabase, AI SDK, mobile, data viz, presentations, product management and marketing. |
 | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) (MIT), vendored whole under its own name because its skills refer to each other as `superpowers:<skill>`: brainstorming, writing and executing plans, test-driven development, systematic debugging, verification before completion, requesting and receiving code review, git worktrees, parallel agents. Its SessionStart hook loads the `using-superpowers` rules into every session. |
 
@@ -716,6 +716,8 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - particles-lifecycle
 - particles-physics
 - particles-router
+- pascal-3d
+- pascal-architect
 - postfx-bloom
 - postfx-composer
 - postfx-effects
