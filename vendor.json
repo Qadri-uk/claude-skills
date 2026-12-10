@@ -3944,6 +3944,26 @@
       ],
       "sha": "57a222af808cdabefb76413a8f4f10f8562e4ca2",
       "fetched": "2026-12-09"
+    },
+    {
+      "repo": "pascalorg/editor",
+      "license": "MIT",
+      "plugin": "qadri-3d",
+      "path": "skills",
+      "only": [
+        "pascal-3d",
+        "architect"
+      ],
+      "rename": {
+        "architect": "pascal-architect"
+      },
+      "note": "Library note (qadri-uk): use Pascal LOCALLY by default (`npx --yes --package=@pascal-app/cli pascal mcp connect`, or `pascal editor`): no Pascal account, no API key, nothing uploaded. Do not connect the hosted server, register an account (including the autonomous agent account), run Architect (hosted only, spends paid Pascal credits) or spend credits unless the owner asks for exactly that in the session. In this library the `architect` skill is named `pascal-architect`. Lessons from the F9 trial (10 December 2026, CLI 1.1.x; re-check against the connected server): (1) GLB, IFC, PDF and OBJ export work only from the browser editor (Settings, Export); headless `export_glb` returns `not_implemented` and `view_scene` returns `view_unavailable`, so drive the editor in a browser to export. (2) The local service allows about 120 requests a minute and the client hangs when that is exceeded: pace calls at roughly one a second. (3) A new connection is unbound until `save_scene` or `load_scene`, and edits made while unbound are lost: bind first. (4) `run_batch` refuses `create_room`, `add_door` and `add_window`: call them one at a time. (5) `paint` with role `exterior` refused most walls: work out the outward face from the plan and check the result. (6) Stairs with a sidestep landing needed `apply_patch` on stair segments, and outdoor rooms came out as separators with no railing. Use Pascal for plan to accurate building model (rooms, openings, levels, stairs, plus IFC and PDF for the client), compress the exported GLB (`gltf-transform`, 11 MB became 2.5 MB), then do finishes, lighting, surroundings and animation in three.js with the other qadri-3d skills (cinematic-3d-story, 3d-3d-construction-sequence, 3d-3d-virtual-tour). Its output is a clean block model, not a finished visual.",
+      "sha": "ea9751f04cc4738becd0fcf2dd3cb0583e8af9b6",
+      "fetched": "2026-12-10",
+      "skills": [
+        "pascal-3d",
+        "pascal-architect"
+      ]
     }
   ]
 }
