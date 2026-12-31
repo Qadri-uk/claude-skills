@@ -1,0 +1,43 @@
+# Changes
+
+## 2.1.0 (2026-12-31)
+
+- Interior design engine: six house styles, a look for each room, timber slat walls, raised panels, tray ceilings, cornices,
+  skirting, full-length pleated curtains, ring and globe lights.
+- Seating in conversation groups, rugs under them, lamps at several heights, pictures made from the room's colours.
+- New or rebuilt pieces: bed with layered bedding, sofa, armchair, media wall, sideboard, shelves, wardrobe, desk, dining
+  table laid for a meal, kitchen fronts and stone worktops, wall-hung vanity with lit mirror, clothes on hangers.
+- Photoreal fabrics with a soft sheen, veined stone without joints, calmer timber.
+- `house.cjs check` measures the design (windows blocked, screen distance, rugs, crowding, bare walls).
+- One mesh per material in each piece, so the walk needs about as many draw calls as before.
+- Explore page: turn the house, open a floor, look around rooms (`explore.cjs`, `photo/explore.py`).
+- Family pieces: bunk and twin beds, toy shelf, coat hooks, utility room with worktop, fabric dining chairs.
+- Tested by a fresh helper on a family brief. Fixed from its report: chairs against kitchen units, overlapping pieces, lamps before
+  the screen, positions ignored in `extra`, wall colour hidden by tiles, one tile colour for every bathroom.
+- `scripts/photo/add_model.py` adds a CC0 model. The new interior-decorator skill makes the design decisions.
+
+## 2.0.1 (2026-12-31)
+
+From the first full demo set (29 pictures, six 360° rooms, 80 build frames, website):
+
+- Phone build story: closer and higher, so the house fills the frame and no opposite roof blocks it.
+- Room pictures no longer lose a side of the frame to a nearby wardrobe or wall.
+- Dusk light is blue, not mauve: pale stone keeps its own colour.
+- No television in front of a bedroom window. Without a solid wall the bedroom has none, unless the plan asks for it.
+- Website: headline in the first screen, even fact row on phones, each floor led by a main room, `"picture": false` for rooms not worth showing.
+
+## 2.0.0 (2026-12-31)
+
+- One `plan.json` now makes four things: the walk, photoreal pictures and 360° rooms, the build story, the website.
+- The plan is drawn back and checked for overlaps, doors off walls, unreachable rooms, stairs and written sizes.
+- The walk is planned automatically through real doorways and checked for collisions, missed rooms and missing fittings.
+- New rooms: fitted closets, tiled bathrooms, prayer room, fitted kitchens. Plants only on request. No wardrobe beside a dressing room.
+- New scripts: `house.cjs`, `check_plan.py`, `photo/`, `site.cjs`, `pack.py`.
+- The skill can improve itself: score, lessons, sources, approval (`references/improve.md`).
+- Tested by a fresh helper on an unseen UK-style plan. Fixed from its report: tiles over doors and windows, stairs blocking rooms through walls,
+  requested items dropped silently, stripes on brick, gable brick size, curtains over hobs, black ornate sofas as the default; pictures of each stair; plan drawn back as PNG.
+- Instructions split: short `SKILL.md`, detail in `references/`.
+
+## 1.0.0
+
+- Tour engine with walk, tour, plan and elevation views; styles; plot and neighbours; accessibility and comfort features.

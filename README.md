@@ -1,6 +1,6 @@
 # claude-skills
 
-Personal Claude Code skill library: 890 skills for UI/UX, motion, 3D, video,
+Personal Claude Code skill library: 892 skills for UI/UX, motion, 3D, video,
 components, databases, dashboards and SaaS, plus standing instructions that make
 Claude use them proactively. Upstream skills are vendored with `scripts/vendor.mjs` from the sources in `vendor.json` (see Maintenance).
 
@@ -11,7 +11,7 @@ The skills are split into six Claude plugins under `plugins/`, plus gstack, whic
 | `qadri-design` | Core. UI/UX design, research, design systems, accessibility and critique skills, plus the proactive-skills instructions (SessionStart hook) and the shadcn and chrome-devtools MCP servers. Install this one first. |
 | `qadri-motion` | Motion, animation, scroll storytelling, 3D/WebGL, shaders and diagrams for the web. |
 | `qadri-video` | Video and media production: Remotion, HyperFrames, launch and explainer videos, motion graphics kits, AI image and video generation. |
-| `qadri-3d` | Advanced 3D and imagery: Three.js graphics (atmosphere, ocean, clouds, procedural materials), particles, shader noise/SDF, post-processing, R3F, model-viewer/AR, Gaussian splats, 2.5D parallax, gradient and grain backgrounds, and building models from floor plans (Pascal Editor). |
+| `qadri-3d` | Advanced 3D and imagery: Three.js graphics (atmosphere, ocean, clouds, procedural materials), particles, shader noise/SDF, post-processing, R3F, model-viewer/AR, Gaussian splats, 2.5D parallax, gradient and grain backgrounds, building models from floor plans (Pascal Editor), and complete houses from architects' drawings: 3D walk, photoreal pictures, build story, website and interior design (`3d-house`, `interior-decorator`). |
 | `qadri-build` | React/Next.js, Vercel, Supabase, AI SDK, mobile, data viz, presentations, product management and marketing. |
 | `superpowers` | [obra/superpowers](https://github.com/obra/superpowers) (MIT), vendored whole under its own name because its skills refer to each other as `superpowers:<skill>`: brainstorming, writing and executing plans, test-driven development, systematic debugging, verification before completion, requesting and receiving code review, git worktrees, parallel agents. Its SessionStart hook loads the `using-superpowers` rules into every session. |
 
@@ -101,7 +101,7 @@ A source can carry a `description` and a `note` in `vendor.json`; both are re-ap
 (`modern-web-guides` uses them to read its guides locally and never download a package).
 
 Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scrub`,
-`web-video-backgrounds` (qadri-motion), `cinematic-3d-story` (qadri-3d), `website-type-playbooks`, `immersive-ux`, `_proactive` (qadri-design).
+`web-video-backgrounds` (qadri-motion), `cinematic-3d-story`, `3d-house`, `interior-decorator` (qadri-3d), `website-type-playbooks`, `immersive-ux`, `_proactive` (qadri-design).
 
 ## Update
 `npx skills update -g` on each machine; cloud sessions always pull latest.
@@ -697,6 +697,7 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - 3d-control-camera-lenses
 - 3d-endless-riding-parallax
 - 3d-forest-floor-specimen
+- 3d-house
 - 3d-hover-particle-dissolve
 - 3d-interactive-topography
 - 3d-light-a-threejs-workspace
@@ -711,6 +712,7 @@ Skills written here rather than vendored: `scroll-story-site`, `scroll-video-scr
 - cinematic-3d-story
 - gradient-mesh
 - grainient
+- interior-decorator
 - model-viewer-ar
 - particles-gpu
 - particles-lifecycle

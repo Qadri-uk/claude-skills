@@ -1,0 +1,580 @@
+{
+ "title": "Test House, Plot 7",
+ "units": "ft",
+ "floorHeight": 10.5,
+ "plinth": 1.5,
+ "qibla": 250,
+ "style": {
+  "preset": "contemporary",
+  "wall": "travertine",
+  "wallColor": "#e8d3b6",
+  "frameColor": "#141414",
+  "railing": "glass"
+ },
+ "floors": [
+  {
+   "name": "Ground Floor",
+   "short": "GF",
+   "height": 11,
+   "rooms": [
+    {
+     "name": "Living Room",
+     "type": "living",
+     "x": 6,
+     "y": 10,
+     "w": 16,
+     "d": 18,
+     "source": "plan"
+    },
+    {
+     "name": "Stair Hall",
+     "type": "stair",
+     "x": 22,
+     "y": 10,
+     "w": 8,
+     "d": 12,
+     "source": "plan"
+    },
+    {
+     "name": "Hall",
+     "type": "hall",
+     "x": 22,
+     "y": 22,
+     "w": 8,
+     "d": 30,
+     "source": "plan"
+    },
+    {
+     "name": "Kitchen",
+     "type": "kitchen",
+     "x": 30,
+     "y": 10,
+     "w": 14,
+     "d": 16,
+     "source": "plan"
+    },
+    {
+     "name": "Cloakroom",
+     "type": "wc",
+     "x": 30,
+     "y": 26,
+     "w": 7,
+     "d": 6,
+     "source": "plan"
+    },
+    {
+     "name": "Laundry",
+     "type": "laundry",
+     "x": 37,
+     "y": 26,
+     "w": 7,
+     "d": 6,
+     "source": "plan"
+    },
+    {
+     "name": "Prayer Room",
+     "type": "prayer",
+     "x": 30,
+     "y": 32,
+     "w": 14,
+     "d": 8,
+     "source": "plan"
+    },
+    {
+     "name": "Guest Bedroom",
+     "type": "bedroom",
+     "x": 30,
+     "y": 40,
+     "w": 14,
+     "d": 12,
+     "source": "plan"
+    },
+    {
+     "name": "Drawing / Dining",
+     "type": "drawing",
+     "x": 6,
+     "y": 28,
+     "w": 16,
+     "d": 24,
+     "source": "plan"
+    }
+   ],
+   "stairs": [
+    {
+     "x": 22,
+     "y": 10,
+     "w": 8,
+     "d": 12,
+     "type": "u",
+     "up": "N"
+    }
+   ],
+   "openings": [
+    {
+     "kind": "door",
+     "x": 26,
+     "y": 52,
+     "w": 4,
+     "front": true
+    },
+    {
+     "kind": "opening",
+     "x": 26,
+     "y": 22,
+     "w": 7.4
+    },
+    {
+     "kind": "opening",
+     "x": 22,
+     "y": 25,
+     "w": 5
+    },
+    {
+     "kind": "door",
+     "x": 30,
+     "y": 24,
+     "w": 3
+    },
+    {
+     "kind": "door",
+     "x": 40.5,
+     "y": 26,
+     "w": 2.6
+    },
+    {
+     "kind": "door",
+     "x": 30,
+     "y": 29,
+     "w": 2.5
+    },
+    {
+     "kind": "door",
+     "x": 30,
+     "y": 38,
+     "w": 3
+    },
+    {
+     "kind": "door",
+     "x": 30,
+     "y": 46,
+     "w": 3
+    },
+    {
+     "kind": "opening",
+     "x": 22,
+     "y": 40,
+     "w": 5
+    },
+    {
+     "kind": "door",
+     "x": 10,
+     "y": 10,
+     "w": 3
+    },
+    {
+     "kind": "window",
+     "x": 17,
+     "y": 10,
+     "w": 6
+    },
+    {
+     "kind": "window",
+     "x": 6,
+     "y": 19,
+     "w": 8
+    },
+    {
+     "kind": "window",
+     "x": 37,
+     "y": 10,
+     "w": 6
+    },
+    {
+     "kind": "window",
+     "x": 44,
+     "y": 18,
+     "w": 5
+    },
+    {
+     "kind": "window",
+     "x": 44,
+     "y": 29,
+     "w": 2
+    },
+    {
+     "kind": "window",
+     "x": 44,
+     "y": 36,
+     "w": 4
+    },
+    {
+     "kind": "window",
+     "x": 37,
+     "y": 52,
+     "w": 7
+    },
+    {
+     "kind": "window",
+     "x": 14,
+     "y": 52,
+     "w": 9
+    },
+    {
+     "kind": "window",
+     "x": 6,
+     "y": 40,
+     "w": 8
+    }
+   ]
+  },
+  {
+   "name": "First Floor",
+   "short": "FF",
+   "rooms": [
+    {
+     "name": "Main Bedroom",
+     "type": "bedroom",
+     "x": 6,
+     "y": 10,
+     "w": 16,
+     "d": 16,
+     "source": "plan"
+    },
+    {
+     "name": "Dressing Room",
+     "type": "closet",
+     "x": 6,
+     "y": 26,
+     "w": 8,
+     "d": 10,
+     "source": "plan"
+    },
+    {
+     "name": "Main Bathroom",
+     "type": "bathroom",
+     "x": 14,
+     "y": 26,
+     "w": 8,
+     "d": 10,
+     "source": "plan"
+    },
+    {
+     "name": "Bedroom 2",
+     "type": "bedroom",
+     "x": 6,
+     "y": 36,
+     "w": 16,
+     "d": 16,
+     "source": "plan"
+    },
+    {
+     "name": "Stair Hall",
+     "type": "stair",
+     "x": 22,
+     "y": 10,
+     "w": 8,
+     "d": 12,
+     "source": "plan"
+    },
+    {
+     "name": "Landing",
+     "type": "hall",
+     "x": 22,
+     "y": 22,
+     "w": 8,
+     "d": 20,
+     "source": "plan"
+    },
+    {
+     "name": "Family Lounge",
+     "type": "living",
+     "x": 22,
+     "y": 42,
+     "w": 8,
+     "d": 10,
+     "source": "plan"
+    },
+    {
+     "name": "Bedroom 3",
+     "type": "bedroom",
+     "x": 30,
+     "y": 10,
+     "w": 14,
+     "d": 15,
+     "source": "plan"
+    },
+    {
+     "name": "Bathroom 3",
+     "type": "bathroom",
+     "x": 30,
+     "y": 25,
+     "w": 14,
+     "d": 6,
+     "source": "plan"
+    },
+    {
+     "name": "Family Bathroom",
+     "type": "bathroom",
+     "x": 30,
+     "y": 31,
+     "w": 14,
+     "d": 6,
+     "source": "plan"
+    },
+    {
+     "name": "Bedroom 4",
+     "type": "bedroom",
+     "x": 30,
+     "y": 37,
+     "w": 14,
+     "d": 15,
+     "source": "plan"
+    },
+    {
+     "name": "Balcony",
+     "type": "balcony",
+     "x": 30,
+     "y": 52,
+     "w": 14,
+     "d": 5,
+     "source": "plan"
+    }
+   ],
+   "stairs": [
+    {
+     "x": 22,
+     "y": 10,
+     "w": 8,
+     "d": 12,
+     "type": "u",
+     "up": "N"
+    }
+   ],
+   "openings": [
+    {
+     "kind": "opening",
+     "x": 26,
+     "y": 22,
+     "w": 7.4
+    },
+    {
+     "kind": "door",
+     "x": 22,
+     "y": 24,
+     "w": 3
+    },
+    {
+     "kind": "door",
+     "x": 10,
+     "y": 26,
+     "w": 2.6
+    },
+    {
+     "kind": "door",
+     "x": 18,
+     "y": 26,
+     "w": 2.6
+    },
+    {
+     "kind": "door",
+     "x": 22,
+     "y": 39,
+     "w": 3
+    },
+    {
+     "kind": "opening",
+     "x": 26,
+     "y": 42,
+     "w": 6
+    },
+    {
+     "kind": "door",
+     "x": 30,
+     "y": 23.5,
+     "w": 2.6
+    },
+    {
+     "kind": "door",
+     "x": 34,
+     "y": 25,
+     "w": 2.6
+    },
+    {
+     "kind": "door",
+     "x": 30,
+     "y": 34,
+     "w": 2.6
+    },
+    {
+     "kind": "door",
+     "x": 30,
+     "y": 40,
+     "w": 3
+    },
+    {
+     "kind": "door",
+     "x": 35,
+     "y": 52,
+     "w": 6
+    },
+    {
+     "kind": "window",
+     "x": 14,
+     "y": 10,
+     "w": 8
+    },
+    {
+     "kind": "window",
+     "x": 6,
+     "y": 18,
+     "w": 6
+    },
+    {
+     "kind": "window",
+     "x": 14,
+     "y": 52,
+     "w": 8
+    },
+    {
+     "kind": "window",
+     "x": 26,
+     "y": 52,
+     "w": 6
+    },
+    {
+     "kind": "window",
+     "x": 37,
+     "y": 10,
+     "w": 6
+    },
+    {
+     "kind": "window",
+     "x": 44,
+     "y": 28,
+     "w": 2,
+     "sill": 5
+    },
+    {
+     "kind": "window",
+     "x": 44,
+     "y": 34,
+     "w": 2,
+     "sill": 5
+    },
+    {
+     "kind": "window",
+     "x": 44,
+     "y": 44,
+     "w": 6
+    }
+   ]
+  },
+  {
+   "name": "Roof",
+   "short": "RF",
+   "height": 9,
+   "rooms": [
+    {
+     "name": "Stair Hall",
+     "type": "stair",
+     "x": 22,
+     "y": 10,
+     "w": 8,
+     "d": 12,
+     "source": "plan"
+    },
+    {
+     "name": "Roof Lobby",
+     "type": "hall",
+     "x": 22,
+     "y": 22,
+     "w": 8,
+     "d": 6,
+     "source": "plan"
+    },
+    {
+     "name": "Roof Garden",
+     "type": "roofgarden",
+     "x": 6,
+     "y": 28,
+     "w": 38,
+     "d": 24,
+     "source": "plan"
+    }
+   ],
+   "stairs": [],
+   "openings": [
+    {
+     "kind": "opening",
+     "x": 26,
+     "y": 22,
+     "w": 7.4
+    },
+    {
+     "kind": "door",
+     "x": 26,
+     "y": 28,
+     "w": 3.5
+    },
+    {
+     "kind": "window",
+     "x": 26,
+     "y": 10,
+     "w": 4
+    }
+   ]
+  }
+ ],
+ "site": {
+  "x": 0,
+  "y": 0,
+  "w": 50,
+  "d": 75,
+  "wallHeight": 7,
+  "gates": [
+   {
+    "x": 14,
+    "y": 75,
+    "w": 14,
+    "kind": "main"
+   },
+   {
+    "x": 26,
+    "y": 75,
+    "w": 4,
+    "kind": "wicket"
+   }
+  ],
+  "lawns": [
+   {
+    "x": 31,
+    "y": 59,
+    "w": 18,
+    "d": 15
+   },
+   {
+    "x": 1,
+    "y": 1,
+    "w": 48,
+    "d": 7
+   }
+  ],
+  "paving": [
+   {
+    "x": 6,
+    "y": 54,
+    "w": 18,
+    "d": 20,
+    "car": true
+   }
+  ],
+  "roads": [
+   {
+    "side": "bottom",
+    "width": 40
+   }
+  ],
+  "neighbours": true,
+  "neighbourWidth": 50
+ }
+}

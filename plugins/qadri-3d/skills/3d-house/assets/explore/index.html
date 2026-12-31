@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Explore {{title}}</title>
+<meta name="description" content="{{description}}">
+{{robots}}<link rel="canonical" href="{{url}}explore/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="hero/{{rest}}.webp{{v}}">
+<link rel="stylesheet" href="explore.css{{v}}">
+</head>
+<body>
+<div id="busy"></div>
+<header><a class="name" href="../">{{title}}</a><a class="pill ghost" href="../tour/">Walk it in 3D</a></header>
+<main>
+  <div id="stage" class="hero" tabindex="0" role="group" aria-label="House view. Drag, or use the left and right arrow keys, to look around.">
+    <div id="plate"><canvas id="hero" class="lay on" width="1280" height="720"></canvas><img id="mapImg" class="lay" alt="" width="1920" height="1080"></div>
+    <img id="still" class="lay" alt=""><canvas id="gl" class="lay"></canvas>
+    <div id="shade"></div><div id="pins"></div>
+  </div>
+  <section id="intro" class="ui" aria-labelledby="h"><h1 id="h">Explore {{title}}</h1>
+    <p>Pick a floor and the house opens up. Then step into any room and look around.</p>
+    <div class="row" id="floors"></div>
+    <p id="credit" class="ui-note">{{note}}</p></section>
+  <aside id="panel" class="ui" aria-label="Rooms on this floor" hidden></aside>
+  <section id="roomUI" class="ui" aria-labelledby="roomName" hidden><p id="roomFloor"></p><h2 id="roomName" tabindex="-1"></h2><p id="roomNote"></p>
+    <div class="row"><button class="pill solid" id="next">Next room</button><button class="pill ghost" id="back">See the floor</button><button class="round" id="lookL" aria-label="Look left">‹</button><button class="round" id="lookR" aria-label="Look right">›</button></div></section>
+  <nav id="rail" class="ui" aria-label="Rooms you can step into" hidden></nav>
+</main>
+<p id="say" class="sr" role="status"></p>
+<noscript><section><h1>{{title}}</h1><p>The interactive view needs JavaScript. These are the rooms.</p><ul>{{list}}</ul></section></noscript>
+<script type="application/json" id="data">{{data}}</script>
+<script src="explore.js{{v}}" defer></script>
+</body>
+</html>
