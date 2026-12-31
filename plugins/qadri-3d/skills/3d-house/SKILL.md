@@ -120,7 +120,7 @@ floor by floor from above, and every chosen room is a 360° picture.
 ```bash
 node S/scripts/explore.cjs init <P>          # rooms and cameras in photo/explore/data.json: trim it, write the notes
 BL S/scripts/photo/explore.py <P> --draft    # look, delete the drafts, then run without --draft (about 2 hours)
-node S/scripts/explore.cjs build <P>         # adds explore/ to the site; link to it from the home page
+node S/scripts/explore.cjs build <P> && node S/scripts/explore.cjs check <P>   # adds explore/ to the site; link to it
 ```
 
 ## 5. Hand over

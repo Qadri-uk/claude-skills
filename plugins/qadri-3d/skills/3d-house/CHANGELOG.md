@@ -14,6 +14,8 @@
 - Family pieces: bunk and twin beds, toy shelf, coat hooks, utility room with worktop, fabric dining chairs.
 - Tested by a fresh helper on a family brief. Fixed from its report: chairs against kitchen units, overlapping pieces, lamps before
   the screen, positions ignored in `extra`, wall colour hidden by tiles, one tile colour for every bathroom.
+- Found in the full-size Explore pictures and fixed: top-floor ceilings took the outside trim colour, a stair over the edge of a
+  room left a slot in its ceiling (now boxed in), a mihrab stood before a window (now on a solid panel).
 - `scripts/photo/add_model.py` adds a CC0 model. The new interior-decorator skill makes the design decisions.
 
 ## 2.0.1 (2026-12-31)

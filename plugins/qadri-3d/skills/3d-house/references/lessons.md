@@ -32,6 +32,8 @@ Each line cost a round of corrections. "Checked" means a script now catches it; 
 - A `//` comment in front of code on the same line silently removes that code. It emptied every
   room, twice. `house.cjs check` ("rooms fitted for their use") catches it: run it after any engine edit.
 - Node scripts end in `.cjs`, so they run inside projects that use ES modules.
+- Look up and behind in the 360° views: an orange ceiling, a slot under a stair and a window behind the prayer niche passed every
+  check and every eye-level picture. Draft the 360° rooms and view them before the full-size run.
 - An L-shaped room is several rectangles with one name; door tests must use the whole room.
 - Rugs may sit under furniture; everything else may not overlap.
 - Freeze the tour before taking a picture, or the picture shows the next room.
