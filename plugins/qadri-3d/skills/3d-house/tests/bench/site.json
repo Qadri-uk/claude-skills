@@ -1,0 +1,502 @@
+{
+ "name": "Test House, Plot 7",
+ "url": "https://example.com/",
+ "private": true,
+ "headline": "A five-bedroom stone house with a garden on its roof",
+ "description": "Test House, Plot 7: five bedrooms on two floors in travertine and rough stone, with a roof garden. Watch it being built, then walk through every room.",
+ "lede": "Two full floors and a roof garden on a 50 by 75 ft plot, faced in travertine over a rough stone base. Reception rooms, kitchen and a guest bedroom sit on the ground floor, with four more bedrooms above.",
+ "cta": {
+  "label": "",
+  "href": ""
+ },
+ "facts": [
+  [
+   "5",
+   "bedrooms"
+  ],
+  [
+   "4",
+   "bathrooms and cloakrooms"
+  ],
+  [
+   "3",
+   "floors"
+  ]
+ ],
+ "theme": {},
+ "buildIntro": "Scroll to watch the house go up, from bare ground to lights on.",
+ "build": [
+  {
+   "stage": "The plot",
+   "text": "Level ground, 50 ft across the street front and 75 ft deep."
+  },
+  {
+   "stage": "Site set up",
+   "text": "Hoarding closes the plot on three sides. The street side stays open for deliveries."
+  },
+  {
+   "stage": "Excavation",
+   "text": "The ground is dug out a little wider than the house, and the soil is kept on site for filling back."
+  },
+  {
+   "stage": "Foundations",
+   "text": "Concrete pads go down where the columns will stand. Low brick walls rise from them to carry the ground floor slab."
+  },
+  {
+   "stage": "Ground Floor goes up",
+   "text": "Columns first, then brick between them. Plywood and props hold up the next slab while it sets."
+  },
+  {
+   "stage": "First Floor goes up",
+   "text": "The scaffold climbs with the walls. The main bedroom suite and three more bedrooms take shape."
+  },
+  {
+   "stage": "Roof goes up",
+   "text": "The last slab is poured, and the stair carries on up to a small lobby that opens onto the roof."
+  },
+  {
+   "stage": "Plaster",
+   "text": "A grey base coat covers the brick, ready for stone."
+  },
+  {
+   "stage": "Windows, stone and finishes",
+   "text": "Black-framed windows go in. Travertine is fixed above, rough stone at the base."
+  },
+  {
+   "stage": "Scaffold comes down",
+   "text": "The house is seen whole for the first time."
+  },
+  {
+   "stage": "Drive, garden and gates",
+   "text": "Paving, lawn and boundary walls follow, with one gate for cars and a smaller one for people."
+  },
+  {
+   "stage": "Finished",
+   "text": "Evening, and the lights are on."
+  }
+ ],
+ "floors": [
+  {
+   "name": "Ground Floor",
+   "text": "The hall runs from the front door to the foot of the stairs, with every ground floor room opening off it. Guests can be received, fed and put up for the night without going upstairs.",
+   "rooms": [
+    {
+     "name": "Living Room",
+     "size": "16' × 18'",
+     "type": "living",
+     "facts": {
+      "fittings": [
+       "tv",
+       "rug",
+       "sofa",
+       "armchair"
+      ],
+      "windows": 2,
+      "doors": 2,
+      "to": [
+       "Hall"
+      ]
+     },
+     "text": "The everyday sitting room, with windows on two sides and a door to the hall."
+    },
+    {
+     "name": "Hall",
+     "size": "8' × 30'",
+     "type": "hall",
+     "facts": {
+      "fittings": [
+       "console"
+      ],
+      "windows": 0,
+      "doors": 8,
+      "to": [
+       "Living Room",
+       "Stair Hall",
+       "Kitchen",
+       "Cloakroom",
+       "Prayer Room",
+       "Guest Bedroom",
+       "Drawing / Dining"
+      ]
+     },
+     "text": "A long stone-floored hall with the stairs straight ahead as you come in."
+    },
+    {
+     "name": "Kitchen",
+     "size": "14' × 16'",
+     "type": "kitchen",
+     "facts": {
+      "fittings": [
+       "counter",
+       "island"
+      ],
+      "windows": 2,
+      "doors": 2,
+      "to": [
+       "Hall",
+       "Laundry"
+      ]
+     },
+     "text": "Counters on two walls and an island in the middle, with windows on two sides. The laundry is through its own door."
+    },
+    {
+     "name": "Cloakroom",
+     "size": "7' × 6'",
+     "type": "wc",
+     "facts": {
+      "fittings": [
+       "toilet",
+       "vanity"
+      ],
+      "windows": 0,
+      "doors": 1,
+      "to": [
+       "Hall"
+      ]
+     },
+     "text": "A toilet and basin off the hall, for guests."
+    },
+    {
+     "name": "Laundry",
+     "size": "7' × 6'",
+     "type": "laundry",
+     "facts": {
+      "fittings": [
+       "washer"
+      ],
+      "windows": 1,
+      "doors": 1,
+      "to": [
+       "Kitchen"
+      ]
+     },
+     "text": "Washing is kept out of the kitchen but one step away from it. It has its own window.",
+     "picture": false
+    },
+    {
+     "name": "Prayer Room",
+     "size": "14' × 8'",
+     "type": "prayer",
+     "facts": {
+      "fittings": [
+       "quranShelf",
+       "prayerMat"
+      ],
+      "windows": 1,
+      "doors": 1,
+      "to": [
+       "Hall"
+      ]
+     },
+     "text": "A quiet room with prayer mats laid towards the qibla and a shelf for the Quran."
+    },
+    {
+     "name": "Guest Bedroom",
+     "size": "14' × 12'",
+     "type": "bedroom",
+     "facts": {
+      "fittings": [
+       "bed",
+       "wardrobe"
+      ],
+      "windows": 1,
+      "doors": 1,
+      "to": [
+       "Hall"
+      ]
+     },
+     "text": "A bedroom at ground level, with a fitted wardrobe and a window. The cloakroom is across the hall."
+    },
+    {
+     "name": "Drawing / Dining",
+     "size": "16' × 24'",
+     "type": "drawing",
+     "facts": {
+      "fittings": [
+       "dining",
+       "rug",
+       "sofa",
+       "armchair"
+      ],
+      "windows": 2,
+      "doors": 1,
+      "to": [
+       "Hall"
+      ]
+     },
+     "text": "The largest room in the house, for formal visits: sofas at one end and the dining table at the other."
+    }
+   ]
+  },
+  {
+   "name": "First Floor",
+   "text": "Four bedrooms around one landing. The main bedroom has its own dressing room and bathroom, and Bedroom 3 has a bathroom of its own.",
+   "rooms": [
+    {
+     "name": "Main Bedroom",
+     "size": "16' × 16'",
+     "type": "bedroom",
+     "facts": {
+      "fittings": [
+       "bed",
+       "tv"
+      ],
+      "windows": 2,
+      "doors": 3,
+      "to": [
+       "Dressing Room",
+       "Main Bathroom",
+       "Landing"
+      ]
+     },
+     "text": "Windows on two walls. Two doors lead to the dressing room and the bathroom."
+    },
+    {
+     "name": "Dressing Room",
+     "size": "8' × 10'",
+     "type": "closet",
+     "facts": {
+      "fittings": [
+       "bay"
+      ],
+      "windows": 0,
+      "doors": 1,
+      "to": [
+       "Main Bedroom"
+      ]
+     },
+     "text": "Open hanging, shelves and drawers fitted along the walls, so the bedroom needs no wardrobe."
+    },
+    {
+     "name": "Main Bathroom",
+     "size": "8' × 10'",
+     "type": "bathroom",
+     "facts": {
+      "fittings": [
+       "shower",
+       "toilet",
+       "vanity"
+      ],
+      "windows": 0,
+      "doors": 1,
+      "to": [
+       "Main Bedroom"
+      ]
+     },
+     "text": "A walk-in shower, toilet and basin, reached only from the main bedroom."
+    },
+    {
+     "name": "Bedroom 2",
+     "size": "16' × 16'",
+     "type": "bedroom",
+     "facts": {
+      "fittings": [
+       "bed",
+       "wardrobe",
+       "tv"
+      ],
+      "windows": 1,
+      "doors": 1,
+      "to": [
+       "Landing"
+      ]
+     },
+     "text": "As large as the main bedroom, with a fitted wardrobe and room for a television."
+    },
+    {
+     "name": "Landing",
+     "size": "8' × 20'",
+     "type": "hall",
+     "facts": {
+      "fittings": [
+       "console"
+      ],
+      "windows": 0,
+      "doors": 7,
+      "to": [
+       "Main Bedroom",
+       "Bedroom 2",
+       "Stair Hall",
+       "Family Lounge",
+       "Bedroom 3",
+       "Family Bathroom",
+       "Bedroom 4"
+      ]
+     },
+     "text": "The stairs arrive here, and all four bedrooms and the family lounge open off it."
+    },
+    {
+     "name": "Family Lounge",
+     "size": "8' × 10'",
+     "type": "living",
+     "facts": {
+      "fittings": [
+       "sofa"
+      ],
+      "windows": 1,
+      "doors": 1,
+      "to": [
+       "Landing"
+      ]
+     },
+     "text": "A small sitting area with a window, away from the reception rooms downstairs."
+    },
+    {
+     "name": "Bedroom 3",
+     "size": "14' × 15'",
+     "type": "bedroom",
+     "facts": {
+      "fittings": [
+       "bed",
+       "wardrobe"
+      ],
+      "windows": 1,
+      "doors": 2,
+      "to": [
+       "Landing",
+       "Bathroom 3"
+      ]
+     },
+     "text": "A double bedroom with a fitted wardrobe and its own bathroom."
+    },
+    {
+     "name": "Bathroom 3",
+     "size": "14' × 6'",
+     "type": "bathroom",
+     "facts": {
+      "fittings": [
+       "shower",
+       "toilet",
+       "vanity"
+      ],
+      "windows": 1,
+      "doors": 1,
+      "to": [
+       "Bedroom 3"
+      ]
+     },
+     "text": "Shower, toilet and basin, with a window."
+    },
+    {
+     "name": "Family Bathroom",
+     "size": "14' × 6'",
+     "type": "bathroom",
+     "facts": {
+      "fittings": [
+       "shower",
+       "toilet",
+       "vanity"
+      ],
+      "windows": 1,
+      "doors": 1,
+      "to": [
+       "Landing"
+      ]
+     },
+     "text": "Off the landing, for Bedroom 2 and Bedroom 4. It has a shower and a window."
+    },
+    {
+     "name": "Bedroom 4",
+     "size": "14' × 15'",
+     "type": "bedroom",
+     "facts": {
+      "fittings": [
+       "bed",
+       "wardrobe"
+      ],
+      "windows": 1,
+      "doors": 2,
+      "to": [
+       "Landing",
+       "Balcony"
+      ]
+     },
+     "text": "A double bedroom with a fitted wardrobe and a door to the balcony."
+    },
+    {
+     "name": "Balcony",
+     "size": "14' × 5'",
+     "type": "balcony",
+     "facts": {
+      "fittings": [],
+      "windows": 0,
+      "doors": 1,
+      "to": [
+       "Bedroom 4"
+      ]
+     },
+     "text": "A place to sit out over the street, reached from Bedroom 4."
+    }
+   ]
+  },
+  {
+   "name": "Roof",
+   "text": "The stairs finish in a lobby that keeps the weather out. Beyond it, most of the roof is garden.",
+   "rooms": [
+    {
+     "name": "Roof Lobby",
+     "size": "8' × 6'",
+     "type": "hall",
+     "facts": {
+      "fittings": [],
+      "windows": 0,
+      "doors": 2,
+      "to": [
+       "Stair Hall",
+       "Roof Garden"
+      ]
+     },
+     "text": "The top of the stairs, with a door to the garden.",
+     "picture": false
+    },
+    {
+     "name": "Roof Garden",
+     "size": "38' × 24'",
+     "type": "roofgarden",
+     "facts": {
+      "fittings": [],
+      "windows": 0,
+      "doors": 1,
+      "to": [
+       "Roof Lobby"
+      ]
+     },
+     "text": "Seating under a pergola, a table for two, a strip of lawn and planters along the edge, behind glass."
+    }
+   ]
+  }
+ ],
+ "specs": [
+  [
+   "Walls",
+   "Travertine above, rough stone at the base"
+  ],
+  [
+   "Windows",
+   "Black frames, curtains to the main rooms"
+  ],
+  [
+   "Balcony and roof edge",
+   "Clear glass"
+  ],
+  [
+   "Plot",
+   "50 by 75 ft, with a car gate and a separate gate for people"
+  ],
+  [
+   "Outside",
+   "Paved drive, front and rear lawns, roof garden"
+  ]
+ ],
+ "questions": [
+  {
+   "q": "Is there a bedroom on the ground floor?",
+   "a": "Yes. The guest bedroom is on the ground floor, with a cloakroom across the hall."
+  },
+  {
+   "q": "Is this a real house?",
+   "a": "No. It is a made-up house used to test this kind of website."
+  }
+ ],
+ "note": "The pictures and the 3D model are visualisations made from the architect's drawings. Furniture and finishes are illustrative. Do not take measurements from them."
+}

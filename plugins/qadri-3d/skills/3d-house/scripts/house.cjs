@@ -1,0 +1,53 @@
+#!/usr/bin/env node
+// 3D House command line. A project folder holds plan.json; everything else is written beside it.
+//   node house.cjs build <project>      plan.json -> tour/index.html (with the planned walk when it exists)
+//   node house.cjs plan <project>       check plan.json and draw it back as plan_check.png, to lay beside the sheet
+//   node house.cjs route <project>      plan the walk through every room -> route.json, then build again
+//   node house.cjs check <project>      plan, walk, rooms, page errors, phone width; exit 1 when something is wrong
+//   node house.cjs shots <project>      tour stills of every room -> shots/, one picture per leg, for looking at
+//   node house.cjs all <project>        the four above in order
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { openHouse, chromium } = require('./lib.cjs');
+const SK = path.resolve(__dirname, '..'), [cmd, dir] = process.argv.slice(2); if (!cmd || !dir || !fs.existsSync(path.join(dir, 'plan.json'))) { console.log('usage: node house.cjs plan|build|route|check|shots|all <folder with plan.json>'); process.exit(2); }
+const at = (...a) => path.join(dir, ...a), read = f => JSON.parse(fs.readFileSync(f, 'utf8')), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function facts(P) {   // the same schedule as plain HTML for search engines, screen readers and visitors without JavaScript
+  const ft = P.units === 'ft', len = v => { if (!ft) return +v.toFixed(2) + ' m'; const t = Math.round(v * 12); return Math.floor(t / 12) + "'" + (t % 12 ? t % 12 + '"' : ''); }, open = /^(balcony|terrace|porch|deck|patio|roofgarden)$/; let tot = 0, h = `<h1>${esc(P.title)}</h1>`;
+  P.floors.forEach(F => { h += `<h2>${esc(F.name)}</h2><table><tr><th>Room</th><th>Size</th></tr>`; F.rooms.filter(r => r.type !== 'void').forEach(r => { if (!open.test(r.type)) tot += r.w * r.d; if (r.type !== 'stair') h += `<tr><td>${esc(r.name)}</td><td>${esc(r.size || len(r.w) + ' × ' + len(r.d))}</td></tr>`; }); h += '</table>'; });
+  return h + `<p>${P.area ? 'Covered area: ' + esc(P.area) : 'Total indoor area: ' + Math.round(tot).toLocaleString('en') + (ft ? ' sq ft' : ' m²')}</p>` + (P.cta && P.cta.href ? `<p><a href="${esc(P.cta.href)}">${esc(P.cta.label || 'Book a viewing')}</a></p>` : '');
+}
+function build() {
+  const P = read(at('plan.json')); if (fs.existsSync(at('route.json')) && !P.route) P.route = read(at('route.json'));
+  let s = fs.readFileSync(path.join(SK, 'assets/template.html'), 'utf8'); const j = JSON.stringify(P).replace(/</g, '\\u003c');
+  s = s.replace(/(<script id="plan"[^>]*>)[\s\S]*?(<\/script>)/, (m, a, b) => a + j + b).replace('<!-- STATIC SUMMARY -->', () => facts(P)).replace(/<title>[^<]*<\/title>/, () => `<title>${esc(P.title)}</title>`);
+  fs.mkdirSync(at('tour/models'), { recursive: true }); fs.writeFileSync(at('tour/index.html'), s); const M = path.join(SK, 'assets/models'); fs.readdirSync(M).forEach(f => fs.copyFileSync(path.join(M, f), at('tour/models', f)));
+  console.log('built', at('tour/index.html'), P.route ? `with a ${P.route.length}-stop walk` : 'without a planned walk yet');
+}
+async function route() {
+  fs.rmSync(at('route.json'), { force: true }); build(); const { b, p, errors } = await openHouse(at('tour')); const R = await p.evaluate(`(${require('./plan-route.cjs').toString()})()`); await b.close();
+  fs.writeFileSync(at('route.json'), JSON.stringify(R.legs)); console.log('walk:', R.walk.map(w => `${w.name} (${w.len} m)`).join(' > ')); if (R.missed.length) console.log('CANNOT REACH: ' + R.missed.join(', ') + '  -> a door is missing, too narrow, or furniture blocks it'); build(); return R.missed.length + errors.length;
+}
+async function plan() {
+  let bad = 0; try { console.log(execFileSync('python3', [path.join(__dirname, 'check_plan.py'), at('plan.json')], { encoding: 'utf8' }).trimEnd()); } catch (e) { console.log((e.stdout || e.message).trimEnd()); bad = 1; }
+  const b = await chromium.launch(), p = await b.newPage(), s = fs.readFileSync(at('plan_check.svg'), 'utf8'), [, w, h] = s.match(/width="(\d+)" height="(\d+)"/); await p.setViewportSize({ width: +w, height: +h }); await p.setContent('<body style="margin:0">' + s); await p.screenshot({ path: at('plan_check.png') }); await b.close(); console.log('look at', at('plan_check.png'), 'beside the sheet'); return bad;
+}
+async function check() {
+  let bad = 0; const say = (ok, t) => { console.log((ok ? 'ok    ' : 'WRONG ') + t); if (!ok) bad++; };
+  try { console.log(execFileSync('python3', [path.join(__dirname, 'check_plan.py'), at('plan.json')], { encoding: 'utf8' }).trimEnd()); } catch (e) { console.log((e.stdout || e.message).trimEnd()); bad++; }
+  const { b, p, errors } = await openHouse(at('tour'), { models: true });
+  const R = await p.evaluate(() => { const h = __house, U = h.U, o = { bad: [], seen: new Set(), tot: 0 }, hit = (x, z, f) => h.solids.find(b => f + 0.2 < b.y1 && f + 1.75 > b.y0 && x > b.x0 - 0.16 && x < b.x1 + 0.16 && z > b.z0 - 0.16 && z < b.z1 + 0.16), n2 = v => (v / U).toFixed(1);
+    for (const s of h.shots) { o.tot += s.dur; if (s.cap[0]) o.seen.add(s.cap[0]); if (!s.walk) continue; let prev = null; for (let i = 0; i <= 300; i++) { const q = s.walk.getPointAt(i / 300), f = q.y - 1.6, c = hit(q.x, q.z, f), e = h.groundAt(q.x, q.z, f); if (c) { o.bad.push(`${s.cap[0]}: walks through something at ${n2(q.x)}, ${n2(q.z)} (box ${n2(c.x0)},${n2(c.z0)} to ${n2(c.x1)},${n2(c.z1)})`); break; } if (e == null || Math.abs(e - f) > 0.42) { o.bad.push(`${s.cap[0]}: no floor under the camera at ${n2(q.x)}, ${n2(q.z)}, height ${n2(f)}`); break; } } }
+    const rooms = h.FL.flatMap(F => F.rooms).filter(r => !r.void && r.tour !== false && !/^(stair|porch)$/.test(r.type) && Math.min(r.W, r.D) >= 0.75 && !(r.type === 'hall' && r.W * r.D < 2.5)), kinds = r => r.items.map(q => q.kind), must = { bedroom: /^(bed|twin|bunk)$/, kitchen: /counter/, bathroom: /toilet/, wc: /toilet/, closet: /bay|wardrobe/, dining: /dining/, prayer: /prayer/, living: /sofa/, drawing: /sofa/ };
+    o.unseen = rooms.filter(r => !o.seen.has(r.name)).map(r => r.name); o.empty = rooms.filter(r => must[r.type] && !kinds(r).some(k => must[r.type].test(k))).map(r => `${r.name} has no ${must[r.type].source.replace(/[\^$]/g, '')}`);
+    const cl = /^(closet|dress|dressing|walk-in|wardrobe)$/; o.dup = rooms.filter(r => r.type === 'bedroom' && kinds(r).includes('wardrobe') && h.FL[r.fi].placed.some(d => d.kind !== 'window' && h.touches(r, d) && h.FL[r.fi].rooms.some(q => cl.test(q.type) && h.touches(q, d)))).map(r => r.name);
+    o.plants = rooms.filter(r => kinds(r).includes('plant')).map(r => r.name); o.basin = rooms.filter(r => /^(wc|bathroom)$/.test(r.type) && !kinds(r).some(k => /vanity|[bB]asin/.test(k))).map(r => r.name); o.missed = rooms.filter(r => r.missed).map(r => `${r.name}: ${r.missed.join(', ')}`); o.design = h.designCheck(); o.planned = !!h.P.route; o.seen = 0; return o; });
+  say(R.planned, R.planned ? 'the tour follows a planned walk' : 'no planned walk: run route first'); say(!R.bad.length, 'the walk is clear: ' + (R.bad.join('; ') || 'no walls, furniture or gaps on the way')); say(!R.unseen.length, 'rooms shown: ' + (R.unseen.length ? 'not visited: ' + R.unseen.join(', ') : 'all')); say(!R.empty.length, 'rooms fitted for their use' + (R.empty.length ? ': ' + R.empty.join('; ') : '')); say(!R.missed.length, 'furniture you asked for is in place' + (R.missed.length ? '; no space for ' + R.missed.join('; ') : '')); say(!R.basin.length, 'every toilet has a basin' + (R.basin.length ? ', except ' + R.basin.join(', ') : '')); say(!R.dup.length, 'no wardrobe beside a dressing room' + (R.dup.length ? ', except ' + R.dup.join(', ') : ''));
+  say(!R.design.bad.length, 'interior design' + (R.design.bad.length ? ': ' + R.design.bad.join('; ') : ' measures up')); R.design.note.forEach(t => console.log('note  design, ' + t));
+  if (R.plants.length) console.log('note  plants in: ' + R.plants.join(', ') + ' (keep only if asked for)'); console.log('note  tour length ' + Math.round(R.tot) + ' s'); say(!errors.length, 'page errors: ' + (errors.join(' | ') || 'none')); await b.close();
+  const q = await openHouse(at('tour'), { width: 360, height: 740, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }), w = await q.p.evaluate(() => document.documentElement.scrollWidth - innerWidth); say(w <= 0 && !q.errors.length, 'phone, 360 px: ' + (w > 0 ? `${w} px too wide` : 'fits')); await q.b.close(); return bad;
+}
+async function shots() {
+  fs.rmSync(at('shots'), { recursive: true, force: true }); fs.mkdirSync(at('shots')); const { b, p } = await openHouse(at('tour'), { width: 960, height: 600, models: true }); await p.evaluate(() => { document.querySelectorAll('#hud,#ui,#chips').forEach(e => e.style.visibility = 'hidden'); __house.setMode('tour'); }); await p.waitForTimeout(1200);
+  const T = await p.evaluate(() => __house.shots.map((s, i) => [i, s.cap[0], s.walk ? 1 : 0, s.walk && Math.abs(s.walk.getPointAt(1).y - s.walk.getPointAt(0).y) > 1 ? (() => { const a = s.walk.getPointAt(0).y, b = s.walk.getPointAt(1).y; for (let u = 0; u < 1; u += 0.01) if (Math.abs(s.f(u)[0].y - a) > Math.abs(b - a) * 0.04) return u; return 0.5; })() : s.interior ? ((__house.shots[i + 1] || {}).fade ? Math.max(0.3, 1 - 1.2 / s.dur) : 0.97) : s.walk ? 0.3 : 0.55, s.walk && Math.abs(s.walk.getPointAt(1).y - s.walk.getPointAt(0).y) > 1]).filter(q => q[1] && (!q[2] || q[4])));
+  let i = 0; const flat = []; for (const [k, n, , at0, up] of T) { await p.evaluate(([k, t]) => new Promise(ok => { __house.freeze(k, t); let c = 0; const go = () => ++c > 3 ? ok() : requestAnimationFrame(go); go(); }), [k, at0]); await p.waitForTimeout(400); const f = `${String(i++).padStart(2, '0')}-${up ? 'stairs-to-' : ''}${n.replace(/\W+/g, '-').toLowerCase()}.jpg`, d = await p.screenshot({ path: at('shots', f), quality: 72, type: 'jpeg' }); if (d.length < 17500) flat.push(f); }
+  await b.close(); if (flat.length) console.log('note  nearly blank, the view is poor: ' + flat.join(', ')); console.log(i, 'pictures in', at('shots'), '- look at every one'); return 0;
+}
+(async () => { let n = 0; if (cmd === 'build') build(); else if (cmd === 'plan') n = await plan(); else if (cmd === 'route') n = await route(); else if (cmd === 'check') n = await check(); else if (cmd === 'shots') n = await shots(); else if (cmd === 'all') { n += await route(); n += await check(); await shots(); } else process.exit(2); process.exit(n ? 1 : 0); })().catch(e => { console.error(e); process.exit(1); });
