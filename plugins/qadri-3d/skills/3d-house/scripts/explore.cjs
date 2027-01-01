@@ -29,12 +29,12 @@ const blank = D.RM.filter(r => !r.note).map(r => r.n).concat(D.FL.filter(f => !f
 fs.rmSync(O(), { recursive: true, force: true }); ['hero', 'map', 'pano', 'thumb'].forEach(d => fs.mkdirSync(O(d), { recursive: true }));
 execFileSync('python3', ['-c', `
 import sys, os, json, math
-from PIL import Image
+from PIL import Image, ImageChops
 P, O = sys.argv[1:]; D = json.load(open(P + '/data.json'))
 for i in range(D['C']['n']): Image.open(f'{P}/hero/{i:02d}.jpg').convert('RGB').save(f'{O}/hero/{i:02d}.webp', quality=80)
 for i in range(len(D['FL'])): Image.open(f'{P}/map/{i}.jpg').convert('RGB').save(f'{O}/map/{i}.webp', quality=84)
 for r in D['RM']:   # the page shows rows 15% to 85% of the sphere; the small picture is the middle of the first view
-    im = Image.open(f'{P}/pano/{r["id"]}.jpg').convert('RGB'); w, h = im.size; im.crop((0, round(h * .15), w, round(h * .85))).save(f'{O}/pano/{r["id"]}.webp', quality=84)
+    im = Image.open(f'{P}/pano/{r["id"]}.jpg').convert('RGB'); w, h = im.size; im = ImageChops.offset(im, -round(w * r.get('turn', 0) / 360), 0); im.crop((0, round(h * .15), w, round(h * .85))).save(f'{O}/pano/{r["id"]}.webp', quality=84)
     tw = w * .26; im.crop((round(w / 2 - tw / 2), round(h * .53 - tw * 9 / 32), round(w / 2 + tw / 2), round(h * .53 + tw * 9 / 32))).resize((720, 405), Image.LANCZOS).save(f'{O}/thumb/{r["id"]}.webp', quality=80)
 `, P, O()]);
 const H = createHash('sha256'); fs.readdirSync(O(), { recursive: true }).sort().forEach(f => fs.statSync(O(f)).isFile() && H.update(fs.readFileSync(O(f)))); D.v = '?v=' + H.digest('hex').slice(0, 8);

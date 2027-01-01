@@ -194,17 +194,25 @@ def rects(name, fl=None): return [r for r in X['rooms'] if r['name'] == name and
 MAIN = __import__('re').compile('it_(bed|twin|bunk|sofa|lounge|dining|island|counter|bay|mihrab|prayerMat|toilet|vanity|desk|washer)')
 def view(q):   # -> camera point, target, lens
     p0 = q['p'][:]; p0[1] -= .25; R_ = min(rects(q['name']), key=lambda r: abs(r['L'] + 1.6 - q['p'][1]), default=None); R_ = R_ and max(rects(q['name'], R_['fi']), key=lambda r: (r['x1'] - r['x0']) * (r['z1'] - r['z0']))
-    if not R_ or R_['open']: return p0, q['l'], 20
+    if not R_: return p0, q['l'], 20
+    if R_['open']:   # outdoors: step aside until no post or planter stands in the middle of the picture
+        o, d = B(p0), B(q['l']) - B(p0); f = Vector((d.x, d.y, 0)).normalized(); s_ = Vector((f.y, -f.x, 0)); best = (-9, 0)
+        for k in np.arange(-3, 3.1, .5):
+            c = o + s_ * k; x, z = c.x, -c.y
+            if k and not (R_['x0'] + .2 < x < R_['x1'] - .2 and R_['z0'] + .2 < z < R_['z1'] - .2) or k and ray(c, s_ * (1 if k > 0 else -1), .4)[0] < .4: continue
+            D_ = [ray(c, (f + s_ * u + Vector((0, 0, v))).normalized())[0] for u in np.linspace(-.6, .6, 25) for v in (0, .15)]; sc = np.mean([min(q_, 8) for q_ in D_]) - 30 * np.mean([q_ < 3 for q_ in D_]) - .15 * abs(k)
+            if sc > best[0]: best = (sc, k)
+        k = s_ * best[1]; return [p0[0] + k.x, p0[1], p0[2] - k.y], [q['l'][0] + k.x, q['l'][1], q['l'][2] - k.y], 20
     x0, x1, z0, z1 = R_['x0'] + .38, R_['x1'] - .38, R_['z0'] + .38, R_['z1'] - .38; cx, cz = (x0 + x1) / 2, (z0 + z1) / 2; TO = next(((k, *[(0, -1), (1, 0), (0, 1), (-1, 0)][s]) for want in ('bed', 'twin', 'mihrab', 'washer', 'toilet') for k, s in R_.get('face', []) if k == want), None); lens = 16 if min(x1 - x0, z1 - z0) < 2.2 else 19; y = R_['L'] + 1.45; best = None
     for i, (x, z) in enumerate([(p0[0], p0[2])] + [(a, b) for a in (x0, cx, x1) for b in (z0, cz, z1) if (a, b) != (cx, cz)]):
-        p = [x, y, z]; l = q['l'] if i == 0 else [cx + (cx - x) * .35, R_['L'] + 1.02, cz + (cz - z) * .35]; o = B(p); d = B(l) - o; f = Vector((d.x, d.y, 0)).normalized(); s_ = Vector((f.y, -f.x, 0)); seen, cutoff, near, win, n, far = {}, {}, 0, 0, 0, 0
+        p = [x, y, z]; l = q['l'] if i == 0 else [cx + (cx - x) * .35, R_['L'] + 1.02, cz + (cz - z) * .35]; o = B(p); d = B(l) - o; f = Vector((d.x, d.y, 0)).normalized(); s_ = Vector((f.y, -f.x, 0)); seen, cutoff, near, win, n, far, face = {}, {}, 0, 0, 0, 0, 0
         if i and min(ray(o, Vector((math.cos(a), math.sin(a), 0)), 1)[0] for a in np.arange(0, 6.2, .785)) < .28: continue
         for u in np.linspace(-.92, .92, 27):
             for v in np.linspace(-.95, .7, 13):
-                dist, ob, m = ray(o, (f + s_ * u * 18 / lens + Vector((0, 0, v * 10.1 / lens + d.z / max(.5, (d - Vector((0, 0, d.z))).length)))).normalized()); w_ = 1.35 - .9 * u * u; n += w_; near += w_ * (dist < 1.15) + .9 * (abs(u) > .55 and dist < 2.4 and v < .3); far += w_ * min(dist, 9)
+                dist, ob, m = ray(o, (f + s_ * u * 18 / lens + Vector((0, 0, v * 10.1 / lens + d.z / max(.5, (d - Vector((0, 0, d.z))).length)))).normalized()); w_ = 1.35 - .9 * u * u; n += w_; near += w_ * (dist < 1.15) + .9 * (abs(u) > .55 and dist < 2.4 and v < .3); far += w_ * min(dist, 9); face += dist < .75
                 it = ITEM.get(ob or ''); win += w_ * (dist > 25 or ob is None)
                 if it: seen[it] = seen.get(it, 0) + w_; u * u > .8 and cutoff.__setitem__(it, cutoff.get(it, 0) + w_)
-        sc = sum(math.sqrt(min(max(0, c - 4 * cutoff.get(k, 0)) / n, .14)) * (1.6 if MAIN.match(k) else 1) for k, c in seen.items()) + .5 * math.sqrt(min(win / n, .1)) - 1.6 * near / n + (0 if any(MAIN.match(k) for k in R_.get('kinds', []) or seen) else .16 * far / n) + (.1 if i == 0 else 0) + (.4 * (f.x * TO[1] - f.y * TO[2]) if TO else 0)
+        sc = sum(math.sqrt(min(max(0, c - 4 * cutoff.get(k, 0)) / n, .14)) * (1.6 if MAIN.match(k) else 1) for k, c in seen.items()) + .5 * math.sqrt(min(win / n, .1)) - 1.6 * near / n - 4 * face / 351 + (0 if any(MAIN.match(k) for k in R_.get('kinds', []) or seen) else (.5 if R_['type'] == 'hall' else .16) * far / n) + (.1 if i == 0 else 0) + (.4 * (f.x * TO[1] - f.y * TO[2]) if TO else 0)
         if best is None or sc > best[0]: best = (sc, p, l)
     return best[1], best[2], lens
 def stand(q):   # for a 360 picture: the clearest spot near the middle of the room

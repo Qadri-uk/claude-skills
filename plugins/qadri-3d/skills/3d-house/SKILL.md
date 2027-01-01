@@ -123,6 +123,9 @@ BL S/scripts/photo/explore.py <P> --draft    # look, delete the drafts, then run
 node S/scripts/explore.cjs build <P> && node S/scripts/explore.cjs check <P>   # adds explore/ to the site; link to it
 ```
 
+In the drafts look up, down and behind, not only ahead. A stopped run carries on where it left off. If a room opens on a bare wall
+(`explore/thumb/` shows each opening view), give it `"turn": 90` (degrees to the right) in `data.json` and build again.
+
 ## 5. Hand over
 
 Send the files (the `site/` folder as a zip, or `tour/`), or publish where the user asked.
