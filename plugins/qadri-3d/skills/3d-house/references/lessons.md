@@ -22,6 +22,7 @@ Each line cost a round of corrections. "Checked" means a script now catches it; 
 
 ## Technical traps
 
+- Black squares where two boxes cross in the build story: they share a face. Give every crossing strip its own hair of size.
 - A patch of ceiling that looks like gravel in the baked walk is grain the denoiser took for texture; `bake.py` now evens it out. Look up in every room, not only ahead.
 - A picture half behind a curtain: drapes reach wider than the window. `check` now catches it.
 - A check that says "ok" proves only what it measures. A cloakroom sealed behind its own wall tiles

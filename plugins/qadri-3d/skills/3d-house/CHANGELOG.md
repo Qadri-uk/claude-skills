@@ -1,5 +1,11 @@
 # Changes
 
+## 2.2.1 (2027-01-02)
+
+- Build story: footings and foundation walls run in unbroken strips along the rooms, warmer brick, soil heaps clear of the pit, no black
+  patches where parts cross, no black lines round the pit or along a pour, on phones the house stands above the caption,
+  and on wide screens the finished roof clears the menu bar.
+
 ## 2.2.0 (2027-01-01)
 
 - Baked 3D walk: the photoreal scene's own evening light is stored in the walk (`photo/bake.py`, `bake_pack.cjs`), about 22 MB for a

@@ -9,8 +9,8 @@ if A.draft: A.w, A.spp = 640, 24
 S.cycles.max_bounces = 5; R = random.Random(11); FLS = X['floors']; NF = len(FLS); T_ = lambda f: FLS[f]['L'] + FLS[f]['H']
 cl = lambda v, a=0, b=1: max(a, min(b, v)); sm = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(cl((x - a) / (b - a))); lerp = lambda a, b, t: a + (b - a) * t
 mt = lambda n, *k, **q: pbr(bpy.data.materials.new('s_' + n), *k, **q)
-M = {'brick': mt('brick', 'red_brick_03', 1.9, None, None, .8, .25), 'conc': mt('conc', 'white_stucco', 3, lin('#a8a49b'), .9, .4, .3), 'wet': mt('wet', 'concrete_floor_worn_001', 3.2, lin('#77756f'), .35, .2, .3), 'ply': mt('ply', 'plywood', 2.44, lin('#b08d5c'), None, .2, .3), 'plank': mt('plank', 'weathered_planks', 1.6, lin('#a18b6a'), None, .5, .3), 'sheet': mt('sheet', 'corrugated_iron_02', 2.2, lin('#6f8a94'), .5, .8, .25), 'soil': mt('soil', 'brown_mud_dry', 4.5, lin('#8d7658'), .95, .8, .35), 'pit': mt('pit', 'excavated_soil_wall', 3, lin('#76583b'), .95, .8, .35), 'sand': mt('sand', 'brown_mud_dry', 2, lin('#c2a878'), .95, .5, .2), 'grav': mt('grav', 'gravel_floor', 1.6, None, None, .8, .2),
-     'stack': mt('stack', 'red_brick_03', 1.9, None, None, .8, .25), 'steel': flat(bpy.data.materials.new('s_steel'), (.42, .43, .44), .42, .85), 'prop': flat(bpy.data.materials.new('s_prop'), (.42, .1, .05), .5, .3), 'bar': flat(bpy.data.materials.new('s_bar'), (.16, .085, .05), .7, .5), 'bag': flat(bpy.data.materials.new('s_bag'), (.55, .51, .42), .9)}
+M = {'brick': mt('brick', 'red_brick_03', 1.9, lin('#a06852'), None, .8, .25), 'conc': mt('conc', 'white_stucco', 3, lin('#a8a49b'), .9, .4, .3), 'wet': mt('wet', 'concrete_floor_worn_001', 3.2, lin('#77756f'), .35, .2, .3), 'ply': mt('ply', 'plywood', 2.44, lin('#a08a6b'), None, .2, .3), 'plank': mt('plank', 'weathered_planks', 1.6, lin('#a18b6a'), None, .5, .3), 'sheet': mt('sheet', 'corrugated_iron_02', 2.2, lin('#6f8a94'), .5, .8, .25), 'soil': mt('soil', 'brown_mud_dry', 4.5, lin('#85786a'), .95, .8, .35), 'pit': mt('pit', 'excavated_soil_wall', 3, lin('#7b6a57'), .95, .8, .35), 'sand': mt('sand', 'brown_mud_dry', 2, lin('#c2a878'), .95, .5, .2), 'grav': mt('grav', 'gravel_floor', 1.6, None, None, .8, .2),
+     'stack': mt('stack', 'red_brick_03', 1.9, lin('#a06852'), None, .8, .25), 'steel': flat(bpy.data.materials.new('s_steel'), (.5, .51, .52), .45, .4), 'prop': flat(bpy.data.materials.new('s_prop'), (.42, .1, .05), .5, .3), 'bar': flat(bpy.data.materials.new('s_bar'), (.16, .085, .05), .7, .5), 'bag': flat(bpy.data.materials.new('s_bag'), (.55, .51, .42), .9)}
 # walls show brick, and plaster climbs up them
 w = M['brick']; N = w.node_tree.nodes; K = w.node_tree.links; o_ = next(n for n in N if n.type == 'OUTPUT_MATERIAL'); b_ = next(n for n in N if n.type == 'BSDF_PRINCIPLED'); p_ = N.new('ShaderNodeBsdfPrincipled'); p_.inputs['Base Color'].default_value = (.6, .57, .51, 1); p_.inputs['Roughness'].default_value = .93; mx = N.new('ShaderNodeMixShader'); g = N.new('ShaderNodeNewGeometry'); sp = N.new('ShaderNodeSeparateXYZ'); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.2; ad = N.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; ad.inputs[1].default_value = 1.6; lt = N.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'
 for a_, b in ((g.outputs['Position'], sp.inputs[0]), (g.outputs['Position'], nz.inputs['Vector']), (nz.outputs[0], ad.inputs[0]), (sp.outputs[2], ad.inputs[2]), (ad.outputs[0], lt.inputs[0]), (lt.outputs[0], mx.inputs[0]), (b_.outputs[0], mx.inputs[1]), (p_.outputs[0], mx.inputs[2]), (mx.outputs[0], o_.inputs[0])): K.new(a_, b)
@@ -24,7 +24,7 @@ def boxes(kind, L, mat, **d):   # L: (x0,x1,y0,y1,z0,z1) in plan axes (y up), jo
 def rod(p, q, r=.024): d = [(min(a, b) - r, max(a, b) + r) for a, b in zip(p, q)]; return (*d[0], *d[1], *d[2])
 W = [(f, w) for f, F_ in enumerate(FLS) for w in F_['walls']]; hx0, hx1, hz0, hz1 = min(w[0] for _, w in W), max(w[1] for _, w in W), min(w[4] for _, w in W), max(w[5] for _, w in W); HT = max(w[3] for _, w in W); CX, CZ = (hx0 + hx1) / 2, (hz0 + hz1) / 2; SW = max(hx1 - hx0, hz1 - hz0); BASE = FLS[0]['L']; DEEP = 1.3
 site = X['site'] or dict(x0=hx0 - 6, x1=hx1 + 6, z0=hz0 - 6, z1=hz1 + 6)
-for i, (f, w) in enumerate(W): e = R.uniform(.0003, .004); boxes('wall', [(w[0] + e, w[1] - e, w[2], w[3] - e, w[4] + e, w[5] - e)], 'brick', f=f, y0=w[2], y1=w[3], z=w[2], e=e)
+for i, (f, w) in enumerate(W): e = R.uniform(.0003, .004); boxes('wall', [(w[0] + e, w[1] - e, w[2], w[3] - .02 - e, w[4] + e, w[5] - e)], 'brick', f=f, y0=w[2], y1=w[3], z=w[2], e=e)
 RM = [[r for r in X['rooms'] if r['fi'] == f and not r['open']] for f in range(NF)]
 for f in range(NF):   # floors: the ground slab, then one over every storey (rooms above, or the roof)
     rs = [r for r in RM[f] if not r['void'] and (f == 0 or r['type'] != 'stair')]
@@ -38,10 +38,20 @@ for f in range(NF):   # floors: the ground slab, then one over every storey (roo
             for z in (r['z0'], r['z1']):
                 if all(math.hypot(x - c[0], z - c[1]) > 2.4 for c in cs): cs.append((x, z))
     boxes('col', [(x - .13, x + .13, FLS[f]['L'], T_(f) - .18, z - .13, z + .13) for x, z in cs], 'conc', f=f, y0=FLS[f]['L']); boxes('bars', [rod((x + a, FLS[f]['L'], z + b), (x + a, T_(f) + .6, z + b), .009) for x, z in cs for a in (-.08, .08) for b in (-.08, .08)], 'bar', f=f)
-    if f == 0: boxes('foot', [(x - .6, x + .6, -DEEP, -DEEP + .4, z - .6, z + .6) for x, z in cs], 'conc'); boxes('stub', [(x - .13, x + .13, -DEEP + .4, 0, z - .13, z + .13) for x, z in cs], 'conc')
+    if f == 0: boxes('stub', [(x - .13, x + .13, -DEEP + .4, 0, z - .13, z + .13) for x, z in cs], 'conc')
     dk = [(r['x0'] + .1, r['x1'] - .1, T_(f) - .2, T_(f) - .182, r['z0'] + .1, r['z1'] - .1) for r in RM[f]]; boxes('deck', dk, 'ply', f=f)
     boxes('props', [rod((x, FLS[f]['L'] if not r['void'] else BASE, z), (x, T_(f) - .2, z), .03) for r in RM[f] for x in np.arange(r['x0'] + .6, r['x1'] - .3, 1.25) for z in np.arange(r['z0'] + .6, r['z1'] - .3, 1.25)], 'prop', f=f)
-g0 = [w for f, w in W if f == 0 and w[2] < BASE + .05]; boxes('base', [(w[0] - .08, w[1] + .08, -DEEP + .3, BASE - .16, w[4] - .08, w[5] + .08) for w in g0], 'brick', y0=-DEEP + .3)
+LN = {}   # strip footings and foundation walls run on under the doorways: one strip a wall line, along every room edge of the ground floor
+for r in RM[0]:
+    for a, c, q0, q1 in (('x', r['z0'], r['x0'], r['x1']), ('x', r['z1'], r['x0'], r['x1']), ('z', r['x0'], r['z0'], r['z1']), ('z', r['x1'], r['z0'], r['z1'])): LN.setdefault((a, round(c, 2)), []).append((q0, q1))
+RUN = []
+for (a, c), L in LN.items():
+    L.sort(); cur = list(L[0])
+    for q0, q1 in L[1:] + [(1e9, 1e9)]:
+        if q0 <= cur[1] + .05: cur[1] = max(cur[1], q1)
+        else: RUN.append((a, c, *cur)); cur = [q0, q1]
+strip = lambda w, y0, y1: [(q0 - w - e, q1 + w + e, y0, y1 - e, c - w - e, c + w + e) if a == 'x' else (c - w - e, c + w + e, y0, y1 - e, q0 - w - e, q1 + w + e) for (a, c, q0, q1), e in zip(RUN, np.arange(len(RUN)) * .0007)]   # each a hair different: crossing strips that share a face render black
+boxes('foot', strip(.38, -DEEP, -DEEP + .35), 'conc'); boxes('base', strip(.17, -DEEP + .3, BASE - .16), 'brick', y0=-DEEP + .3)
 LIFT = 1.9; nl = int(HT / LIFT) + 1; ring = [(hx0 - 1.25, hz0 - 1.25), (hx1 + 1.25, hz0 - 1.25), (hx1 + 1.25, hz1 + 1.25), (hx0 - 1.25, hz1 + 1.25)]
 for i in range(nl):   # scaffold, a lift at a time
     y, st, bd = i * LIFT, [], []
@@ -68,11 +78,11 @@ if gw > 2.6:
 gw2, (sx, sz), ax2 = gaps[1]
 def mound(x, z, r, h, mat, kind, **d):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=20, location=B((x, -.05, z))); o = bpy.context.object; o.scale = (r, r, h); o.data.materials.append(M[mat]); t = bpy.data.textures.new('cl', 'CLOUDS'); t.noise_scale = .6; m = o.modifiers.new('d', 'DISPLACE'); m.texture = t; m.strength = .35; m.texture_coords = 'GLOBAL'; o.data.polygons.foreach_set('use_smooth', [True] * len(o.data.polygons)); d['s'] = h; P.append([o, kind, d])
-rr = cl(gw2 * .36, .8, 2.2); [mound(sx + ax2[0] * c, sz + ax2[1] * c, rr, rr * .55, 'soil', 'heap', i=i) for i, c in enumerate((-rr * 1.7, 0, rr * 1.7))]
+rr = cl((gw2 - .9) * .4, .6, 2.2); ox, oz = (.45 * (1 if sx > CX else -1), 0) if ax2[1] else (0, .45 * (1 if sz > CZ else -1)); [mound(sx + ox + ax2[0] * c, sz + oz + ax2[1] * c, rr, rr * .55, 'soil', 'heap', i=i) for i, c in enumerate((-rr * 1.7, 0, rr * 1.7))]   # clear of the pit edge
 # bare earth with an open pit under the house (the finished ground is hidden while building)
-m_ = .9; px0, px1, pz0, pz1 = hx0 - m_, hx1 + m_, hz0 - m_, hz1 + m_; E = 0
+m_ = .9; px0, px1, pz0, pz1 = max(hx0 - m_, site['x0'] + .05), min(hx1 + m_, site['x1'] - .05), max(hz0 - m_, site['z0'] + .05), min(hz1 + m_, site['z1'] - .05); E = 0   # never past the plot line
 boxes('earth', [(site['x0'], site['x1'], -.3, E, site['z0'], pz0), (site['x0'], site['x1'], -.3, E, pz1, site['z1']), (site['x0'], px0, -.3, E, pz0, pz1), (px1, site['x1'], -.3, E, pz0, pz1)], 'soil'); lid = boxes('lid', [(px0, px1, -DEEP - .1, E - .004, pz0, pz1)], 'pit')
-boxes('sides', [(px0 - .3, px0, -DEEP - .1, -.02, pz0, pz1), (px1, px1 + .3, -DEEP - .1, -.02, pz0, pz1), (px0, px1, -DEEP - .1, -.02, pz0 - .3, pz0), (px0, px1, -DEEP - .1, -.02, pz1, pz1 + .3)], 'pit')
+boxes('sides', [(px0 - .3, px0 + .02, -DEEP - .1, -.01, pz0, pz1), (px1 - .02, px1 + .3, -DEEP - .1, -.01, pz0, pz1), (px0, px1, -DEEP - .1, -.01, pz0 - .3, pz0 + .02), (px0, px1, -DEEP - .1, -.01, pz1 - .02, pz1 + .3)], 'pit')   # 2 cm proud of the earth's own edge: faces in the same place render black
 SITEG = []   # what belongs to the finished plot
 inb = lambda o: (lambda v: v[:, 0].min() > site['x0'] - .6 and v[:, 0].max() < site['x1'] + .6 and -v[:, 1].max() > site['z0'] - .6 and -v[:, 1].min() < site['z1'] + .6)(np.array([(o.matrix_world @ Vector(c))[:] for c in o.bound_box]))
 for g in ('site', 'ground'): SITEG += [o for o in PART.get(g, []) if o.type == 'MESH' and o is not far and inb(o)]
@@ -101,14 +111,14 @@ def state(p):
         elif p > a: alt, w = {**s, k: 1}, sm(a, b, p)
     return s, alt, w
 CUT = {}
-def clip_y(o, d, y):   # shorten a joined box object to height y
+def clip_y(o, d, y):   # shorten a joined box object to height y; crossing strips end a hair apart, so their tops do not flicker
     me = o.data; n = len(me.vertices) * 3
     if o not in CUT: v = np.empty(n, np.float32); me.vertices.foreach_get('co', v); CUT[o] = v
-    v = CUT[o].copy(); v[2::3] = np.minimum(v[2::3], y); me.vertices.foreach_set('co', v); me.update()
-def clip_x(o, x):
+    v = CUT[o].copy(); v[2::3] = np.minimum(v[2::3], y - (np.arange(n // 3) // 8 % 40) * .0007 * (n > 24)); me.vertices.foreach_set('co', v); me.update()
+def clip_x(o, x):   # boxes past the cut shrink to nothing below ground: left as flat sheets they render black
     me = o.data; n = len(me.vertices) * 3
     if o not in CUT: v = np.empty(n, np.float32); me.vertices.foreach_get('co', v); CUT[o] = v
-    v = CUT[o].copy(); v[0::3] = np.minimum(v[0::3], x); me.vertices.foreach_set('co', v); me.update()
+    v = CUT[o].copy(); b = v.reshape(-1, 8, 3); e = x - np.arange(len(b)) % 40 * .0007; gone = b[:, :, 0].min(1) >= e - .01; b[:, :, 0] = np.minimum(b[:, :, 0], e[:, None]); b[gone] = (hx0, -hz0, -DEEP - 1); me.vertices.foreach_set('co', v); me.update()
 def pose(s):
     raw, bare = not s['fit'], not s['site']; light('dusk' if s['dusk'] else 'day'); lt.inputs[1].default_value = s['plaster'] + .8
     if not s['dusk']: [setattr(l.data, 'energy', l.data['p'] * (1.5 if s['fit'] else 0)) for l in LAMPS]
@@ -133,7 +143,9 @@ def pose(s):
         o.hide_render = not v
     i = max(j for j, q in enumerate(KEYS[:-1]) if s['p'] >= q[0]); a, b = KEYS[i], KEYS[i + 1]; u = cl((s['p'] - a[0]) / (b[0] - a[0])); az, el, di, th, lens = (lerp(a[j], b[j], u) for j in range(1, 6))
     if A.portrait: di *= 1.2; lens = 30; el = max(el, 27)   # tall frame: close enough to fill it, high enough to see over the houses opposite
+    else: k = sm(.55, .74, s['p']); di *= 1 + .15 * k; cd.shift_y = .03 * k   # wide frame: room above the finished roof for a page's menu bar
     e = math.radians(el); r = di * 1.12 * max(SW, HT * 1.1); t = (CX, HT * th, CZ); q = math.atan2(fx, fz) + az; aim((CX + r * math.cos(e) * math.sin(q), HT * th + r * math.sin(e), CZ + r * math.cos(e) * math.cos(q)), t, lens, False)
+    if A.portrait: cd.shift_y = -.13   # a caption covers the foot of a phone screen: the house stands above it
 from PIL import Image
 out = f'{PH}/story-{"m" if A.portrait else "d"}'; os.makedirs(out, exist_ok=True); w, h = (A.w * 9 // 16, A.w) if A.portrait else (A.w, A.w * 9 // 16); EX = {}
 json.dump([{'p': p, 'text': t} for p, t in CAP], open(f'{PH}/story.json', 'w'))
