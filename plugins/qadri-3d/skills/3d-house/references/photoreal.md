@@ -53,3 +53,27 @@ It writes the stage names to `photo/story.json`; the website captions must match
 
 It shows a **typical** order of construction. The website says so. Never present it as a record
 of the actual works, and do not invent dates, costs, suppliers or engineers.
+
+## The baked walk
+
+The walk can carry the photoreal scene's own evening light. Do it last: any change to the plan means exporting and baking again.
+
+```bash
+node S/scripts/photo/export.cjs <P>
+BL S/scripts/photo/bake.py <P> --draft --size 1024 --only f0,t0     # one floor, a few minutes: look for dark rooms and black strips
+BL S/scripts/photo/bake.py <P> --only f0,t0                         # then f1,t1 and so on, last site,ground,nb (about 22 min a floor on 4 cores)
+npm i --prefix <folder> @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer
+GT=<folder> node S/scripts/photo/bake_pack.cjs <P>                  # writes tour/house/
+node S/scripts/house.cjs build <P>                                  # the walk now uses it; UNBAKED=1 builds the plain one
+```
+
+- Run one floor per command so a time limit loses one floor at most. The first floor sets the exposure for the rest: start with `f0,t0`.
+- `bake.py` runs `lift.py` at the end; it can be run again on its own.
+- Evening only. The Day button is hidden.
+- Check: every floor in Overview, Plan and Elevation, the guided tour, 360 px and desktop, no requests to other sites.
+
+## Chosen cameras
+
+`<P>/shots.json`: `{"lounge": {"p": [x, height, z], "l": [x, height, z], "lens": 17, "hide": ["roof0"]}}`, in metres. `hide` takes the parts
+`floor0`, `roof0`, `site`, `nb` and `trees`. Run `BL S/scripts/photo/shots.py <P> --draft`, look, clear the drafts, then run without `--draft`
+(7 to 14 minutes each at 1600 px on 4 cores; stops and resumes).

@@ -13,7 +13,7 @@ async function openHouse(root, { width = 1000, height = 700, url = '/', models =
   p.on('pageerror', e => errors.push(e.message)); p.on('console', m => m.type() === 'error' && !/404/.test(m.text()) && errors.push(m.text().slice(0, 200)));
   await serve(p, root); await p.goto('http://site.test' + url);
   try { await p.waitForFunction('window.__house || window.__fallback', null, { timeout: 60000 }); } catch (e) { console.log('the page did not start:', errors.join(' | ')); await b.close(); process.exit(1); }
-  if (models) await p.waitForFunction('window.__models !== undefined', null, { timeout: 90000 });
+  if (models) await p.waitForFunction('window.__models !== undefined && !window.__fxn && (!window.__baked || window.__ready)', null, { timeout: 90000 });
   return { b, p, errors };
 }
 module.exports = { chromium, serve, openHouse, TYPES };

@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
 D = os.path.expanduser('~/.cache/3d-house')
-TEX = 'laminate_floor_02 oak_veneer_01 marble_01 white_stucco red_brick_03 large_sandstone_blocks brown_planks_03 exterior_wall_cladding concrete_floor_02 concrete_floor_worn_001 wood_floor_deck leafy_grass asphalt_02 concrete_pavement gravel_floor brown_mud_dry excavated_soil_wall plywood weathered_planks corrugated_iron_02 poly_wool_herringbone roof_slates_02 clay_roof_tiles_02'.split()
+TEX = 'laminate_floor_02 herringbone_parquet oak_veneer_01 marble_01 white_stucco red_brick_03 large_sandstone_blocks brown_planks_03 exterior_wall_cladding concrete_floor_02 concrete_floor_worn_001 wood_floor_deck leafy_grass asphalt_02 concrete_pavement gravel_floor brown_mud_dry excavated_soil_wall plywood weathered_planks corrugated_iron_02 poly_wool_herringbone roof_slates_02 clay_roof_tiles_02'.split()
 HDR = ['kloofendal_48d_partly_cloudy_puresky', 'qwantani_dusk_2_puresky']; MOD = ['tree_small_02']
 G = lambda x: u.urlopen(u.Request(x, headers={'User-Agent': 'asset-fetch'}), timeout=100).read()
 J = lambda n: json.loads(G('https://api.polyhaven.com/files/' + n))

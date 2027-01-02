@@ -22,6 +22,8 @@ Each line cost a round of corrections. "Checked" means a script now catches it; 
 
 ## Technical traps
 
+- A patch of ceiling that looks like gravel in the baked walk is grain the denoiser took for texture; `bake.py` now evens it out. Look up in every room, not only ahead.
+- A picture half behind a curtain: drapes reach wider than the window. `check` now catches it.
 - A check that says "ok" proves only what it measures. A cloakroom sealed behind its own wall tiles
   passed every check (`1 === true` is false in a filter). Only looking found it.
 - A requested item that does not fit must be reported, never dropped in silence.
@@ -48,3 +50,16 @@ Each line cost a round of corrections. "Checked" means a script now catches it; 
 - Any new piece must not stand before a window, and one with a picture over it counts as tall.
 - A tiled texture on a worktop shows joints. Slabs are made without a photo texture.
 - Bright hex colours look like plastic in a render: fabrics are toned down in `scene.py`.
+- Dark dashes along walls in browser pictures: the software renderer here draws hidden edges when edge smoothing is on. Judge the walk
+  at `#noaa` and double resolution before changing the model. Near-black lines that remain are real: see `lift.py`.
+- Trace a fault to its surface (cast a ray at the pixel, with the same lens) before fixing it. Three guesses cost an hour; the ray took two minutes.
+- Under a strict content policy `waitForFunction` with text fails; poll with `evaluate`.
+- Code run while the tour is built cannot use helpers defined lower in the file.
+- Look at a stair from the bottom, each landing, the top of every flight and underneath, and compare with the last version the owner
+  approved. One view from the front door hid floating rails, a rail across the exit and a rug over the top steps.
+- Run `route` again after adding doors or moving furniture, then `check`: an old route walks the camera through them.
+- A baked walk in which only polished surfaces are lit has an invalid pixel in its reflection capture; the light maps are fine.
+- After redoing the rooms, look at every outside picture with big glazing: old furniture shows through it. Redo them in the same run.
+- Neighbours are plain render: the concrete floor texture turns blotchy on a facade seen close up.
+- Blotchy or black ceilings in the baked walk mean a part was baked without the others on its light atlas. `bake.py --only` now adds them itself; bake a floor again if its `t` files are older than its `f` files.
+- A parked car seen from a doorway or window looks like a plain block: hide it for room pictures that look onto the drive.

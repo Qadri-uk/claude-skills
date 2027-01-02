@@ -106,6 +106,14 @@ the same on every floor.
   gets ceiling downlights. Big windows get curtains except in kitchens and wet rooms
   (`"curtains": false` on a window or in `style`).
 
+### Stairs, floors and prayer room
+- `style.stairRailing`: `glass` or `metal`. `style.stairStyle`: `closed` (the default: treads, risers and a smooth underside), `floating`, or `solid` (only for a stair with nothing below it). On a flight, `"wind": 1` fans the steps round the turn between the flights before and after it. `style.stairLights`: lit nosings; `false` turns them off.
+- `"floor": "herringbone"` on a room, or `design.floor` for every timber floor.
+- `"leaf"` on a door: a leaf standing open, hinged at the start (`a`) or end (`b`) of the opening, swung to the `+` or `-` side. Check the plan view: it must miss the furniture.
+- `"art": [[floor, x, y, "S", width, height, middle above that floor]]`: a large picture at a wall face, facing N, S, E or W, in plan units.
+- `P.prayer`: `mats` (separate mats) or `plain` (one rug) in place of the fitted niche and carpet. `P.prayerText: false` leaves out all lettering.
+  Get `qibla` from the drawing; ask for it to be confirmed on site. Lettering must come from the supplied pictures, never be redrawn by hand.
+
 ### Interior design
 `"design"`: `warm-modern`, `quiet-luxury`, `japandi`, `classic`, `mediterranean`, `country`, or an object with `style` and
 overrides. A room's `"look"` changes that room only: `{"accent": "#8a4f3a", "wall": "#e4ddd0", "feature": "slats", "featureWall": "N"}`.

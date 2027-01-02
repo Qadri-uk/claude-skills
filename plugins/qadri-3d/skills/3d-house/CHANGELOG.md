@@ -1,5 +1,22 @@
 # Changes
 
+## 2.2.0 (2027-01-01)
+
+- Baked 3D walk: the photoreal scene's own evening light is stored in the walk (`photo/bake.py`, `bake_pack.cjs`), about 22 MB for a
+  three-storey house, smooth on phones, no day setting. Hidden faces are dropped and dark lines at joints cleaned (`lift.py`).
+- `photo/shots.py`: pictures from cameras you choose (`shots.json`), with parts of the house or the trees hidden.
+- Stairs rebuilt after the owner found floating rails and floor over the steps: rails only where there is a real drop and no wall,
+  guards upstairs only where a floor ends, never across the way out or the foot of the next flight, steps that fan round a turn,
+  smooth sloped underside, nosings with a lit strip. Rugs, skirting, soft shadows and curtains keep out of stair openings.
+- `house.cjs check` now fails when anything lies over a stair or a level rail stands on nothing.
+- The planned walk and visitors go round open doors. One invalid pixel in the reflection capture can no longer turn a baked walk black.
+- Door leaves standing open (`"leaf": "a+"` on a door) and large pictures placed by hand (`art`).
+- Prayer room: recessed lit mihrab with star panel, calligraphy and woven carpet; across the corner when the qibla lies between two walls.
+- Herringbone timber floors. Chandeliers keep inside their opening. No runner under a stair. Kitchen units keep clear of the table.
+- The tour names a room when the walk enters it, not when it sets off.
+- Pictures, mirrors and towels are never hung behind a curtain, and `check` reports it if they are.
+- Baked ceilings no longer show patches of grain, and baking one floor keeps every part that shares its light map in step.
+
 ## 2.1.0 (2026-12-31)
 
 - Interior design engine: six house styles, a look for each room, timber slat walls, raised panels, tray ceilings, cornices,
