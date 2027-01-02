@@ -84,7 +84,7 @@ Fix by changing `plan.json`, then run it again:
 
 ## 3. Photoreal pictures
 
-Read `references/photoreal.md` (one-time setup, times, faults to look for).
+Read `references/photoreal.md` (one-time setup, times, faults to look for). For chosen cameras use `photo/shots.py`; to put this light into the 3D walk, see "The baked walk" there.
 
 ```bash
 node S/scripts/photo/export.cjs <P>
